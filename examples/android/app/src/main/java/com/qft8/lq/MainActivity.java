@@ -407,7 +407,7 @@ public class MainActivity extends AppCompatActivity implements AudioEngine.Audio
             msg.rstDb = -3;
         } else {
             msg.type = LqMessage.Type.CALL_NONSTD;
-            msg.hash1 = LqCodec.hashCallsign(targetCall);
+            msg.hash1 = LqCodec.hashCallsign20(targetCall); // Type 7 carries H20 = H24 >> 4
             msg.call2 = myCall;
             msg.locator = myGrid;
             msg.rstDb = -3;
@@ -506,7 +506,7 @@ public class MainActivity extends AppCompatActivity implements AudioEngine.Audio
                     replyCall.rstDb = -3;
                 } else {
                     replyCall.type = LqMessage.Type.CALL_NONSTD;
-                    replyCall.hash1 = LqCodec.hashCallsign(cqStation);
+                    replyCall.hash1 = LqCodec.hashCallsign20(cqStation); // Type 7 carries H20 = H24 >> 4
                     replyCall.call2 = myCall;
                     replyCall.locator = myGrid;
                     replyCall.rstDb = -3;

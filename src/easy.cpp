@@ -92,7 +92,8 @@ Message make_call(std::string_view target_call,
     bool std_my = parse_standard_callsign_suffix(m_call, base_m, suf_m);
 
     if (std_my) {
-        if (std_target && suf_t == 0 && suf_m == 0 && !locator.empty()) {
+        // Two standard calls without suffix: Type 5, also without a locator (it carries the blank value).
+        if (std_target && suf_t == 0 && suf_m == 0) {
             msg.type = MessageType::CALL_STD_NOSUF;
             msg.call_1 = base_t;
             msg.call_2 = base_m;

@@ -719,11 +719,19 @@ TEST(CoverageEdgeCases, FlexibleCompactQsoParsing) {
     EXPECT_EQ(msg.get_sender_call(), "YO1YO");
     EXPECT_EQ(msg.locator, "JN47");
 
-    // Standard 3-token REPORT+73: HB9IPH YO1YO -03
-    EXPECT_TRUE(parse_message("HB9IPH YO1YO -03", msg));
+    // Standard 3-token REPORT+73: HB9IPH YO1YO R-03
+    EXPECT_TRUE(parse_message("HB9IPH YO1YO R-03", msg));
     EXPECT_EQ(msg.type, MessageType::REPORT73_STD);
     EXPECT_EQ(msg.get_target_call(), "HB9IPH");
     EXPECT_EQ(msg.get_sender_call(), "YO1YO");
+    EXPECT_EQ(msg.rst_db, -3);
+
+    // Standard 3-token bare report (no R): a CALL without a locator (since 2026-12; was REPORT+73)
+    EXPECT_TRUE(parse_message("HB9IPH YO1YO -03", msg));
+    EXPECT_EQ(msg.type, MessageType::CALL_STD_NOSUF);
+    EXPECT_EQ(msg.get_target_call(), "HB9IPH");
+    EXPECT_EQ(msg.get_sender_call(), "YO1YO");
+    EXPECT_EQ(msg.locator, "");
     EXPECT_EQ(msg.rst_db, -3);
 
     // Standard 3-token 73: HB9IPH YO1YO 73
@@ -934,16 +942,25 @@ TEST(CoverageEdgeCases, NonStdAndHashedMessageParsingCombinations) {
     EXPECT_TRUE(parse_message("3B9/HB9IPH <654321> JN47", msg));
     EXPECT_EQ(msg.type, MessageType::FREE_TEXT);
 
-    // 3-token RST with non-standard target -> MULTI_REPORT73
-    EXPECT_TRUE(parse_message("3B9/HB9IPH G4ABC +05", msg));
+    // 3-token R-report with non-standard target -> MULTI_REPORT73
+    EXPECT_TRUE(parse_message("3B9/HB9IPH G4ABC R+05", msg));
     EXPECT_EQ(msg.type, MessageType::MULTI_REPORT73);
 
-    // 3-token RST with hash target -> MULTI_REPORT73
-    EXPECT_TRUE(parse_message("<123456> G4ABC +05", msg));
+    // 3-token R-report with hash target -> MULTI_REPORT73
+    EXPECT_TRUE(parse_message("<123456> G4ABC R+05", msg));
     EXPECT_EQ(msg.type, MessageType::MULTI_REPORT73);
     ASSERT_FALSE(msg.multi_targets.empty());
     EXPECT_EQ(msg.multi_targets[0].hash, 0x123456U);
     EXPECT_EQ(msg.call_1, "G4ABC");
+
+    // 3-token bare report (no R) from a standard caller: a Type 6 CALL without a locator (since 2026-12)
+    EXPECT_TRUE(parse_message("3B9/HB9IPH G4ABC +05", msg));
+    EXPECT_EQ(msg.type, MessageType::CALL_STD_SUF);
+    EXPECT_EQ(msg.hash_1, hash_callsign_24("3B9/HB9IPH"));
+    EXPECT_EQ(msg.locator, "");
+    EXPECT_TRUE(parse_message("<123456> G4ABC +05", msg));
+    EXPECT_EQ(msg.type, MessageType::CALL_STD_SUF);
+    EXPECT_EQ(msg.hash_1, 0x123456U);
 
     // 3-token RST with non-standard caller and R prefix -> REPORT73_NONSTD
     EXPECT_TRUE(parse_message("3B9/HB9IPH 3B9/G4ABC R+05", msg));
@@ -2198,7 +2215,13 @@ TEST(CoverageEdgeCases, MessagePayloadFormattingAndResolutions) {
     EXPECT_TRUE(parse_message("CQ CQ 3B9/HB9IPH/P", m_p));
     EXPECT_EQ(m_p.type, MessageType::CQ_NONSTD_3);
 
+    // Gridless CALL between two plain standard calls: Type 5 with the blank locator (canonical precedence;
+    // before 2026-12 it went as Type 6 with locator 0 = "AA00", a target receivers' precedence rule rejects).
     EXPECT_TRUE(parse_message("CALL W1AW HB9IPH -05", m_p));
+    EXPECT_EQ(m_p.type, MessageType::CALL_STD_NOSUF);
+    EXPECT_EQ(m_p.locator, "");
+
+    EXPECT_TRUE(parse_message("CALL W1AW/P HB9IPH -05", m_p));
     EXPECT_EQ(m_p.type, MessageType::CALL_STD_SUF);
 
     EXPECT_TRUE(parse_message("CALL W1AW HB9IPH JN47", m_p));

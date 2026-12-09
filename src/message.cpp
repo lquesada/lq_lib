@@ -198,7 +198,8 @@ bool encode_message(const Message& msg, uint8_t payload[PAYLOAD_BYTES]) {
             }
             if (msg.suffix_2 != 0) s2 = msg.suffix_2 & 1;
             uint16_t loc = 0;
-            if (!msg.locator.empty() && !encode_locator_15(msg.locator, loc)) return false;
+            // No locator = the blank value 32400, as in every other shape (before 2026-12: 0, read as "AA00").
+            if (!encode_locator_15(msg.locator, loc)) return false;
             uint8_t r = encode_rst_5(msg.rst_db);
 
             bb.write_bits(h1, 24);
@@ -663,7 +664,9 @@ bool resolve_callsigns(Message& msg, const std::string_view* known_callsigns, si
                     break;
                 }
             } else if (msg.type == MessageType::CALL_NONSTD) {
-                if ((hash_callsign_24(call) >> 4) == msg.hash_1) {
+                // H20 = H24 >> 4; encoders before 2026-12 sent H24 itself when its top nibble was 0.
+                uint32_t h24 = hash_callsign_24(call);
+                if ((h24 >> 4) == msg.hash_1 || (h24 <= 0xFFFFFU && h24 == msg.hash_1)) {
                     msg.call_1 = std::string(call);
                     any_resolved = true;
                     break;
@@ -967,6 +970,14 @@ bool parse_hash_string(std::string_view token, uint32_t& out_hash, std::string* 
     return false;
 }
 
+// The 20-bit target of a Type 7 CALL from a parsed "<...>" token: a bracketed callsign is H20 = H24 >> 4
+// (paper, 20-bit target hash); a literal hex value is taken as written (5 digits = H20, 6 digits = H24, sent >> 4).
+// Before 2026-12 a callsign whose H24 has a zero top nibble (1 in 16) went out as H24 itself.
+uint32_t type7_target_hash(uint32_t h, const std::string& target_call) {
+    if (!target_call.empty()) return hash_callsign_20(target_call);
+    return (h > 0xFFFFFU) ? ((h >> 4) & 0xFFFFFU) : (h & 0xFFFFFU);
+}
+
 } // anonymous namespace
 
 bool parse_message(std::string_view text, Message& msg) {
@@ -1233,8 +1244,8 @@ bool parse_message(std::string_view text, Message& msg) {
         bool caller_is_std = parse_standard_callsign_suffix(clean_caller, base_c, suf_c);
 
         if (caller_is_std) {
-            if (target_is_std && !target_is_hash && suf_t == 0 && suf_c == 0 && !loc.empty()) {
-                // Type 5 (CALL std nosuf)
+            if (target_is_std && !target_is_hash && suf_t == 0 && suf_c == 0) {
+                // Type 5 (CALL std nosuf); without a locator it carries the blank value (canonical precedence)
                 msg.type = MessageType::CALL_STD_NOSUF;
                 msg.call_1 = base_t;
                 msg.call_2 = base_c;
@@ -1257,7 +1268,7 @@ bool parse_message(std::string_view text, Message& msg) {
             msg.type = MessageType::CALL_NONSTD;
             msg.call_1 = target_is_hash ? target_call : target;
             if (target_is_hash) {
-                msg.hash_1 = (h1 > 0xFFFFFU) ? ((h1 >> 4) & 0xFFFFFU) : (h1 & 0xFFFFFU);
+                msg.hash_1 = type7_target_hash(h1, target_call);
             } else {
                 msg.hash_1 = hash_callsign_20(target);
             }
@@ -1472,7 +1483,7 @@ bool parse_message(std::string_view text, Message& msg) {
                 msg.type = MessageType::CALL_NONSTD;
                 msg.call_1 = target_is_hash ? target_call : target;
                 if (target_is_hash) {
-                    msg.hash_1 = (h1 > 0xFFFFFU) ? ((h1 >> 4) & 0xFFFFFU) : (h1 & 0xFFFFFU);
+                    msg.hash_1 = type7_target_hash(h1, target_call);
                 } else {
                     msg.hash_1 = hash_callsign_20(target);
                 }
@@ -1586,7 +1597,7 @@ bool parse_message(std::string_view text, Message& msg) {
                     msg.type = MessageType::CALL_NONSTD;
                     msg.call_1 = target_is_hash ? target_call : target;
                     if (target_is_hash) {
-                        msg.hash_1 = (h1 > 0xFFFFFU) ? ((h1 >> 4) & 0xFFFFFU) : (h1 & 0xFFFFFU);
+                        msg.hash_1 = type7_target_hash(h1, target_call);
                     } else {
                         msg.hash_1 = hash_callsign_20(target);
                     }
@@ -1610,7 +1621,7 @@ bool parse_message(std::string_view text, Message& msg) {
                     msg.type = MessageType::CALL_NONSTD;
                     msg.call_1 = target_is_hash ? target_call : target;
                     if (target_is_hash) {
-                        msg.hash_1 = (h1 > 0xFFFFFU) ? ((h1 >> 4) & 0xFFFFFU) : (h1 & 0xFFFFFU);
+                        msg.hash_1 = type7_target_hash(h1, target_call);
                     } else {
                         msg.hash_1 = hash_callsign_20(target);
                     }
@@ -1623,6 +1634,24 @@ bool parse_message(std::string_view text, Message& msg) {
                         msg.suffix_2 = 0;
                     }
                     msg.hash_2 = 0;
+                    msg.locator = "";
+                    msg.rst_db = rst_val;
+                    return true;
+                }
+                // A bare report (no R) from a standard caller is a CALL without a locator, never a REPORT+73
+                // (before 2026-12 it went out as REPORT+73, shown as "R-08").
+                if (caller_is_std && !has_r_prefix) {
+                    if (target_is_std && !target_is_hash && suf_t == 0 && suf_c == 0) {
+                        msg.type = MessageType::CALL_STD_NOSUF;
+                        msg.call_1 = base_t;
+                        msg.call_2 = base_c;
+                    } else {
+                        msg.type = MessageType::CALL_STD_SUF;
+                        msg.call_1 = target_is_hash ? target_call : target;
+                        msg.hash_1 = target_is_hash ? (h1 & 0xFFFFFFU) : hash_callsign_24(target);
+                        msg.call_2 = format_callsign_with_suffix(base_c, suf_c);
+                        msg.suffix_2 = suf_c;
+                    }
                     msg.locator = "";
                     msg.rst_db = rst_val;
                     return true;

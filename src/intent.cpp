@@ -179,7 +179,8 @@ int IntentEngine::find_measured_snr(const std::vector<ReceivedFrame>& rx_frames,
             }
         } else if (m.type == MessageType::CALL_NONSTD) {
             uint32_t h20 = hash_callsign_20(target_call);
-            if (m.hash_1 == h20) {
+            // Encoders before 2026-12 sent H24 itself when its top nibble was 0.
+            if (m.hash_1 == h20 || (h24 <= 0xFFFFFU && m.hash_1 == h24)) {
                 return f.snr_db;
             }
         } else {

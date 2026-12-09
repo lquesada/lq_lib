@@ -153,6 +153,7 @@ set(TEST_SOURCES
     tests/test_battery_validation.cpp
     tests/test_golden_vectors.cpp
     tests/test_sister_frames.cpp
+    tests/test_onair_fixes.cpp
 )
 
 
