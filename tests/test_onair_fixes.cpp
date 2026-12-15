@@ -160,6 +160,27 @@ TEST(OnAirFixes, Type7HexLiteralsUnchanged) {
     EXPECT_EQ(type7_hash_field(p6.payload), 0x1FE57u);
 }
 
+TEST(OnAirFixes, Type7SixDigitHexLiteralJudgedByDigitCount) {
+    // A literal 6-digit hex target is an H24 and goes out as H20 = H24 >> 4, also when its top nibble is 0 (the paper's own
+    // example: H20 0x01A4F for H24 0x01A4F2). Before, it was judged by its value and a leading-0 H24 went out unshifted.
+    const struct { const char* text; uint32_t h20; } cases[] = {
+        {"<0a9439> PJ4/K1ABC -10", 0x0A943u},     // K1ABP's H24, top nibble 0
+        {"<0A9439> PJ4/K1ABC -10", 0x0A943u},
+        {"<0x0a9439> PJ4/K1ABC -10", 0x0A943u},
+        {"<01a4f2> EA6/HB9IP/P -03", 0x01A4Fu},   // the paper's example
+        {"<1fe571> EA6/HB9IP/P -03", 0x1FE57u},   // top nibble set: as before
+        {"<0a943> PJ4/K1ABC -10", 0x0A943u},      // 5 digits = H20 as written: as before
+        {"<a9439> PJ4/K1ABC -10", 0xA9439u},
+    };
+    for (const auto& c : cases) {
+        Packed p = pack(c.text);
+        ASSERT_TRUE(p.ok) << c.text;
+        ASSERT_EQ(p.decoded.type, MessageType::CALL_NONSTD) << c.text;
+        EXPECT_EQ(type7_hash_field(p.payload), c.h20) << c.text;
+    }
+    EXPECT_EQ(hash_callsign_20("K1ABP"), 0x0A943u);
+}
+
 TEST(OnAirFixes, Type7CalledStationResolvesItself) {
     const std::string call = "K1AAX";
     Packed p = pack("<K1AAX> EA6/HB9IP/P -10");

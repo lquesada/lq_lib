@@ -971,11 +971,17 @@ bool parse_hash_string(std::string_view token, uint32_t& out_hash, std::string* 
 }
 
 // The 20-bit target of a Type 7 CALL from a parsed "<...>" token: a bracketed callsign is H20 = H24 >> 4
-// (paper, 20-bit target hash); a literal hex value is taken as written (5 digits = H20, 6 digits = H24, sent >> 4).
-// Before 2026-12 a callsign whose H24 has a zero top nibble (1 in 16) went out as H24 itself.
-uint32_t type7_target_hash(uint32_t h, const std::string& target_call) {
+// (paper, 20-bit target hash); a literal hex value is judged by its digit count, not its value (up to 5 digits = H20 as
+// written, 6 digits = H24, sent >> 4; a leading "0x" is not counted).
+// Before 2026-12 a callsign whose H24 has a zero top nibble (1 in 16) went out as H24 itself, and so did a 6-digit hex
+// literal with a leading 0 (e.g. <0a9439> went out as 0xa9439 instead of 0x0a943).
+uint32_t type7_target_hash(uint32_t h, const std::string& target_call, std::string_view token) {
     if (!target_call.empty()) return hash_callsign_20(target_call);
-    return (h > 0xFFFFFU) ? ((h >> 4) & 0xFFFFFU) : (h & 0xFFFFFU);
+    std::string_view in = token;
+    if (in.size() >= 2 && in.front() == '<' && in.back() == '>') in = in.substr(1, in.size() - 2);
+    if (in.size() >= 2 && in[0] == '0' && (in[1] == 'x' || in[1] == 'X')) in.remove_prefix(2);
+    if (in.size() >= 6) return (h >> 4) & 0xFFFFFU;
+    return h & 0xFFFFFU;
 }
 
 } // anonymous namespace
@@ -1268,7 +1274,7 @@ bool parse_message(std::string_view text, Message& msg) {
             msg.type = MessageType::CALL_NONSTD;
             msg.call_1 = target_is_hash ? target_call : target;
             if (target_is_hash) {
-                msg.hash_1 = type7_target_hash(h1, target_call);
+                msg.hash_1 = type7_target_hash(h1, target_call, target);
             } else {
                 msg.hash_1 = hash_callsign_20(target);
             }
@@ -1483,7 +1489,7 @@ bool parse_message(std::string_view text, Message& msg) {
                 msg.type = MessageType::CALL_NONSTD;
                 msg.call_1 = target_is_hash ? target_call : target;
                 if (target_is_hash) {
-                    msg.hash_1 = type7_target_hash(h1, target_call);
+                    msg.hash_1 = type7_target_hash(h1, target_call, target);
                 } else {
                     msg.hash_1 = hash_callsign_20(target);
                 }
@@ -1597,7 +1603,7 @@ bool parse_message(std::string_view text, Message& msg) {
                     msg.type = MessageType::CALL_NONSTD;
                     msg.call_1 = target_is_hash ? target_call : target;
                     if (target_is_hash) {
-                        msg.hash_1 = type7_target_hash(h1, target_call);
+                        msg.hash_1 = type7_target_hash(h1, target_call, target);
                     } else {
                         msg.hash_1 = hash_callsign_20(target);
                     }
@@ -1621,7 +1627,7 @@ bool parse_message(std::string_view text, Message& msg) {
                     msg.type = MessageType::CALL_NONSTD;
                     msg.call_1 = target_is_hash ? target_call : target;
                     if (target_is_hash) {
-                        msg.hash_1 = type7_target_hash(h1, target_call);
+                        msg.hash_1 = type7_target_hash(h1, target_call, target);
                     } else {
                         msg.hash_1 = hash_callsign_20(target);
                     }
