@@ -139,7 +139,7 @@ const langData = {
     "SPEEDUP_NOTE_ASSUMING_CQ": "(지속적인 파이프라인 파일업, 반복되는 CQ 없음)",
     "SPEEDUP_STD_FT8_SUMMARY": "<strong>총 QSO 시간:</strong> 90초(6개 슬롯 또는 RR73의 경우 75초)",
     "SPEEDUP_STD_LQ8_SUMMARY": "<strong>총 QSO 시간:</strong> 60초(슬롯 4개) &mdash; <span style=\"color: var(--cyan); font-weight: 700;\">1.50× 대 6슬롯 / 1.25× 대 RR73</span>",
-    "SPEEDUP_PL_FT8_SUMMARY": "<strong>직접 교환:</strong> 105초 (2 QSO당 7개 슬롯) &mdash; 약 69 QSOs/h. 메시지 7이 새 호출과 중첩되는 연속 파일업에서는 단일 반송파가 주기당 1개 국을 확인 = 60 QSOs/h (2스트림 인터리빙 시 최대 120 QSOs/h). Fox &amp; Hound의 다중 스트림 병렬화는 심각한 전력 분할 손실(&minus;3.0 ~ &minus;7.0 dB)과 증폭기 백오프를 초래하여 미약 신호 도달 범위를 저하시킵니다.",
+    "SPEEDUP_PL_FT8_SUMMARY": "<strong>직접 교환:</strong> 105초 (2 QSO당 7개 슬롯). 메시지 7이 새 호출과 중첩되는 연속 파일업에서는 단일 반송파가 주기당 1개 국을 확인 = 60 QSOs/h (2스트림 인터리빙 시 최대 120 QSOs/h). Fox &amp; Hound의 다중 스트림 병렬화는 심각한 전력 분할 손실(&minus;3.0 ~ &minus;7.0 dB)과 증폭기 백오프를 초래하여 미약 신호 도달 범위를 저하시킵니다.",
     "SPEEDUP_PL_LQ8_SUMMARY": "<strong>직접 교환:</strong> 45초 (2 QSO당 3개 슬롯) &mdash; 160 QSOs/h. <span style=\"color: var(--emerald); font-weight: 700;\">메시지 3이 새 호출과 중첩되는 연속 파일업: 30초마다 2 QSO = 240 QSOs/h (단일 반송파 FT8 대비 4배), 0.0 dB 전력 손실!</span>",
     "ROADMAP_TITLE": "전략적 로드맵 &amp; 생태계 마일스톤",
     "ROADMAP_SUBTITLE": "글로벌 아마추어 무선 표준화, 다중 플랫폼 애플리케이션, 역방향 비콘 보고 및 전자 로그북 통합을 향한 우리의 명확한 궤적입니다.",

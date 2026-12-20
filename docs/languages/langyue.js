@@ -139,7 +139,7 @@ const langData = {
     "SPEEDUP_NOTE_ASSUMING_CQ": "(流水線式連續堆疊通聯，唔使重複發 CQ)",
     "SPEEDUP_STD_FT8_SUMMARY": "<strong>總 QSO 時間：</strong> 90 秒 (6 個時隙，用 RR73 就係 75 秒)",
     "SPEEDUP_STD_LQ8_SUMMARY": "<strong>總 QSO 時間：</strong> 60 秒 (4 個時隙) &mdash; <span style=\"color: var(--cyan); font-weight: 700;\">1.50× vs 6時隙 / 1.25× vs RR73</span>",
-    "SPEEDUP_PL_FT8_SUMMARY": "<strong>定向交換：</strong>105 秒（7 個時隙完成 2 個 QSO）&mdash; 約 69 QSOs/h。喺消息 7 同新呼叫重疊嘅連續堆疊入面，單載波每個週期確認 1 個電台 = 60 QSOs/h（雙流交織最高 120 QSOs/h）。Fox &amp; Hound 嘅多流並行會造成嚴重嘅功率分流損耗（&minus;3.0 至 &minus;7.0 dB）同埋功放回退，大幅削弱弱信號嘅傳播。",
+    "SPEEDUP_PL_FT8_SUMMARY": "<strong>定向交換：</strong>105 秒（7 個時隙完成 2 個 QSO）。喺消息 7 同新呼叫重疊嘅連續堆疊入面，單載波每個週期確認 1 個電台 = 60 QSOs/h（雙流交織最高 120 QSOs/h）。Fox &amp; Hound 嘅多流並行會造成嚴重嘅功率分流損耗（&minus;3.0 至 &minus;7.0 dB）同埋功放回退，大幅削弱弱信號嘅傳播。",
     "SPEEDUP_PL_LQ8_SUMMARY": "<strong>定向交換：</strong>45 秒（3 個時隙完成 2 個 QSO）&mdash; 160 QSOs/h。<span style=\"color: var(--emerald); font-weight: 700;\">喺消息 3 同新呼叫重疊嘅連續堆疊入面：每 30 秒完成 2 個 QSO = 240 QSOs/h（單載波 FT8 嘅 4 倍），具備 0.0 dB 功率損耗！</span>",
     "ROADMAP_TITLE": "戰略發展路線圖與生態里程碑",
     "ROADMAP_SUBTITLE": "我哋邁向全球業餘無線電標準化、多平台應用、反向信標報告同電子日誌整合嘅清晰藍圖。",

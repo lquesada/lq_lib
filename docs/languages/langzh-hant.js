@@ -139,7 +139,7 @@ const langData = {
     "SPEEDUP_NOTE_ASSUMING_CQ": "（連續管線化 pileup，不重複發 CQ）",
     "SPEEDUP_STD_FT8_SUMMARY": "<strong>QSO 總時間：</strong>90 秒（6 個時槽，使用 RR73 則為 75s）",
     "SPEEDUP_STD_LQ8_SUMMARY": "<strong>QSO 總時間：</strong>60 秒（4 個時槽）&mdash; <span style=\"color: var(--cyan); font-weight: 700;\">相對 6 時槽 1.50× / 相對 RR73 1.25×</span>",
-    "SPEEDUP_PL_FT8_SUMMARY": "<strong>定向交換：</strong>105 秒（7 個時槽完成 2 個 QSO）&mdash; 約 69 QSOs/h。在訊息 7 與新進呼叫重疊的連續 pileup 中，單載波每個週期確認 1 個電台 = 60 QSOs/h（雙串流交錯最高 120 QSOs/h）。Fox &amp; Hound 的多串流平行化會造成嚴重的功率分散損失（&minus;3.0 至 &minus;7.0 dB）以及功率放大器退讓（back-off），削弱弱信號的通聯距離。",
+    "SPEEDUP_PL_FT8_SUMMARY": "<strong>定向交換：</strong>105 秒（7 個時槽完成 2 個 QSO）。在訊息 7 與新進呼叫重疊的連續 pileup 中，單載波每個週期確認 1 個電台 = 60 QSOs/h（雙串流交錯最高 120 QSOs/h）。Fox &amp; Hound 的多串流平行化會造成嚴重的功率分散損失（&minus;3.0 至 &minus;7.0 dB）以及功率放大器退讓（back-off），削弱弱信號的通聯距離。",
     "SPEEDUP_PL_LQ8_SUMMARY": "<strong>定向交換：</strong>45 秒（3 個時槽完成 2 個 QSO）&mdash; 160 QSOs/h。<span style=\"color: var(--emerald); font-weight: 700;\">在訊息 3 與新呼叫重疊的連續 pileup 中：每 30 秒完成 2 個 QSO = 240 QSOs/h（單載波 FT8 的 4×），功率損失 0.0 dB！</span>",
     "ROADMAP_TITLE": "策略路線圖 &amp; 生態系統里程碑",
     "ROADMAP_SUBTITLE": "我們邁向全球業餘無線電標準化、多平台應用程式、反向信標回報與電子日誌整合的明確路徑。",

@@ -139,7 +139,7 @@ const langData = {
     "SPEEDUP_NOTE_ASSUMING_CQ": "（連続パイプライン式パイルアップ、CQ の繰り返しなし）",
     "SPEEDUP_STD_FT8_SUMMARY": "<strong>総QSO時間:</strong> 90秒 (6スロット、またはRR73で75秒)",
     "SPEEDUP_STD_LQ8_SUMMARY": "<strong>総QSO時間:</strong> 60秒 (4スロット) &mdash; <span style=\"color: var(--cyan); font-weight: 700;\">1.50× (6スロット比) / 1.25× (RR73比)</span>",
-    "SPEEDUP_PL_FT8_SUMMARY": "<strong>直接交換：</strong>105秒（2 QSOあたり7スロット）&mdash; 約69 QSOs/h。メッセージ7が新規呼出と重なる連続パイルアップでは、単一キャリアで1周期あたり1局を確認 = 60 QSOs/h（2ストリーム連動で最大120 QSOs/h）。Fox &amp; Houndのマルチストリーム並列化は深刻な電力分割損失（&minus;3.0〜&minus;7.0 dB）とアンプのバックオフを招き、微弱信号の到達性を低下させます。",
+    "SPEEDUP_PL_FT8_SUMMARY": "<strong>直接交換：</strong>105秒（2 QSOあたり7スロット）。メッセージ7が新規呼出と重なる連続パイルアップでは、単一キャリアで1周期あたり1局を確認 = 60 QSOs/h（2ストリーム連動で最大120 QSOs/h）。Fox &amp; Houndのマルチストリーム並列化は深刻な電力分割損失（&minus;3.0〜&minus;7.0 dB）とアンプのバックオフを招き、微弱信号の到達性を低下させます。",
     "SPEEDUP_PL_LQ8_SUMMARY": "<strong>直接交換：</strong>45秒（2 QSOあたり3スロット）&mdash; 160 QSOs/h。<span style=\"color: var(--emerald); font-weight: 700;\">メッセージ3が新規呼出と重なる連続パイルアップでは：30秒ごとに2 QSO = 240 QSOs/h（単一キャリアFT8の4倍）を0.0 dBの電力損失なしで達成！</span>",
     "ROADMAP_TITLE": "戦略ロードマップ &amp; エコシステムのマイルストーン",
     "ROADMAP_SUBTITLE": "世界的なアマチュア無線の標準化、マルチプラットフォームアプリ、リバースビーコンによるレポート、電子ログブック連携に向けた明確な道筋。",
