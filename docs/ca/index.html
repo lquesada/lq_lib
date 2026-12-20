@@ -1873,7 +1873,7 @@
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">Guia pràctica de registre i enviament de QSOs en LQ8</h4>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">Sota l'<strong>especificació ADIF 3.x</strong>, exportar contactes mitjançant el mode estàndard <code class="radio-val">&lt;MODE:4&gt;DATA</code> o <code class="radio-val">&lt;MODE:4&gt;MFSK</code> amb <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> permet que els llibres de registre electrònics i les eines de signatura processin els contactes sense problemes de rebuig de mode.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">En enviar registres a <strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong>, els contactes registrats sota <strong><code>DATA</code></strong>  es reconeixen dins de les categories digitals estàndard per a <strong>crèdits de diplomes DXCC, WAS, VUCC, WAC i WPX</strong> (utilitzant la correspondència de mode del programari local si cal).</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">En enviar registres a <strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong>, els contactes registrats sota <strong><code>DATA</code></strong> es reconeixen dins de les categories digitals estàndard per a <strong>crèdits de diplomes DXCC, WAS, VUCC, WAC i WPX</strong> (utilitzant la correspondència de mode del programari local si cal).</p>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">S'està tramitant la sol·licitud formal davant el Grup de Treball ADIF per establir etiquetes enum natives dedicades i compatibilitat directa en menús desplegables en totes les aplicacions de registre.</p>
                 </div>
               </div>
@@ -1882,7 +1882,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">Especificació ADIF Estàndard</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Tots els protocols de la família de modes digitals LQ segueixen les directrius de l'<strong>Amateur Data Interchange Format (ADIF 3.x)</strong> sota el mode <code>DATA</code>  amb identificadors de submode de protocol.</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Tots els protocols de la família de modes digitals LQ segueixen les directrius de l'<strong>Amateur Data Interchange Format (ADIF 3.x)</strong> sota el mode <code>DATA</code> amb identificadors de submode de protocol.</p>
               </div>
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">Compatibilitat Immediata amb Plataformes i Diplomes</h4>
@@ -2048,7 +2048,7 @@
                 <div class="flow-step-msg">HB9IPH YO1YO 73</div>
               </div>
             </div>
-            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>Intercanvi Dirigit:</strong> 105 segons (7 ranures per a 2 QSOs) &mdash; ~69 QSOs/h. En pileup continu on el missatge 7 se solapa amb noves trucades, el cicle és de 90s (6 ranures) = 80 QSOs/h (fins a 120 QSOs/h amb entrellaçat de 2 fluxos; 60 QSOs/h amb portadora única). La paral·lelització multiflux a Fox &amp; Hound comporta pèrdues greus per divisió de potència (&minus;3.0 a &minus;7.0 dB) i reducció de potència (back-off), perjudicant l'abast dels senyals febles.</div>
+            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>Intercanvi Dirigit:</strong> 105 segons (7 ranures per a 2 QSOs) &mdash; ~69 QSOs/h. En pileup continu on el missatge 7 se solapa amb noves trucades, una sola portadora confirma 1 estació per cicle = 60 QSOs/h (fins a 120 QSOs/h amb entrellaçat de 2 fluxos). La paral·lelització multiflux a Fox &amp; Hound comporta pèrdues greus per divisió de potència (&minus;3.0 a &minus;7.0 dB) i reducció de potència (back-off), perjudicant l'abast dels senyals febles.</div>
           </div>
 
           <!-- 4. LQ8 Pileup -->
@@ -2121,8 +2121,8 @@
           <div class="roadmap-item">
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P5_TITLE">Fase 5: Introducció de LQ4 (Perfil d'Alta Velocitat) i Ampliació de Protocols</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">Full de ruta futur</span></h4>
-              <p data-i18n="ROADMAP_P5_TEXT">Després d'una àmplia adopció operativa de LQ8, introducció de <strong>LQ4</strong> — una extensió d'alta velocitat per a concursos i VHF/UHF que ofereix el doble de ritme de QSO que LQ8 (4-GFSK, 83.3&nbsp;Hz d'ample de banda, transmissió de 5.04&nbsp;s en ranures UTC de 7.5&nbsp;s). LQ4 és a LQ8 el que FT4 és a FT8: combinant la capa física de transport 4-GFSK de 7.5 segons amb l'intercanvi LQ de 4 passos amb prefixos de Huffman, LQ4 completa QSOs confirmats en només 30&nbsp;segons (davant de 37.5&ndash;45&nbsp;segons a FT4) sense penalització de SNR respecte a FT4. La Fase 5 inclou també l'ampliació coordinada a altres bandes d'aficionat (incloses 160m, 80m i 60m) i perfils de velocitat ampliats (LQ16, LQ2).</p>
+              <h4><span data-i18n="ROADMAP_P5_TITLE">Fase 5: Assignacions de Bandes Addicionals</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">Full de ruta futur</span></h4>
+              <p data-i18n="ROADMAP_P5_TEXT">Després d'una àmplia adopció operativa de la família LQ (LQ8, LQ4, LQ2, LQ16), ampliació coordinada més enllà de les actuals assignacions experimentals limitades a bandes d'aficionat addicionals, incloses 160m, 80m i 60m, així com VHF/UHF, d'acord amb els plans de bandes internacionals.</p>
             </div>
           </div>
         </div>

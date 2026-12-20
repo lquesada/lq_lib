@@ -1873,7 +1873,7 @@
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">Logowanie i przesyłanie łączności LQ8: praktyczne wskazówki</h4>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">Zgodnie ze <strong>specyfikacją ADIF 3.x</strong> eksport łączności ze standardowym trybem <code class="radio-val">&lt;MODE:4&gt;DATA</code> lub <code class="radio-val">&lt;MODE:4&gt;MFSK</code> z <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> pozwala elektronicznym dziennikom i narzędziom podpisującym zapisywać i przetwarzać łączności bez odrzucania trybu.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">Przy przesyłaniu logów do <strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong> łączności zapisane jako <strong><code>DATA</code></strong>  są rozpoznawane w standardowych kategoriach cyfrowych do <strong>dyplomów DXCC, WAS, VUCC, WAC i WPX</strong> (w razie potrzeby z lokalnym mapowaniem trybu w oprogramowaniu).</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">Przy przesyłaniu logów do <strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong> łączności zapisane jako <strong><code>DATA</code></strong> są rozpoznawane w standardowych kategoriach cyfrowych do <strong>dyplomów DXCC, WAS, VUCC, WAC i WPX</strong> (w razie potrzeby z lokalnym mapowaniem trybu w oprogramowaniu).</p>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">Trwa formalne zgłoszenie do Grupy Roboczej ADIF w celu utworzenia dedykowanych natywnych tokenów enum i obsługi list rozwijanych we wszystkich aplikacjach do logowania.</p>
                 </div>
               </div>
@@ -1882,7 +1882,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">Standardowa specyfikacja ADIF</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Wszystkie protokoły rodziny trybów cyfrowych LQ stosują wytyczne <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> w trybie <code>DATA</code>  z identyfikatorami podtrybu protokołu.</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Wszystkie protokoły rodziny trybów cyfrowych LQ stosują wytyczne <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> w trybie <code>DATA</code> z identyfikatorami podtrybu protokołu.</p>
               </div>
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">Natychmiastowa zgodność z platformami i dyplomami</h4>
@@ -2048,7 +2048,7 @@
                 <div class="flow-step-msg">HB9IPH YO1YO 73</div>
               </div>
             </div>
-            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>Wymiana ukierunkowana:</strong> 105 sekund (7 szczelin na 2 łączności) &mdash; ~69 QSO/h. W ciągłym pileupie, gdzie komunikat 7 nakłada się na nowe wywołania, cykl wynosi 90 s (6 szczelin) = 80 QSO/h (do 120 QSO/h przy przeplataniu 2 strumieni; 60 QSO/h na pojedynczej nośnej). Równoległość wielostrumieniowa w Fox &amp; Hound powoduje dotkliwe straty podziału mocy (&minus;3.0 do &minus;7.0 dB) i redukcję mocy wzmacniacza (back-off), ograniczając zasięg słabych sygnałów.</div>
+            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>Wymiana ukierunkowana:</strong> 105 sekund (7 szczelin na 2 łączności) &mdash; ~69 QSO/h. W ciągłym pileupie, gdzie komunikat 7 nakłada się na nowe wywołania, pojedyncza nośna potwierdza 1 stację na cykl = 60 QSO/h (do 120 QSO/h przy przeplataniu 2 strumieni). Równoległość wielostrumieniowa w Fox &amp; Hound powoduje dotkliwe straty podziału mocy (&minus;3.0 do &minus;7.0 dB) i redukcję mocy wzmacniacza (back-off), ograniczając zasięg słabych sygnałów.</div>
           </div>
 
           <!-- 4. LQ8 Pileup -->
@@ -2121,8 +2121,8 @@
           <div class="roadmap-item">
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P5_TITLE">Faza 5: Wprowadzenie LQ4 (profil dużej prędkości) i rozszerzenie protokołu</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">Przyszłe plany</span></h4>
-              <p data-i18n="ROADMAP_P5_TEXT">Po szerokim przyjęciu LQ8 wprowadzenie <strong>LQ4</strong> — szybkiego rozszerzenia dla zawodów oraz VHF/UHF, które daje dwukrotnie większe tempo łączności niż LQ8 (4-GFSK, pasmo 83,3&nbsp;Hz, transmisja 5,04&nbsp;s w szczelinach UTC po 7,5&nbsp;s). LQ4 jest dla LQ8 tym, czym FT4 dla FT8: łącząc 4-GFSK i 7,5-sekundową warstwę fizyczną z 4-krokową wymianą z prefiksem Huffmana w LQ, LQ4 kończy pełne potwierdzone QSO w zaledwie 30&nbsp;sekund (wobec 37,5&ndash;45&nbsp;sekund w FT4) bez straty SNR względem FT4. Faza 5 obejmuje także skoordynowane rozszerzenie na dodatkowe pasma (w tym 160 m, 80 m i 60 m) oraz rozszerzone profile prędkości (LQ16, LQ2).</p>
+              <h4><span data-i18n="ROADMAP_P5_TITLE">Faza 5: Przydziały dodatkowych pasm</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">Przyszłe plany</span></h4>
+              <p data-i18n="ROADMAP_P5_TEXT">Po szerokim wdrożeniu operacyjnym rodziny LQ (LQ8, LQ4, LQ2, LQ16) — skoordynowane rozszerzenie poza obecne pasma ograniczonego trybu eksperymentalnego na dodatkowe pasma amatorskie, w tym 160m, 80m i 60m, a także VHF/UHF, zgodnie z międzynarodowymi planami pasm.</p>
             </div>
           </div>
         </div>

@@ -1873,7 +1873,7 @@
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">記錄與提交 LQ8 QSO：實用指南</h4>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">依照 <strong>ADIF 3.x 規範</strong>，以標準模式 <code class="radio-val">&lt;MODE:4&gt;DATA</code> 或 <code class="radio-val">&lt;MODE:4&gt;MFSK</code> 搭配 <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> 匯出通聯記錄，電子日誌軟體與簽署工具即可記錄並處理這些通聯，不會因模式而遭拒。</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">將日誌提交到 <strong>QRZ.com Logbook</strong>、<strong>ARRL Logbook of the World (LoTW)</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 時，以 <strong><code>DATA</code></strong>  記錄的通聯會被歸入標準數位類別，可計入 <strong>DXCC、WAS、VUCC、WAC 與 WPX 獎項</strong>（必要時使用本機軟體的模式對應）。</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">將日誌提交到 <strong>QRZ.com Logbook</strong>、<strong>ARRL Logbook of the World (LoTW)</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 時，以 <strong><code>DATA</code></strong> 記錄的通聯會被歸入標準數位類別，可計入 <strong>DXCC、WAS、VUCC、WAC 與 WPX 獎項</strong>（必要時使用本機軟體的模式對應）。</p>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">向 ADIF 工作小組的正式提案正在進行中，目標是建立專用的原生列舉代碼，並讓所有日誌應用程式都支援下拉選單。</p>
                 </div>
               </div>
@@ -1882,7 +1882,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">標準 ADIF 規範</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 數位模式家族的所有協定，都依照 <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> 規範使用模式 <code>DATA</code>  並附上協定子模式識別碼。</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 數位模式家族的所有協定，都依照 <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> 規範使用模式 <code>DATA</code> 並附上協定子模式識別碼。</p>
               </div>
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">即時的平台 &amp; 獎項相容性</h4>
@@ -2048,7 +2048,7 @@
                 <div class="flow-step-msg">HB9IPH YO1YO 73</div>
               </div>
             </div>
-            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>定向交換：</strong>105 秒（7 個時槽完成 2 個 QSO）&mdash; 約 69 QSOs/h。在訊息 7 與新進呼叫重疊的連續 pileup 中，週期為 90s（6 個時槽）= 80 QSOs/h（雙串流交錯最高 120 QSOs/h；單載波為 60 QSOs/h）。Fox &amp; Hound 的多串流平行化會造成嚴重的功率分散損失（&minus;3.0 至 &minus;7.0 dB）以及功率放大器退讓（back-off），削弱弱信號的通聯距離。</div>
+            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>定向交換：</strong>105 秒（7 個時槽完成 2 個 QSO）&mdash; 約 69 QSOs/h。在訊息 7 與新進呼叫重疊的連續 pileup 中，單載波每個週期確認 1 個電台 = 60 QSOs/h（雙串流交錯最高 120 QSOs/h）。Fox &amp; Hound 的多串流平行化會造成嚴重的功率分散損失（&minus;3.0 至 &minus;7.0 dB）以及功率放大器退讓（back-off），削弱弱信號的通聯距離。</div>
           </div>
 
           <!-- 4. LQ8 Pileup -->
@@ -2121,8 +2121,8 @@
           <div class="roadmap-item">
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P5_TITLE">第 5 階段：推出 LQ4（高速配置）&amp; 協定擴展</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">未來規劃</span></h4>
-              <p data-i18n="ROADMAP_P5_TEXT">在 LQ8 獲得廣泛實際採用之後，推出 <strong>LQ4</strong>——一種用於競賽與 VHF/UHF 的高速延伸模式，QSO 速率為 LQ8 的兩倍（4-GFSK、83.3&nbsp;Hz 頻寬、在 7.5&nbsp;s UTC 時槽內發射 5.04&nbsp;s）。LQ4 之於 LQ8，就如同 FT4 之於 FT8：結合 4-GFSK 7.5 秒實體傳輸層與 LQ 的 4 步 Huffman 前綴交換，LQ4 只需 30&nbsp;秒即可完成完整確認的 QSO（FT4 需 37.5&ndash;45&nbsp;秒），且相對 FT4 沒有任何 SNR 損失。第 5 階段也涵蓋協調擴展至更多業餘頻段（包括 160m、80m 與 60m），以及延伸的速度配置（LQ16、LQ2）。</p>
+              <h4><span data-i18n="ROADMAP_P5_TITLE">第 5 階段：新增頻段分配</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">未來規劃</span></h4>
+              <p data-i18n="ROADMAP_P5_TEXT">在 LQ 系列（LQ8、LQ4、LQ2、LQ16）獲得廣泛實際運用之後，將超越目前有限實驗模式的頻率分配，協調擴展至更多業餘頻段，包括 160m、80m 與 60m 以及 VHF/UHF，並配合國際頻段規劃。</p>
             </div>
           </div>
         </div>
