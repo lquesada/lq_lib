@@ -32,13 +32,15 @@
 
 // List of all supported language codes for the LQ Web Portal
 const supportedLanguages = [
-  'am', 'apc', 'apd', 'ar', 'arq', 'ary', 'arz', 'az', 'bho', 'bn',
-  'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'eu', 'fa',
-  'fi', 'fr', 'gl', 'gu', 'ha', 'he', 'hi', 'hu', 'id', 'it',
-  'ja', 'jv', 'kn', 'ko', 'ml', 'mr', 'my', 'nl', 'no', 'or',
-  'pa', 'pcm', 'pl', 'pt', 'ro', 'ru', 'sk', 'su', 'sv', 'sw',
-  'ta', 'te', 'th', 'tl', 'tr', 'uk', 'ur', 'uz', 'vi', 'wuu',
-  'yo', 'yue', 'zh'
+  'af', 'am', 'apc', 'apd', 'ar', 'arq', 'ary', 'arz', 'az', 'be',
+  'bg', 'bho', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en',
+  'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'ga', 'gl',
+  'gu', 'ha', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it',
+  'ja', 'jv', 'ka', 'kk', 'kn', 'ko', 'ky', 'lt', 'lv', 'mk',
+  'ml', 'mn', 'mr', 'ms', 'my', 'ne', 'nl', 'no', 'or', 'pa',
+  'pcm', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'si', 'sk', 'sl', 'sq',
+  'sr-cyrl', 'sr-latn', 'su', 'sv', 'sw', 'ta', 'te', 'tg', 'th', 'tl',
+  'tr', 'uk', 'ur', 'uz', 'vi', 'wuu', 'yo', 'yue', 'zh', 'zh-hant'
 ];
 
 function getLanguage() {

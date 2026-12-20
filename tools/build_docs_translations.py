@@ -55,24 +55,36 @@ BASE_URL = "https://lq8.org"
 
 # Ordered list of supported languages
 SUPPORTED_LANGUAGES = [
-    'en', 'es', 'pt', 'fr', 'it', 'de', 'ru', 'zh', 'ja', 'ko',
+    'en', 'es', 'pt-br', 'pt-pt', 'fr', 'it', 'de', 'ru', 'zh', 'zh-hant', 'ja', 'ko',
     'ar', 'hi', 'bn', 'ur', 'tr', 'vi', 'id', 'nl', 'pl', 'sv',
     'fi', 'da', 'no', 'cs', 'sk', 'hu', 'ro', 'el', 'he', 'th',
-    'ca', 'eu', 'gl', 'eo', 'fa', 'uk', 'sw', 'ha', 'yo', 'am',
-    'az', 'uz', 'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'or',
-    'my', 'tl', 'jv', 'su', 'bho', 'pcm', 'wuu', 'yue',
+    'ca', 'eu', 'gl', 'eo', 'fa', 'uk',
+    'bg', 'mk', 'sr-cyrl', 'sr-latn', 'hr', 'bs', 'sl', 'sq', 'be',
+    'lt', 'lv', 'et', 'is', 'ga', 'af',
+    'sw', 'ha', 'yo', 'am',
+    'az', 'uz', 'kk', 'ky', 'tg', 'mn', 'hy', 'ka',
+    'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'or', 'ne', 'si',
+    'my', 'tl', 'fil', 'ms', 'jv', 'su', 'bho', 'pcm', 'wuu', 'yue',
     'apc', 'apd', 'arq', 'ary', 'arz'
 ]
+
+# Old language URLs that now choose between two variants (the qFT8 website does the same): docs/<alias>/ and
+# docs/<alias>/live/ become small redirect pages, so every old link keeps working.
+LANGUAGE_ALIASES = {
+    'pt': {'name': 'Português', 'variants': ['pt-br', 'pt-pt'], 'default': 'pt-br'},
+}
 
 LANGUAGE_NAMES = {
     'en': 'English',
     'es': 'Español',
-    'pt': 'Português',
+    'pt-br': 'Português (Brasil)',
+    'pt-pt': 'Português (Portugal)',
     'fr': 'Français',
     'it': 'Italiano',
     'de': 'Deutsch',
     'ru': 'Русский',
-    'zh': '中文',
+    'zh': '简体中文',
+    'zh-hant': '繁體中文',
     'ja': '日本語',
     'ko': '한국어',
     'ar': 'العربية',
@@ -127,7 +139,32 @@ LANGUAGE_NAMES = {
     'apd': 'سوداني (Sudanese)',
     'arq': 'دزيرية (Algerian)',
     'ary': 'دارجة (Moroccan)',
-    'arz': 'مصري (Egyptian)'
+    'arz': 'مصري (Egyptian)',
+    'bg': 'Български',
+    'mk': 'Македонски',
+    'sr-cyrl': 'Српски (ћирилица)',
+    'sr-latn': 'Srpski (latinica)',
+    'hr': 'Hrvatski',
+    'bs': 'Bosanski',
+    'sl': 'Slovenščina',
+    'sq': 'Shqip',
+    'be': 'Беларуская',
+    'lt': 'Lietuvių',
+    'lv': 'Latviešu',
+    'et': 'Eesti',
+    'is': 'Íslenska',
+    'ga': 'Gaeilge',
+    'af': 'Afrikaans',
+    'kk': 'Қазақ тілі',
+    'ky': 'Кыргызча',
+    'tg': 'Тоҷикӣ',
+    'mn': 'Монгол',
+    'hy': 'Հայերեն',
+    'ka': 'ქართული',
+    'ne': 'नेपाली',
+    'si': 'සිංහල',
+    'fil': 'Filipino',
+    'ms': 'Bahasa Melayu'
 }
 
 RTL_LANGUAGES = {'ar', 'he', 'fa', 'ur', 'apc', 'apd', 'arq', 'ary', 'arz'}
@@ -199,14 +236,28 @@ def build_script_head(current_lang):
     redirect_logic = ""
     if current_lang == 'en':
         redirect_logic = """
+        // A browser / saved / ?lang= language tag -> one of our page codes (or null): pt-BR -> pt-br, other pt -> pt-pt,
+        // zh-TW/HK/MO/Hant -> zh-hant, sr-Latn -> sr-latn, other sr -> sr-cyrl, nb/nn -> no; else the tag or its base.
+        function lqResolveLang(tag) {
+          tag = String(tag || '').toLowerCase().replace(/_/g, '-');
+          if (!tag) return null;
+          if (supportedLanguages.includes(tag)) return tag;
+          const parts = tag.split('-'), base = parts[0];
+          if (base === 'pt') return (tag === 'pt' || parts.indexOf('br') > 0) ? 'pt-br' : 'pt-pt';
+          if (base === 'zh') return /-(hant|tw|hk|mo)(-|$)/.test(tag) ? 'zh-hant' : 'zh';
+          if (base === 'sr') return /-latn(-|$)/.test(tag) ? 'sr-latn' : 'sr-cyrl';
+          if (base === 'nb' || base === 'nn') return 'no';
+          return supportedLanguages.includes(base) ? base : null;
+        }
+
         // Auto-redirect block for root English page
         (function() {
           try {
             const urlParams = new URLSearchParams(window.location.search);
-            const queryLang = urlParams.get('lang');
+            const queryLang = lqResolveLang(urlParams.get('lang'));
             const isFile = window.location.protocol === 'file:';
 
-            if (queryLang && supportedLanguages.includes(queryLang)) {
+            if (queryLang) {
               try { localStorage.setItem('lq_user_lang', queryLang); } catch (e) {}
               if (queryLang !== 'en') {
                 const target = isFile ? queryLang + '/index.html' : queryLang + '/';
@@ -217,16 +268,16 @@ def build_script_head(current_lang):
 
             if (isFile || sessionStorage.getItem('lq_redirected')) return;
 
-            const savedLang = localStorage.getItem('lq_user_lang');
-            if (savedLang && savedLang !== 'en' && supportedLanguages.includes(savedLang)) {
+            const savedLang = lqResolveLang(localStorage.getItem('lq_user_lang'));
+            if (savedLang && savedLang !== 'en') {
               sessionStorage.setItem('lq_redirected', '1');
               window.location.replace(savedLang + '/');
               return;
             }
 
             if (!savedLang) {
-              const browserLang = (navigator.language || navigator.userLanguage || '').split('-')[0].toLowerCase();
-              if (browserLang && browserLang !== 'en' && supportedLanguages.includes(browserLang)) {
+              const browserLang = lqResolveLang(navigator.language || navigator.userLanguage || '');
+              if (browserLang && browserLang !== 'en') {
                 sessionStorage.setItem('lq_redirected', '1');
                 window.location.replace(browserLang + '/');
                 return;
@@ -531,6 +582,52 @@ def build_live_pages():
     print(f"✓ Live map pages: docs/live/ + {len(SUPPORTED_LANGUAGES) - 1} languages")
 
 
+def build_alias_redirects():
+    """docs/<alias>/index.html and docs/<alias>/live/index.html for LANGUAGE_ALIASES: pick the variant from the browser's
+    languages (pt-BR / plain pt -> pt-br, any other pt-* -> pt-pt), keep ?query and #hash, noindex + canonical."""
+    import html as htmlmod
+    for alias, a in LANGUAGE_ALIASES.items():
+        variants = a['variants']
+        for sub, depth in (("", "../"), ("live/", "../../")):
+            links = " - ".join(f'<a href="{depth}{v}/{sub}">{htmlmod.escape(LANGUAGE_NAMES[v])}</a>' for v in variants)
+            target_rule = ("(tag === alias || tag === alias + '-br') ? 'pt-br' : 'pt-pt'" if alias == 'pt'
+                           else repr(a['default']))
+            page = f"""<!DOCTYPE html>
+<html lang="{alias}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LQ8 - {htmlmod.escape(a['name'])}</title>
+  <link rel="canonical" href="{BASE_URL}/{a['default']}/{sub}">
+  <script>
+    (function () {{
+      var alias = "{alias}", target = "{a['default']}";
+      var wanted = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < wanted.length; i++) {{
+        var tag = String(wanted[i] || "").toLowerCase();
+        if (tag.split("-")[0] === alias) {{ target = {target_rule}; break; }}
+      }}
+      try {{ var saved = localStorage.getItem("lq_user_lang"); if (saved === alias) localStorage.setItem("lq_user_lang", target); }} catch (e) {{}}
+      location.replace("{depth}" + target + "/{sub}" + location.search + location.hash);
+    }})();
+  </script>
+</head>
+<body>
+  <p>{links}</p>
+</body>
+</html>
+"""
+            out_dir = os.path.join(DOCS_DIR, alias, sub.rstrip('/')) if sub else os.path.join(DOCS_DIR, alias)
+            os.makedirs(out_dir, exist_ok=True)
+            out = os.path.join(out_dir, "index.html")
+            old = open(out, encoding="utf-8").read() if os.path.exists(out) else None
+            if old != page:
+                with open(out, "w", encoding="utf-8") as f:
+                    f.write(page)
+    print(f"✓ Redirect pages for the old language URLs: {', '.join(sorted(LANGUAGE_ALIASES))}")
+
+
 def main():
     print("================================================================================")
     print("  LQ Digital Mode Portal — Static Translations Builder")
@@ -720,7 +817,11 @@ def main():
       .btn-nav-share span { display: none; }
       .btn-nav-share { padding: 5px 8px; }
       .nav-actions { gap: 6px; }
-    }"""
+    }
+    /* Languages with long nav labels: first tighter, then the links hide as on a phone (fitNav() at the end of the page) */
+    .nav-container.nav-tight .nav-links { gap: 10px; }
+    .nav-container.nav-tight .nav-links a { font-size: 0.78rem; }
+    .nav-container.nav-hide .nav-links { display: none; }"""
 
     header_css_pattern = r'\n\s*/\* Header \*/[\s\S]*?(?=\n[ \t]*\.btn\s*\{)'
     if re.search(header_css_pattern, fixed_html):
@@ -784,6 +885,9 @@ def main():
 
     # 7. The live map pages (docs/live/ + docs/<lang>/live/)
     build_live_pages()
+
+    # 7b. The old language URLs (docs/pt/ ...) that now choose between two variants
+    build_alias_redirects()
 
     # 8. Generate sitemap.xml
     sitemap_xml = build_sitemap()

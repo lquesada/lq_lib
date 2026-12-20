@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="zh-hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LQ8 數位模式</title>
+  <meta name="description" content="新一代業餘無線電數位模式家族（LQ8、LQ4、LQ2、LQ16）。60s 內完成完整的 4 步通聯，完整交換網格 &amp; 信號報告（FT8 需 75–90s）；單載波 pileup 速度提升 4×（240 vs 60 QSOs/h），功率損失 0.0 dB；藉由可變長度前綴編碼達到 -21.0 dB SNR 靈敏度。Android 版 qFT8 原生支援。">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lq8.org/zh-hant/">
+  <meta property="og:title" content="LQ8 數位模式">
+  <meta property="og:description" content="60s 內完成完整的 4 步通聯，完整交換網格 &amp; 信號報告（FT8 需 75–90s）；單載波 pileup 速度提升 4×（240 vs 60 QSOs/h），功率損失 0.0 dB。連續相位 8-GFSK 搭配可變長度前綴編碼。Android 版 qFT8 原生支援。">
+  <meta property="og:image" content="https://lq8.org/img/og_banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://lq8.org/zh-hant/">
+  <meta name="twitter:title" content="LQ8 數位模式">
+  <meta name="twitter:description" content="60s 內完成完整的 4 步通聯，完整交換網格 &amp; 信號報告（FT8 需 75–90s）；單載波 pileup 速度提升 4×（240 vs 60 QSOs/h），功率損失 0.0 dB。連續相位 8-GFSK 搭配可變長度前綴編碼。Android 版 qFT8 原生支援。">
+  <!-- SEO Canonical & Hreflang Tags -->
+  <link rel="canonical" href="https://lq8.org/zh-hant/">
+  <link rel="alternate" hreflang="x-default" href="https://lq8.org/">
+  <link rel="alternate" hreflang="en" href="https://lq8.org/">
+  <link rel="alternate" hreflang="es" href="https://lq8.org/es/">
+  <link rel="alternate" hreflang="pt-br" href="https://lq8.org/pt-br/">
+  <link rel="alternate" hreflang="pt-pt" href="https://lq8.org/pt-pt/">
+  <link rel="alternate" hreflang="fr" href="https://lq8.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://lq8.org/it/">
+  <link rel="alternate" hreflang="de" href="https://lq8.org/de/">
+  <link rel="alternate" hreflang="ru" href="https://lq8.org/ru/">
+  <link rel="alternate" hreflang="zh" href="https://lq8.org/zh/">
+  <link rel="alternate" hreflang="zh-hant" href="https://lq8.org/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://lq8.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://lq8.org/ko/">
+  <link rel="alternate" hreflang="ar" href="https://lq8.org/ar/">
+  <link rel="alternate" hreflang="hi" href="https://lq8.org/hi/">
+  <link rel="alternate" hreflang="bn" href="https://lq8.org/bn/">
+  <link rel="alternate" hreflang="ur" href="https://lq8.org/ur/">
+  <link rel="alternate" hreflang="tr" href="https://lq8.org/tr/">
+  <link rel="alternate" hreflang="vi" href="https://lq8.org/vi/">
+  <link rel="alternate" hreflang="id" href="https://lq8.org/id/">
+  <link rel="alternate" hreflang="nl" href="https://lq8.org/nl/">
+  <link rel="alternate" hreflang="pl" href="https://lq8.org/pl/">
+  <link rel="alternate" hreflang="sv" href="https://lq8.org/sv/">
+  <link rel="alternate" hreflang="fi" href="https://lq8.org/fi/">
+  <link rel="alternate" hreflang="da" href="https://lq8.org/da/">
+  <link rel="alternate" hreflang="no" href="https://lq8.org/no/">
+  <link rel="alternate" hreflang="cs" href="https://lq8.org/cs/">
+  <link rel="alternate" hreflang="sk" href="https://lq8.org/sk/">
+  <link rel="alternate" hreflang="hu" href="https://lq8.org/hu/">
+  <link rel="alternate" hreflang="ro" href="https://lq8.org/ro/">
+  <link rel="alternate" hreflang="el" href="https://lq8.org/el/">
+  <link rel="alternate" hreflang="he" href="https://lq8.org/he/">
+  <link rel="alternate" hreflang="th" href="https://lq8.org/th/">
+  <link rel="alternate" hreflang="ca" href="https://lq8.org/ca/">
+  <link rel="alternate" hreflang="eu" href="https://lq8.org/eu/">
+  <link rel="alternate" hreflang="gl" href="https://lq8.org/gl/">
+  <link rel="alternate" hreflang="eo" href="https://lq8.org/eo/">
+  <link rel="alternate" hreflang="fa" href="https://lq8.org/fa/">
+  <link rel="alternate" hreflang="uk" href="https://lq8.org/uk/">
+  <link rel="alternate" hreflang="bg" href="https://lq8.org/bg/">
+  <link rel="alternate" hreflang="mk" href="https://lq8.org/mk/">
+  <link rel="alternate" hreflang="sr-cyrl" href="https://lq8.org/sr-cyrl/">
+  <link rel="alternate" hreflang="sr-latn" href="https://lq8.org/sr-latn/">
+  <link rel="alternate" hreflang="hr" href="https://lq8.org/hr/">
+  <link rel="alternate" hreflang="bs" href="https://lq8.org/bs/">
+  <link rel="alternate" hreflang="sl" href="https://lq8.org/sl/">
+  <link rel="alternate" hreflang="sq" href="https://lq8.org/sq/">
+  <link rel="alternate" hreflang="be" href="https://lq8.org/be/">
+  <link rel="alternate" hreflang="lt" href="https://lq8.org/lt/">
+  <link rel="alternate" hreflang="lv" href="https://lq8.org/lv/">
+  <link rel="alternate" hreflang="et" href="https://lq8.org/et/">
+  <link rel="alternate" hreflang="is" href="https://lq8.org/is/">
+  <link rel="alternate" hreflang="ga" href="https://lq8.org/ga/">
+  <link rel="alternate" hreflang="af" href="https://lq8.org/af/">
+  <link rel="alternate" hreflang="sw" href="https://lq8.org/sw/">
+  <link rel="alternate" hreflang="ha" href="https://lq8.org/ha/">
+  <link rel="alternate" hreflang="yo" href="https://lq8.org/yo/">
+  <link rel="alternate" hreflang="am" href="https://lq8.org/am/">
+  <link rel="alternate" hreflang="az" href="https://lq8.org/az/">
+  <link rel="alternate" hreflang="uz" href="https://lq8.org/uz/">
+  <link rel="alternate" hreflang="kk" href="https://lq8.org/kk/">
+  <link rel="alternate" hreflang="ky" href="https://lq8.org/ky/">
+  <link rel="alternate" hreflang="tg" href="https://lq8.org/tg/">
+  <link rel="alternate" hreflang="mn" href="https://lq8.org/mn/">
+  <link rel="alternate" hreflang="hy" href="https://lq8.org/hy/">
+  <link rel="alternate" hreflang="ka" href="https://lq8.org/ka/">
+  <link rel="alternate" hreflang="ta" href="https://lq8.org/ta/">
+  <link rel="alternate" hreflang="te" href="https://lq8.org/te/">
+  <link rel="alternate" hreflang="mr" href="https://lq8.org/mr/">
+  <link rel="alternate" hreflang="gu" href="https://lq8.org/gu/">
+  <link rel="alternate" hreflang="kn" href="https://lq8.org/kn/">
+  <link rel="alternate" hreflang="ml" href="https://lq8.org/ml/">
+  <link rel="alternate" hreflang="pa" href="https://lq8.org/pa/">
+  <link rel="alternate" hreflang="or" href="https://lq8.org/or/">
+  <link rel="alternate" hreflang="ne" href="https://lq8.org/ne/">
+  <link rel="alternate" hreflang="si" href="https://lq8.org/si/">
+  <link rel="alternate" hreflang="my" href="https://lq8.org/my/">
+  <link rel="alternate" hreflang="tl" href="https://lq8.org/tl/">
+  <link rel="alternate" hreflang="fil" href="https://lq8.org/fil/">
+  <link rel="alternate" hreflang="ms" href="https://lq8.org/ms/">
+  <link rel="alternate" hreflang="jv" href="https://lq8.org/jv/">
+  <link rel="alternate" hreflang="su" href="https://lq8.org/su/">
+  <link rel="alternate" hreflang="bho" href="https://lq8.org/bho/">
+  <link rel="alternate" hreflang="pcm" href="https://lq8.org/pcm/">
+  <link rel="alternate" hreflang="wuu" href="https://lq8.org/wuu/">
+  <link rel="alternate" hreflang="yue" href="https://lq8.org/yue/">
+  <link rel="alternate" hreflang="apc" href="https://lq8.org/apc/">
+  <link rel="alternate" hreflang="apd" href="https://lq8.org/apd/">
+  <link rel="alternate" hreflang="arq" href="https://lq8.org/arq/">
+  <link rel="alternate" hreflang="ary" href="https://lq8.org/ary/">
+  <link rel="alternate" hreflang="arz" href="https://lq8.org/arz/">
+  <!-- End SEO Canonical & Hreflang Tags -->
+  <!-- Language Switcher & Redirection -->
+  <script>
+    const supportedLanguages = ["en", "es", "pt-br", "pt-pt", "fr", "it", "de", "ru", "zh", "zh-hant", "ja", "ko", "ar", "hi", "bn", "ur", "tr", "vi", "id", "nl", "pl", "sv", "fi", "da", "no", "cs", "sk", "hu", "ro", "el", "he", "th", "ca", "eu", "gl", "eo", "fa", "uk", "bg", "mk", "sr-cyrl", "sr-latn", "hr", "bs", "sl", "sq", "be", "lt", "lv", "et", "is", "ga", "af", "sw", "ha", "yo", "am", "az", "uz", "kk", "ky", "tg", "mn", "hy", "ka", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "ne", "si", "my", "tl", "fil", "ms", "jv", "su", "bho", "pcm", "wuu", "yue", "apc", "apd", "arq", "ary", "arz"];
+
+        function onLanguageChange(lang) {
+          if (!supportedLanguages.includes(lang)) return;
+          try { localStorage.setItem('lq_user_lang', lang); } catch (e) {}
+          const isFile = window.location.protocol === 'file:';
+
+          // Determine relative root prefix universally from current URL pathname
+          let rootPrefix = './';
+          const pathParts = window.location.pathname.split('/').filter(Boolean);
+          const lastPart = pathParts[pathParts.length - 1] || '';
+          const secondLastPart = pathParts[pathParts.length - 2] || '';
+          if (supportedLanguages.includes(lastPart) || (lastPart === 'index.html' && supportedLanguages.includes(secondLastPart))) {
+            rootPrefix = '../';
+          }
+
+          if (lang === 'en') {
+            window.location.href = isFile ? rootPrefix + 'index.html' : rootPrefix;
+          } else {
+            window.location.href = isFile ? rootPrefix + lang + '/index.html' : rootPrefix + lang + '/';
+          }
+        }
+      </script>
+  <!-- End Language Switcher & Redirection -->
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../live/lqlive.css">
+  <style>
+    .lqlive-mini { display: flex; flex-direction: column; gap: 12px; }
+    .lqlive-mini-map { position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: var(--radius-md);
+      border: 1px solid var(--border-card); cursor: pointer; }
+    .lqlive-mini-map .lqmap-svg { cursor: pointer; }
+    .lqlive-mini-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+    .lqlive-mini-bar .btn { margin-inline-start: auto; }
+    .lqlive-mini-dx { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 14px; }
+    .lqlive-mini-dx .lqlive-dx-item { cursor: default; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #07090e;
+      --bg-secondary: #0d121d;
+      --bg-card: rgba(16, 23, 38, 0.75);
+      --bg-card-hover: rgba(22, 32, 54, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(56, 189, 248, 0.15);
+      --border-focus: rgba(56, 189, 248, 0.5);
+      
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.25);
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text: #f8fafc;
+      --surface: rgba(16, 23, 38, 0.75);
+      --surface-card: rgba(16, 23, 38, 0.75);
+      --transition: 0.2s ease;
+      
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-heading: 'Outfit', 'Inter', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    html.i18n-loading body {
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: opacity 0.1s ease-in;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo {
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .brand-logo:hover { text-decoration: none; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      flex-shrink: 0;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color var(--transition);
+      line-height: 1;
+    }
+    .nav-links a:hover {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* Header Actions & Share Button */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn-nav-share {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-full);
+      padding: 5px 12px;
+      color: var(--cyan);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: all var(--transition);
+      flex-shrink: 0;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .btn-nav-share:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Language Selector Dropdown */
+    .lang-selector-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 23, 38, 0.85);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: border-color var(--transition), background var(--transition);
+      flex-shrink: 0;
+    }
+    .lang-selector-wrapper:hover {
+      border-color: var(--cyan);
+      background: rgba(22, 32, 54, 0.95);
+    }
+    .lang-icon {
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+    .lang-dropdown {
+      background: transparent;
+      color: var(--text-primary);
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      padding: 1px 2px;
+    }
+    .lang-dropdown option {
+      background: #07090e;
+      color: #f8fafc;
+    }
+
+    @media (max-width: 1120px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.82rem; }
+      .nav-container { padding: 9px 18px; gap: 12px; }
+    }
+    @media (max-width: 920px) {
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.78rem; }
+      .brand-logo { font-size: 1.25rem; }
+      .lang-selector-wrapper { padding: 3px 7px; gap: 3px; }
+      .lang-dropdown { font-size: 0.78rem; }
+      .btn-nav-share { padding: 4px 9px; font-size: 0.78rem; gap: 4px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-container { padding: 9px 16px; }
+    }
+    @media (max-width: 480px) {
+      .btn-nav-share span { display: none; }
+      .btn-nav-share { padding: 5px 8px; }
+      .nav-actions { gap: 6px; }
+    }
+    /* Languages with long nav labels: first tighter, then the links hide as on a phone (fitNav() at the end of the page) */
+    .nav-container.nav-tight .nav-links { gap: 10px; }
+    .nav-container.nav-tight .nav-links a { font-size: 0.78rem; }
+    .nav-container.nav-hide .nav-links { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #030712;
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-focus);
+      color: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 20px;
+      text-align: center;
+    }
+    .hero-mode-header {
+      margin-bottom: 20px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-mode-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 10%, #bae6fd 60%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.3));
+    }
+    .hero-mode-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(1.0rem, 1.6vw, 1.25rem);
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 0.01em;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.0rem, 4.0vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 0;
+      color: #f1f5f9;
+    }
+    .hero h1 span[data-i18n="HERO_TITLE_2"],
+    .hero-title-subline {
+      display: inline-block;
+      font-size: clamp(1.15rem, 2.35vw, 2.15rem);
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 3px 0;
+    }
+    @media (min-width: 680px) {
+      .hero h1 span[data-i18n="HERO_TITLE_2"],
+      .hero-title-subline {
+        white-space: nowrap;
+      }
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 860px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .hero-sub-note {
+      font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+      color: #94a3b8;
+      max-width: 860px;
+      margin: 12px auto 0;
+      line-height: 1.55;
+    }
+    .hero-sub-note strong {
+      color: var(--amber);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--cyan), #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }    /* Hero Pitch Grid */
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 40px 0 10px;
+      text-align: left;
+    }
+    .pitch-card {
+      background: linear-gradient(135deg, rgba(16, 23, 38, 0.85), rgba(12, 74, 110, 0.2));
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+    .pitch-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .pitch-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    .badge-speedup { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-pileup { background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-phy { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .pitch-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .pitch-stat {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      margin: 4px 0 10px;
+    }
+    .pitch-stat .stat-main {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .pitch-stat .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .pitch-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .pitch-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+    .pitch-list li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+    }
+    .pitch-list li .check {
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+    }
+    .badge-icon { width: 13px; height: 13px; flex-shrink: 0; }
+    .check-icon { width: 13px; height: 13px; flex-shrink: 0; }
+    .hero-sub-note svg { vertical-align: -3px; margin-right: 4px; color: var(--amber); }
+    /* Community & Share Grid (Three-Pane Layout) */
+    .community-share-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin: 0 0 48px;
+    }
+
+    /* Shared CTA Card Base */
+    .community-cta-card {
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .community-cta-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      z-index: 1;
+    }
+    .community-cta-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .community-cta-header h4 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .community-cta-body {
+      font-size: 0.90rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 22px;
+      flex-grow: 1;
+      z-index: 1;
+    }
+    .community-cta-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    /* Telegram Card */
+    .telegram-cta-card {
+      background: linear-gradient(135deg, rgba(16, 23, 38, 0.95), rgba(36, 161, 222, 0.20));
+      border: 1px solid rgba(36, 161, 222, 0.38);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(36, 161, 222, 0.12);
+    }
+    .telegram-cta-card:hover {
+      border-color: rgba(36, 161, 222, 0.70);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 30px rgba(36, 161, 222, 0.28);
+    }
+    .telegram-cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(36, 161, 222, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .telegram-cta-icon {
+      background: rgba(36, 161, 222, 0.15);
+      border: 1px solid rgba(36, 161, 222, 0.35);
+      color: #29b6f6;
+      filter: drop-shadow(0 0 10px rgba(36, 161, 222, 0.4));
+    }
+    .btn-telegram {
+      background: linear-gradient(135deg, #0088cc, #0077b5);
+      color: #ffffff;
+      border: 1px solid rgba(41, 182, 246, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 136, 204, 0.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-telegram:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 136, 204, 0.55);
+      color: #ffffff;
+    }
+
+    /* Share Card */
+    .share-cta-card {
+      background: linear-gradient(135deg, rgba(16, 23, 38, 0.95), rgba(14, 116, 144, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+    .share-cta-card:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 30px rgba(56, 189, 248, 0.25);
+    }
+    .share-cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .share-cta-icon {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+    }
+
+
+    /* Mail Card */
+    .mail-cta-card {
+      background: linear-gradient(135deg, rgba(16, 23, 38, 0.95), rgba(16, 185, 129, 0.18));
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(16, 185, 129, 0.12);
+    }
+    .mail-cta-card:hover {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 30px rgba(16, 185, 129, 0.25);
+    }
+    .mail-cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .mail-cta-icon {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.4));
+    }
+    .btn-mail {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-mail:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.55);
+      color: #ffffff;
+    }
+
+    /* Footer Share Button */
+    .footer-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.80rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .footer-share-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    @media (max-width: 1024px) {
+      .community-share-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .telegram-cta-card, .share-cta-card, .mail-cta-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+      .telegram-cta-content, .share-cta-content, .mail-cta-content {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn-telegram, .btn-share, .btn-mail {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+
+    /* Centered Share Modal Backdrop & Card */
+    .share-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .share-modal-backdrop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .share-modal-card {
+      background: linear-gradient(145deg, rgba(20, 29, 48, 0.96), rgba(12, 17, 29, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 189, 248, 0.2);
+      max-width: 480px;
+      width: 100%;
+      padding: 32px 28px;
+      text-align: center;
+      transform: scale(0.92) translateY(12px);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .share-modal-backdrop.show .share-modal-card {
+      transform: scale(1) translateY(0);
+    }
+    .share-modal-icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #34d399;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+    .share-modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .share-modal-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+    .share-modal-link-box {
+      background: rgba(7, 9, 14, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+      word-break: break-all;
+    }
+    .share-modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-modal-ok {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border: none;
+      padding: 12px 42px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+      transition: all 0.2s ease;
+      min-width: 140px;
+    }
+    .btn-modal-ok:hover {
+      background: linear-gradient(135deg, #0369a1, #075985);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+      transform: translateY(-1px);
+    }
+    .btn-modal-ok:active {
+      transform: translateY(1px);
+    }
+
+    /* Sections */
+    .section { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
+    .section-header {
+      text-align: center;
+      max-width: 100%;
+      margin: 0 auto 32px;
+    }
+    .section-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Mode Showcase & Comparison */
+    .mode-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .mode-tab-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(37, 99, 235, 0.25));
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+    .adif-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .adif-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+    .adif-tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(37, 99, 235, 0.25));
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+    .mode-details-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+    .mode-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .spec-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .spec-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .spec-value { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+    .spec-value.highlight { color: var(--cyan); }
+    
+    .mode-compare-box {
+      background: rgba(56, 189, 248, 0.05);
+      border-left: 4px solid var(--cyan);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .mode-compare-title { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .mode-compare-title strong { color: var(--cyan); }
+    .mode-compare-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 16px; margin-top: 10px; }
+    .mode-compare-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.86rem; color: var(--text-primary); }
+    .mode-compare-list li span.bullet { color: var(--cyan); font-weight: bold; flex-shrink: 0; }
+    .mode-compare-list li strong { color: var(--text-primary); }
+
+    /* Featured App Card (qFT8) */
+    .qft8-featured-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(12, 74, 110, 0.35));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--cyan-glow);
+      text-align: left;
+    }
+    .qft8-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .qft8-tagline { color: var(--cyan); font-weight: 600; font-size: 0.92rem; margin-bottom: 12px; }
+    .qft8-desc { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 18px; line-height: 1.55; }
+    .qft8-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .qft8-feat-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text-primary); }
+    .qft8-feat-item span { color: var(--emerald); font-weight: bold; }
+    .qft8-preview-wrap { display: flex; justify-content: center; align-items: center; }
+    .qft8-preview-link {
+      display: inline-block;
+      border-radius: 50%;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+    .qft8-preview-link:hover {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 24px rgba(0, 229, 255, 0.45));
+    }
+    .qft8-preview-img {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
+    }
+
+    /* Long button labels (some languages) wrap on a phone instead of widening the page */
+    @media (max-width: 480px) {
+      .btn { white-space: normal !important; max-width: 100%; text-align: center; }
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      margin-top: 16px;
+    }
+    .frequencies-table-container {
+      max-width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .frequencies-box {
+      max-width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 860px) {
+      .frequencies-table-container,
+      .frequencies-box {
+        max-width: 100%;
+      }
+    }
+    table.spec-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+    table.spec-table th {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 12px 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    table.spec-table th.th-lq {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border-bottom: 2px solid var(--cyan);
+    }
+    table.spec-table th.th-existing {
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+    table.spec-table th.col-step,
+    table.spec-table td.col-step {
+      width: 140px;
+      min-width: 135px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    table.spec-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); color: var(--text-secondary); }
+    table.spec-table td.td-lq { background: rgba(56, 189, 248, 0.02); }
+    table.spec-table td.td-existing { color: var(--text-muted); font-size: 0.82rem; opacity: 0.75; }
+    table.spec-table tr:last-child td { border-bottom: none; }
+    table.spec-table tr:hover td { background: rgba(255, 255, 255, 0.03); color: var(--text-primary); }
+    .radio-val { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); }
+    .badge-lq { color: var(--cyan); font-weight: 700; }
+
+    /* Open Source Library Card */
+    .library-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+    .library-content h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .library-content p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; }
+    .library-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Roadmap */
+    .roadmap-list { display: grid; gap: 14px; }
+    .roadmap-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .roadmap-status-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .status-done { background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid var(--emerald); }
+    .status-active { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid var(--cyan); box-shadow: 0 0 12px var(--cyan-glow); }
+    .status-upcoming { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid var(--amber); }
+    .roadmap-content h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .roadmap-content p { font-size: 0.88rem; color: var(--text-secondary); }
+    .pill { font-size: 0.7rem; padding: 2px 7px; border-radius: var(--radius-full); font-weight: 700; text-transform: uppercase; }
+    .pill-emerald { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
+    .pill-cyan { background: rgba(56, 189, 248, 0.2); color: var(--cyan); }
+    .pill-purple { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .pill-amber { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+
+    /* Technical Specifications */
+    .tech-details-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-top: 16px;
+    }
+    .tech-sub-section { margin-top: 36px; }
+    .tech-sub-section:first-child { margin-top: 0; }
+    .tech-sub-section h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    .tech-sub-section p { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+    /* Inspector */
+    .inspector-card { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; }
+    .presets-category-title { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin: 10px 0 6px; }
+    .presets-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .preset-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--cyan); color: var(--text-primary); }
+    .preset-btn.active { background: var(--cyan); color: #0c4a6e; border-color: var(--cyan); font-weight: 700; }
+    .inspector-display {
+      background: #030712;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    .display-row { display: flex; margin-bottom: 8px; gap: 14px; }
+    .display-row:last-child { margin-bottom: 0; }
+    .display-label { color: var(--text-muted); width: 140px; flex-shrink: 0; font-weight: 600; }
+    .display-val { color: var(--text-primary); word-break: break-all; }
+    .display-val.hex { color: var(--emerald); font-weight: 700; }
+    .display-val.crc { color: var(--amber); font-weight: 700; }
+
+    .waterfall-img-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #030712;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+    .waterfall-img-wrap img { width: 100%; height: auto; display: block; }
+
+    /* Footer */
+    .footer { background: #030712; border-top: 1px solid var(--border-subtle); padding: 48px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px; margin-bottom: 32px; }
+    .footer-col h5 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 12px; color: var(--text-primary); }
+    .footer-col ul { list-style: none; display: grid; gap: 8px; }
+    .footer-col a { color: var(--text-secondary); font-size: 0.86rem; }
+    .footer-col a:hover { color: var(--cyan); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .mode-specs-grid { grid-template-columns: repeat(3, 1fr); }
+      .qft8-featured-card { grid-template-columns: 1fr; }
+      .library-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mode-specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .qft8-features { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Speed-Up 4-Column Side-by-Side Comparison ─────────────── */
+    .speedup-quad-grid {
+      display: grid;
+      grid-template-columns: 0.76fr 0.94fr 1.25fr 1.25fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (min-width: 1201px) {
+      .speedup-quad-grid > .flow-card:nth-child(2) {
+        margin-right: 10.5px;
+      }
+      .speedup-quad-grid > .flow-card:nth-child(3) {
+        margin-left: 10.5px;
+      }
+    }
+    @media (max-width: 1200px) {
+      .speedup-quad-grid {
+        grid-template-columns: 1fr 1.35fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .speedup-quad-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flow-card-ft8 {
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+    .flow-card-highlight {
+      background: rgba(15, 23, 42, 0.85);
+      border-color: rgba(0, 212, 255, 0.35);
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.08);
+    }
+    .flow-card-ultra {
+      background: rgba(15, 23, 42, 0.85);
+      border-color: rgba(52, 211, 153, 0.35);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.10);
+    }
+    .flow-card-header {
+      padding: 12px 14px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .flow-card-header h4 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .flow-card-context-note {
+      font-size: 0.82rem;
+      color: var(--amber);
+      font-weight: 600;
+      padding: 6px 14px 2px;
+      text-align: left;
+    }
+    .flow-steps {
+      padding: 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-grow: 1;
+    }
+    .flow-step {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .flow-step-num {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .flow-card-highlight .flow-step-num { background: rgba(0,212,255,0.15); color: var(--cyan); }
+    .flow-card-ultra    .flow-step-num { background: rgba(52,211,153,0.15); color: var(--emerald); }
+    .flow-step-msg {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.83rem;
+      letter-spacing: -0.015em;
+      background: rgba(255,255,255,0.04);
+      border-radius: 4px;
+      padding: 0 6px;
+      height: 24px;
+      line-height: 24px;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .msg-lq { color: var(--cyan); }
+    .flow-card-ultra .msg-lq { color: var(--emerald); }
+    .speedup-quad-grid > .flow-card:nth-child(3) .flow-steps {
+      padding: 10px 5px;
+    }
+    .speedup-quad-grid > .flow-card:nth-child(3) .flow-step-msg {
+      font-size: 0.67rem;
+      letter-spacing: -0.035em;
+      padding: 0 4px;
+      height: 22px;
+      line-height: 22px;
+    }
+    .flow-card-ultra .flow-step-msg { letter-spacing: -0.025em; }
+    .flow-step-empty {
+      color: var(--text-muted) !important;
+      font-style: italic;
+      font-size: 0.80rem !important;
+      background: rgba(255, 255, 255, 0.02) !important;
+      border: 1px dashed rgba(255, 255, 255, 0.12) !important;
+    }
+    .flow-summary {
+      padding: 10px 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+    .summary-slow  { border-top-color: rgba(245,158,11,0.25); color: var(--text-secondary); }
+    .summary-fast  { border-top-color: rgba(0,212,255,0.25); color: var(--text-primary); }
+    .summary-ultra { border-top-color: rgba(52,211,153,0.25); color: var(--text-primary); }
+  
+    
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#" class="brand-logo"><span class="gradient-text">LQ8</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#overview" data-i18n="NAV_OVERVIEW">概覽</a></li>
+        <li><a href="#operation" data-i18n="NAV_OPERATION">操作</a></li>
+        <li><a href="#speedup" data-i18n="NAV_SPEEDUP">提速</a></li>
+        <li><a href="#roadmap" data-i18n="NAV_ROADMAP">路線圖</a></li>
+        <li><a href="#technical" data-i18n="NAV_TECH_SPECS">規格</a></li>
+        <li><a href="#community" data-i18n="NAV_COMMUNITY">社群</a></li>
+        <li><a href="live/" data-i18n="NAV_LIVE">即時地圖</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="btn-nav-share" class="btn-nav-share" onclick="shareLQModes()" aria-label="Share lq8.org" title="Share lq8.org">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span data-i18n="NAV_SHARE">分享</span>
+        </button>
+
+        <div class="lang-selector-wrapper">
+          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <select id="lang-select" class="lang-dropdown" onchange="onLanguageChange(this.value)" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt-br">Português (Brasil)</option>
+            <option value="pt-pt">Português (Portugal)</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="de">Deutsch</option>
+            <option value="ru">Русский</option>
+            <option value="zh">简体中文</option>
+            <option value="zh-hant" selected>繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="ur">اردو</option>
+            <option value="tr">Türkçe</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="nl">Nederlands</option>
+            <option value="pl">Polski</option>
+            <option value="sv">Svenska</option>
+            <option value="fi">Suomi</option>
+            <option value="da">Dansk</option>
+            <option value="no">Norsk</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="hu">Magyar</option>
+            <option value="ro">Română</option>
+            <option value="el">Ελληνικά</option>
+            <option value="he">עברית</option>
+            <option value="th">ไทย</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="eo">Esperanto</option>
+            <option value="fa">فارسی</option>
+            <option value="uk">Українська</option>
+            <option value="bg">Български</option>
+            <option value="mk">Македонски</option>
+            <option value="sr-cyrl">Српски (ћирилица)</option>
+            <option value="sr-latn">Srpski (latinica)</option>
+            <option value="hr">Hrvatski</option>
+            <option value="bs">Bosanski</option>
+            <option value="sl">Slovenščina</option>
+            <option value="sq">Shqip</option>
+            <option value="be">Беларуская</option>
+            <option value="lt">Lietuvių</option>
+            <option value="lv">Latviešu</option>
+            <option value="et">Eesti</option>
+            <option value="is">Íslenska</option>
+            <option value="ga">Gaeilge</option>
+            <option value="af">Afrikaans</option>
+            <option value="sw">Kiswahili</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="am">አማርኛ</option>
+            <option value="az">Azərbaycan</option>
+            <option value="uz">Oʻzbekcha</option>
+            <option value="kk">Қазақ тілі</option>
+            <option value="ky">Кыргызча</option>
+            <option value="tg">Тоҷикӣ</option>
+            <option value="mn">Монгол</option>
+            <option value="hy">Հայերեն</option>
+            <option value="ka">ქართული</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ml">മലയാളം</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="or">ଓଡ଼ିଆ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="my">မြန်မာဘာသာ</option>
+            <option value="tl">Tagalog</option>
+            <option value="fil">Filipino</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="jv">Basa Jawa</option>
+            <option value="su">Basa Sunda</option>
+            <option value="bho">भोजपुरी</option>
+            <option value="pcm">Naijá</option>
+            <option value="wuu">吴语</option>
+            <option value="yue">粵語</option>
+            <option value="apc">شامي (Levantine)</option>
+            <option value="apd">سوداني (Sudanese)</option>
+            <option value="arq">دزيرية (Algerian)</option>
+            <option value="ary">دارجة (Moroccan)</option>
+            <option value="arz">مصري (Egyptian)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <!-- Hero Mode Header -->
+        <div class="hero-mode-header">
+          <div class="hero-mode-title" data-i18n="HERO_MODE_TITLE">LQ8 數位模式</div>
+        </div>
+
+        <h1>
+          <span data-i18n="HERO_TITLE_1">60 秒完成完整的 4 步通聯</span><br>
+          <span class="hero-title-subline" data-i18n="HERO_TITLE_2">單載波 pileup 速度提升 4×（240 vs 60 QSOs/h）</span><br>
+          <span data-i18n="HERO_TITLE_3">功率損失 0.0 dB</span>
+        </h1>
+
+        <p class="hero-sub" style="margin-top: 18px;" data-i18n="HERO_SUBTITLE"><strong>LQ8</strong> 是新一代業餘無線電弱信號協定，在完全相同、久經實戰考驗的 <strong>FT8 實體傳輸層</strong>（8-GFSK、50&nbsp;Hz、&minus;21.0&nbsp;dB SNR）之上，以可變長度前綴碼重新設計訊息封裝。雙向交換網格、信號報告與 73 確認，<strong>4 次發射（60s vs 75–90s）</strong>即可完成完整通聯；在 pileup 中可達 <strong>240 QSOs/h（單載波 FT8 的 4×，每 30s 完成 2 個 QSO）</strong>，RF 功率損失 0.0 dB（雙載波可擴展至 <strong>480 QSOs/h</strong>）。</p>
+
+        <div style="display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 24px; flex-wrap: wrap;">
+          <a href="#operation" class="btn btn-primary" data-i18n="HERO_BTN_DISCOVER">認識 LQ8 &rarr;</a>
+          <a href="http://arxiv.org/abs/2609.06427" target="_blank" class="btn btn-secondary" data-i18n="HERO_BTN_PAPER">閱讀論文 &amp; 規格（PDF）</a>
+        </div>
+
+        <!-- 4 Pitch Cards Grid -->
+        <div class="pitch-grid">
+          <!-- Card 1 -->
+          <div class="pitch-card">
+            <div class="pitch-card-badge badge-speedup" data-i18n="PITCH_CARD_1_BADGE">60s QSO 提速</div>
+            <h3 data-i18n="PITCH_CARD_1_TITLE">1 對 1 通聯</h3>
+            <div class="pitch-stat">
+              <span class="stat-main" data-i18n="PITCH_CARD_1_STAT_MAIN">60s</span>
+              <span class="stat-sub" data-i18n="PITCH_CARD_1_STAT_SUB">/ 4 步（60 QSO/h）</span>
+            </div>
+            <p class="pitch-desc" data-i18n="PITCH_CARD_1_DESC">透過最佳化的 4 步交換（CQ &rarr; CALL &rarr; REPORT+73 &rarr; 73），以 4 次發射完成完整通聯（FT8 標準流程需 90s，使用 RR73 需 75s，LQ8 只需 60s），並保有完整的參考靈敏度。</p>
+            <ul class="pitch-list">
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_1_LI_1">4 次發射 vs FT8 的 5–6 次</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_1_LI_2">每小時 60 次通聯（FT8 為 40–48 次）</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_1_LI_3">功率損失 0.0 dB</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="pitch-card">
+            <div class="pitch-card-badge badge-pileup" data-i18n="PITCH_CARD_2_BADGE">4× pileup 速度</div>
+            <h3 data-i18n="PITCH_CARD_2_TITLE">高密度 pileup</h3>
+            <div class="pitch-stat">
+              <span class="stat-main" data-i18n="PITCH_CARD_2_STAT_MAIN">4.0×</span>
+              <span class="stat-sub" data-i18n="PITCH_CARD_2_STAT_SUB">單載波（240 vs 60/h）</span>
+            </div>
+            <p class="pitch-desc" data-i18n="PITCH_CARD_2_DESC">在連續的 pileup 中，第 3 時槽與在分頻（split）頻率上呼叫的新電台重疊，在單一載波上以 0.0 dB 功率損失達成<strong>每 30 秒完成 2 個 QSO（240 QSOs/h，為單載波 FT8 的 4×）</strong>（FT8 Fox &amp; Hound 為 60–120 QSOs/h，且功率嚴重分散），雙載波更可擴展至 <strong>480 QSOs/h</strong>！</p>
+            <ul class="pitch-list">
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_2_LI_1">240 QSOs/h（1 個載波、50 Hz、0 dB）</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_2_LI_2">480 QSOs/h（2 個載波、100 Hz）</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_2_LI_3">功率損失 0.0 dB</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="pitch-card">
+            <div class="pitch-card-badge badge-phy" data-i18n="PITCH_CARD_3_BADGE">久經考驗的實體層</div>
+            <h3 data-i18n="PITCH_CARD_3_TITLE">100% 經過驗證的實體層</h3>
+            <div class="pitch-stat">
+              <span class="stat-main" data-i18n="PITCH_CARD_3_STAT_MAIN">&minus;21.0 dB</span>
+              <span class="stat-sub" data-i18n="PITCH_CARD_3_STAT_SUB">靈敏度（8-GFSK 50 Hz）</span>
+            </div>
+            <p class="pitch-desc" data-i18n="PITCH_CARD_3_DESC">與 FT8 完全相同的 8-GFSK 調變與 LDPC(174,91) 通道編碼。電台、音效卡與天線都不需要任何更動。</p>
+            <ul class="pitch-list">
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_3_LI_1">完全相同的 8-GFSK 50.0 Hz 實體傳輸</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_3_LI_2">標準 &amp; 13 字元延伸呼號</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_3_LI_3">獨有的 Costas 同步序列，與其他協定隔離</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="pitch-card">
+            <div class="pitch-card-badge badge-speedup" data-i18n="PITCH_CARD_4_BADGE">多速率模式</div>
+            <h3 data-i18n="PITCH_CARD_4_TITLE">LQ 家族（LQ4、LQ2、LQ16）</h3>
+            <div class="pitch-stat">
+              <span class="stat-main" data-i18n="PITCH_CARD_4_STAT_MAIN">30s / 15s</span>
+              <span class="stat-sub" data-i18n="PITCH_CARD_4_STAT_SUB">快速 QSO（LQ4 / LQ2）</span>
+            </div>
+            <p class="pitch-desc" data-i18n="PITCH_CARD_4_DESC">無縫適應高速 VHF/競賽（LQ4：30s QSO）、超快速突發傳播（LQ2：15s QSO）以及極微弱信號 DX（LQ16：&minus;24.0 dB SNR）。</p>
+            <ul class="pitch-list">
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_4_LI_1">LQ4：30s 完成 4 步 QSO（83.3 Hz）</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_4_LI_2">LQ2：15s 完成 4 步 QSO（166.7 Hz）</span></li>
+              <li><span class="check"><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="PITCH_CARD_4_LI_3">LQ16：&minus;24.0 dB DX（25.0 Hz）</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live LQ activity map (lq8.org/live) -->
+    <section id="live" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="LIVE_SECTION_TITLE">即時：LQ8 正在空中</h2>
+          <p data-i18n="LIVE_SUBTITLE">目前在 LQ8 活動的電台，由 qFT8 使用者回報。地圖每 30 秒更新一次。</p>
+        </div>
+        <div class="lqlive lqlive-mini" data-mini="1" data-href="live/">
+          <div class="lqmap-host lqlive-mini-map"></div>
+          <div class="lqlive-mini-bar">
+            <div class="lqlive-status" role="status" aria-live="polite"></div>
+            <div class="lqlive-legend" hidden></div>
+            <a class="btn btn-primary" href="live/" data-i18n="LIVE_OPEN_FULL">開啟完整即時地圖 &rarr;</a>
+          </div>
+          <div class="lqlive-dx lqlive-mini-dx" hidden>
+            <h3 data-i18n="LIVE_DX_TITLE">即將到來的 LQ8 DX 遠征</h3>
+            <ul class="lqlive-dx-list"></ul>
+          </div>
+          <p class="lqlive-how"></p>
+        </div>
+        <div id="lqlive-strings" hidden>
+          <span data-i18n="LIVE_TITLE">LQ8 即時地圖</span>
+          <span data-i18n="LIVE_LOADING">正在載入即時資料…</span>
+          <span data-i18n="LIVE_ERROR">目前無法取得即時資料。正在重試…</span>
+          <span data-i18n="LIVE_EMPTY">目前沒有 LQ8 活動。請稍後再來看看，或自己上線通聯！</span>
+          <span data-i18n="LIVE_COUNT">活動中的電台：{n}</span>
+          <span data-i18n="LIVE_JUST_NOW">剛剛</span>
+          <span data-i18n="LIVE_MIN_AGO">{n} 分鐘前</span>
+          <span data-i18n="LIVE_DX_DAYS">{n} 天後</span>
+          <span data-i18n="LIVE_DX_TOMORROW">明天</span>
+          <span data-i18n="LIVE_DX_ON_AIR">正在空中</span>
+          <span data-i18n="LIVE_HOW">若要出現在地圖上，請在 qFT8 中前往 {path}，然後透過您的電台以 LQ8 發射。</span>
+          <span data-i18n="LIVE_PATH_SETTINGS">設定</span>
+          <span data-i18n="LIVE_PATH_REPORTING">回報</span>
+          <span data-i18n="LIVE_PATH_LABEL">向 qFT8 服務通報 LQ8 活動</span>
+          <span data-i18n="LIVE_HIDE_HINTS">隱藏提示</span>
+          <span data-i18n="LIVE_SHOW_HINTS">顯示提示</span>
+          <span data-i18n="LIVE_HIDE">隱藏</span>
+          <span data-i18n="LIVE_EXIT_FULLSCREEN">結束全螢幕</span>
+          <span data-i18n="LIVE_FULLSCREEN">全螢幕</span>
+          <span data-i18n="LIVE_DX_ACTIVE">活動中</span>
+          <span data-i18n="LIVE_DX_IDLE">閒置</span>
+          <span data-i18n="LIVE_DX_IN">{t}後</span>
+          <span data-i18n="LIVE_DXCC_ENTITY">DXCC 實體</span>
+          <span data-i18n="LIVE_DXCC_PREFIX">字首</span>
+          <span data-i18n="LIVE_DXCC_NUMBER">DXCC 編號</span>
+          <span data-i18n="LIVE_BAND">頻段</span>
+          <span data-i18n="LIVE_FREQ">頻率</span>
+          <span data-i18n="LIVE_TX_AUDIO">發射音訊</span>
+          <span data-i18n="LIVE_HEARD">最近活動</span>
+          <span data-i18n="LIVE_GRID">網格</span>
+          <span data-i18n="LIVE_DX_PLANNED">已規劃的 LQ8 DX 遠征</span>
+          <span data-i18n="LIVE_DX_ONGOING">進行中</span>
+          <span data-i18n="LIVE_BANDS_FILTER">顯示的頻段</span>
+          <span data-i18n="LIVE_THEME">地圖主題</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operation Section -->
+    <section id="operation" class="section">
+      <div class="container">
+
+        <!-- Community & News Section -->
+        <div class="community-share-grid">
+          <!-- Card 1: Telegram Group -->
+          <div class="community-cta-card telegram-cta-card">
+            <div>
+              <div class="community-cta-header">
+                <div class="community-cta-icon telegram-cta-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.943z"/>
+                  </svg>
+                </div>
+                <h4 data-i18n="COMMUNITY_TELEGRAM_TITLE">Telegram 群組</h4>
+              </div>
+              <p class="community-cta-body" data-i18n="COMMUNITY_TELEGRAM_DESC">加入 Telegram 即時群組，參與即時討論、協調空中測試並取得直接支援。</p>
+            </div>
+            <a href="https://t.me/lq8mode" target="_blank" rel="noopener noreferrer" id="btn-telegram-lq" class="community-cta-btn btn-telegram" aria-label="Join LQ8 Telegram Group">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.943z"/>
+              </svg>
+              <span data-i18n="COMMUNITY_TELEGRAM_BTN">加入 Telegram</span>
+            </a>
+          </div>
+
+          <!-- Card 2: Mailing List (News & Updates) -->
+          <div class="community-cta-card mail-cta-card">
+            <div>
+              <div class="community-cta-header">
+                <div class="community-cta-icon mail-cta-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <h4 data-i18n="COMMUNITY_MAIL_TITLE">LQ8 新聞郵件清單</h4>
+              </div>
+              <p class="community-cta-body" data-i18n="COMMUNITY_MAIL_DESC">閱讀公開的郵件存檔，並訂閱正式版本發布、公告與開發者動態。</p>
+            </div>
+            <a href="https://groups.google.com/g/lq8-news" target="_blank" rel="noopener noreferrer" id="btn-mail-lq" class="community-cta-btn btn-mail" aria-label="Join LQ8 News Mailing List on Google Groups">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span data-i18n="COMMUNITY_MAIL_BTN">加入郵件清單</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 data-i18n="SECTION_OPERATION_TITLE">操作 &amp; 生態系統</h2>
+          <p data-i18n="SECTION_OPERATION_SUBTITLE">使用原生行動軟體、專用頻段規劃，以及無縫相容的電子日誌，立即上線通聯。</p>
+        </div>
+
+        <!-- Featured App Card (qFT8) -->
+        <div id="qft8" style="margin-bottom: 48px;">
+          <div class="qft8-featured-card">
+            <div class="qft8-content">
+              <h3 data-i18n="QFT8_TITLE">qFT8</h3>
+              <div class="qft8-tagline" data-i18n="QFT8_TAGLINE">Android 隨身業餘無線電</div>
+              <p class="qft8-desc" data-i18n="QFT8_DESC">原生行動收發應用程式，在其他現有數位模式之外也支援 <strong>LQ8</strong>。隨時隨地用您的 Android 裝置操作弱信號數位模式。</p>
+              <div class="qft8-features">
+                <div class="qft8-feat-item"><span><svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="QFT8_FEAT_1">50 多款電台隨插即用</span></div>
+                <div class="qft8-feat-item"><span><svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="QFT8_FEAT_2">整合 QRZ 與 LoTW</span></div>
+                <div class="qft8-feat-item"><span><svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="QFT8_FEAT_3">手動與自動操作</span></div>
+                <div class="qft8-feat-item"><span><svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="QFT8_FEAT_4">為 SOTA 與 POTA 最佳化</span></div>
+              </div>
+              <a href="https://qft8.com" rel="noopener noreferrer" class="btn btn-primary" data-i18n="QFT8_BTN">前往 qft8.com &amp; 下載 &rarr;</a>
+            </div>
+            <div class="qft8-preview-wrap">
+              <a href="https://qft8.com" rel="noopener noreferrer" class="qft8-preview-link" title="Visit qFT8 Website (qft8.com)">
+                <img src="../qft8.jpg" alt="qFT8 Android 應用程式" data-i18n="QFT8_IMG_ALT" class="qft8-preview-img" loading="lazy">
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Operating Frequencies & Band Plan -->
+        <div id="frequencies" style="margin-bottom: 48px;">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="FREQUENCIES_TITLE">建議操作頻率（有限實驗模式）</h3>
+            <p data-i18n="FREQUENCIES_SUBTITLE">在有限實驗模式下，僅於這些頻段為 <strong>LQ8</strong> 劃設專用的 3.0&nbsp;kHz 通道，以確保弱信號評估乾淨、不受干擾。</p>
+          </div>
+
+          <div class="mode-compare-box frequencies-box" style="margin-bottom: 20px; border-left-color: var(--cyan); background: rgba(56, 189, 248, 0.06); padding: 18px 22px;">
+            <div style="font-weight: 700; color: var(--cyan); margin-bottom: 6px; font-size: 0.98rem; display: flex; align-items: center; gap: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span data-i18n="FREQUENCIES_BOX_TITLE">有限實驗模式：40m、30m、20m、17m、15m、12m 與 10m 頻率分配</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 6px;" data-i18n="FREQUENCIES_BOX_P1">為了在乾淨、無干擾的 RF 頻譜中評估弱信號效能，初期的空中操作在<strong>有限實驗模式下僅於 40m、30m、20m、17m、15m、12m 與 10m 進行</strong>。每個刻度頻率代表一個標準 <strong>3.0&nbsp;kHz 上邊帶（USB）通道</strong>的基準載波頻率（例如 <code>10.146&nbsp;MHz</code> 涵蓋 <code>10.1460</code> 至 <code>10.1490&nbsp;MHz</code> 的音訊偏移）。多個電台可在每個 3.0&nbsp;kHz 視窗內，以各自不同的音訊副載波偏移同時操作。</p>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 0;" data-i18n="FREQUENCIES_BOX_P2">這些選定的頻段提供最佳、無雜訊的傳播環境：<strong>30m</strong> 是窄頻的 WARC 頻段，國際法規不允許話音操作；<strong>17m 與 12m</strong> 提供沒有競賽的 WARC 頻譜；而 <strong>40m、20m、15m 與 10m</strong> 則有寬廣、安靜的數位頻段，與各自的話音區段明確分隔。</p>
+          </div>
+
+          <div class="table-container frequencies-table-container">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th data-i18n="FREQUENCIES_TH_BAND">頻段</th>
+                  <th class="th-lq" data-i18n="FREQUENCIES_TH_LQ8">LQ8（3 kHz USB）</th>
+                  <th class="th-existing" data-i18n="FREQUENCIES_TH_FT8">FT8（參考）</th>
+                  <th class="th-existing" data-i18n="FREQUENCIES_TH_FT4">FT4（參考）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>40m</strong> (7.0 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">7.084 MHz</td>
+                  <td class="radio-val td-existing">7.074 MHz</td>
+                  <td class="radio-val td-existing">7.0475 MHz</td>
+                </tr>
+                <tr>
+                  <td><strong>30m</strong> (10.1 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">10.146 MHz</td>
+                  <td class="radio-val td-existing">10.136 MHz</td>
+                  <td class="radio-val td-existing">10.140 MHz</td>
+                </tr>
+                <tr>
+                  <td><strong>20m</strong> (14.0 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">14.084 MHz</td>
+                  <td class="radio-val td-existing">14.074 MHz</td>
+                  <td class="radio-val td-existing">14.080 MHz</td>
+                </tr>
+                <tr>
+                  <td><strong>17m</strong> (18.1 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">18.106 MHz</td>
+                  <td class="radio-val td-existing">18.100 MHz</td>
+                  <td class="radio-val td-existing">18.104 MHz</td>
+                </tr>
+                <tr>
+                  <td><strong>15m</strong> (21.0 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">21.084 MHz</td>
+                  <td class="radio-val td-existing">21.074 MHz</td>
+                  <td class="radio-val td-existing">21.140 MHz</td>
+                </tr>
+                <tr>
+                  <td><strong>12m</strong> (24.9 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">24.925 MHz</td>
+                  <td class="radio-val td-existing">24.915 MHz</td>
+                  <td class="radio-val td-existing">24.919 MHz</td>
+                </tr>
+                <tr>
+                  <td><strong>10m</strong> (28.0 MHz)</td>
+                  <td class="radio-val badge-lq td-lq">28.084 MHz</td>
+                  <td class="radio-val td-existing">28.074 MHz</td>
+                  <td class="radio-val td-existing">28.180 MHz</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; padding: 0 14px 14px 14px; line-height: 1.5;" data-i18n="FREQUENCIES_FUTURE_BANDS_NOTE"><em>注意：</em>LQ8 目前僅在 40m、30m、20m、17m、15m、12m 與 10m 以有限實驗模式運作。其他頻段（包括 80m、160m、60m 與 VHF/UHF 頻段）將在後續階段配合國際頻段規劃協調後正式分配。</p>
+          </div>
+        </div>
+
+        <!-- ADIF Electronic Logging Standard -->
+        <div id="adif">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">ADIF 電子日誌 &amp; 獎項相容性</h3>
+            <p data-i18n="ADIF_SUBTITLE">適用於 LoTW、QRZ.com、eQSL、ClubLog 及各種業餘無線電軟體的標準化電子日誌格式。</p>
+          </div>
+
+          <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
+            
+            <!-- Prominent Reassurance Callout Box -->
+            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(56, 189, 248, 0.08) 100%); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 28px;">
+              <div style="display: flex; align-items: flex-start; gap: 16px;">
+                <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">記錄與提交 LQ8 QSO：實用指南</h4>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">依照 <strong>ADIF 3.x 規範</strong>，以標準模式 <code class="radio-val">&lt;MODE:4&gt;DATA</code> 或 <code class="radio-val">&lt;MODE:4&gt;MFSK</code> 搭配 <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> 匯出通聯記錄，電子日誌軟體與簽署工具即可記錄並處理這些通聯，不會因模式而遭拒。</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">將日誌提交到 <strong>QRZ.com Logbook</strong>、<strong>ARRL Logbook of the World (LoTW)</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 時，以 <strong><code>DATA</code></strong>  記錄的通聯會被歸入標準數位類別，可計入 <strong>DXCC、WAS、VUCC、WAC 與 WPX 獎項</strong>（必要時使用本機軟體的模式對應）。</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">向 ADIF 工作小組的正式提案正在進行中，目標是建立專用的原生列舉代碼，並讓所有日誌應用程式都支援下拉選單。</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">標準 ADIF 規範</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 數位模式家族的所有協定，都依照 <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> 規範使用模式 <code>DATA</code>  並附上協定子模式識別碼。</p>
+              </div>
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">即時的平台 &amp; 獎項相容性</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">線上日誌平台在數位模式類別下接受這些通聯，用於數位獎項，並以標準方式追蹤子模式。</p>
+              </div>
+            </div>
+
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">標準模式 &amp; 子模式標籤參考：</h4>
+
+            <!-- Hidden for now because there is only one mode:
+            <div class="adif-tabs" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+              <button class="adif-tab-btn active" id="adif_tab_lq8" onclick="setAdifMode('LQ8')">LQ8 (Standard)</button>
+              <button class="adif-tab-btn" id="adif_tab_lq4" onclick="setAdifMode('LQ4')">LQ4 (Fast)</button>
+              <button class="adif-tab-btn" id="adif_tab_lq2" onclick="setAdifMode('LQ2')">LQ2 (Turbo)</button>
+              <button class="adif-tab-btn" id="adif_tab_lq16" onclick="setAdifMode('LQ16')">LQ16 (Ultra-Weak)</button>
+            </div>
+            -->
+            
+            <div class="table-container" style="margin-bottom: 24px;">
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="ADIF_TH_PROTOCOL">協定</th>
+                    <th data-i18n="ADIF_TH_MODE">ADIF 模式標籤</th>
+                    <th data-i18n="ADIF_TH_SUBMODE">ADIF 子模式標籤</th>
+                    <th data-i18n="ADIF_TH_COMMENT">標準註解標籤</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="adifRow">
+                    <td><strong id="adifProto">LQ8</strong></td>
+                    <td><code class="radio-val" id="adifMode">&lt;MODE:4&gt;DATA</code></td>
+                    <td><code class="radio-val badge-lq" id="adifSubmode">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val" id="adifComment">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">標準 ADIF QSO 記錄範例（<code>.adi</code>）：</h4>
+            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
+&lt;MY_GRIDSQUARE:4&gt;JN47
+&lt;CALL:5&gt;TU2TU
+&lt;GRIDSQUARE:4&gt;KL22
+&lt;QSO_DATE:8&gt;20260815
+&lt;TIME_ON:6&gt;002500
+&lt;BAND:3&gt;30M
+&lt;FREQ:9&gt;10.146000
+&lt;MODE:4&gt;DATA
+&lt;SUBMODE:3&gt;LQ8
+&lt;RST_SENT:3&gt;-03
+&lt;RST_RCVD:3&gt;+05
+&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org
+&lt;EOR&gt;</code></pre>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; line-height: 1.6;" data-i18n="ADIF_POTA_EXCEPTION"><strong>POTA 例外：</strong>為 <strong>Parks on the Air (POTA)</strong> 應用程式匯出日誌時，通聯必須設為模式 <code class="radio-val">&lt;MODE:4&gt;MFSK</code> 且不加子模式標籤，因為 POTA 要求 <code>MFSK</code> 才會接受日誌。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How is the Speed-Up Achieved? -->
+    <section id="speedup" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="SPEEDUP_TITLE">60s QSO 與 pileup 提速是如何達成的</h2>
+          <p data-i18n="SPEEDUP_SUBTITLE">以可變長度前綴碼、24/16 位元抗碰撞雜湊與多站回應訊框，取代僵化重複的交換流程，保證完整的雙向交換：Maidenhead 網格與信號報告都會互相交換，並以 73 互相確認。</p>
+        </div>
+
+        <div class="speedup-quad-grid">
+          <!-- 1. FT8 Standard -->
+          <div class="flow-card flow-card-ft8">
+            <div class="flow-card-header">
+              <h4 data-i18n="SPEEDUP_CARD_STD_FT8_TITLE">FT8 標準</h4>
+            </div>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-step-num">1</div>
+                <div class="flow-step-msg">CQ HB9IPH JN47</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">2</div>
+                <div class="flow-step-msg">HB9IPH TU2TU KL22</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">3</div>
+                <div class="flow-step-msg">TU2TU HB9IPH -05</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">4</div>
+                <div class="flow-step-msg">HB9IPH TU2TU R-03</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">5</div>
+                <div class="flow-step-msg">TU2TU HB9IPH RR73</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">6</div>
+                <div class="flow-step-msg">HB9IPH TU2TU 73</div>
+              </div>
+            </div>
+            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_STD_FT8_SUMMARY"><strong>QSO 總時間：</strong>90 秒（6 個時槽，使用 RR73 則為 75s）</div>
+          </div>
+
+          <!-- 2. LQ8 Standard -->
+          <div class="flow-card flow-card-highlight">
+            <div class="flow-card-header">
+              <h4 data-i18n="SPEEDUP_CARD_STD_LQ8_TITLE">LQ8 標準</h4>
+            </div>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-step-num">1</div>
+                <div class="flow-step-msg msg-lq">CQ HB9IPH JN47</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">2</div>
+                <div class="flow-step-msg msg-lq">HB9IPH TU2TU KL22 -05</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">3</div>
+                <div class="flow-step-msg msg-lq">TU2TU HB9IPH R+05</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">4</div>
+                <div class="flow-step-msg msg-lq">HB9IPH TU2TU 73</div>
+              </div>
+            </div>
+            <div class="flow-summary summary-fast" data-i18n="SPEEDUP_STD_LQ8_SUMMARY"><strong>QSO 總時間：</strong>60 秒（4 個時槽）&mdash; <span style="color: var(--cyan); font-weight: 700;">相對 6 時槽 1.50× / 相對 RR73 1.25×</span></div>
+          </div>
+
+          <!-- 3. FT8 Pileup -->
+          <div class="flow-card flow-card-ft8">
+            <div class="flow-card-header">
+              <h4 data-i18n="SPEEDUP_CARD_PL_FT8_TITLE">FT8 pileup</h4>
+            </div>
+            <div class="flow-card-context-note" data-i18n="SPEEDUP_NOTE_ASSUMING_CQ">（連續管線化 pileup，不重複發 CQ）</div>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-step-num">1</div>
+                <div class="flow-step-msg">HB9IPH TU2TU / HB9IPH YO1YO</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">2</div>
+                <div class="flow-step-msg">TU2TU HB9IPH -05</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">3</div>
+                <div class="flow-step-msg">HB9IPH TU2TU R-03</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">4</div>
+                <div class="flow-step-msg">TU2TU HB9IPH RR73 / YO1YO -12</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">5</div>
+                <div class="flow-step-msg">HB9IPH TU2TU 73 / HB9IPH YO1YO R-08</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">6</div>
+                <div class="flow-step-msg">YO1YO HB9IPH RR73</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">7</div>
+                <div class="flow-step-msg">HB9IPH YO1YO 73</div>
+              </div>
+            </div>
+            <div class="flow-summary summary-slow" data-i18n="SPEEDUP_PL_FT8_SUMMARY"><strong>定向交換：</strong>105 秒（7 個時槽完成 2 個 QSO）&mdash; 約 69 QSOs/h。在訊息 7 與新進呼叫重疊的連續 pileup 中，週期為 90s（6 個時槽）= 80 QSOs/h（雙串流交錯最高 120 QSOs/h；單載波為 60 QSOs/h）。Fox &amp; Hound 的多串流平行化會造成嚴重的功率分散損失（&minus;3.0 至 &minus;7.0 dB）以及功率放大器退讓（back-off），削弱弱信號的通聯距離。</div>
+          </div>
+
+          <!-- 4. LQ8 Pileup -->
+          <div class="flow-card flow-card-ultra">
+            <div class="flow-card-header">
+              <h4 data-i18n="SPEEDUP_CARD_PL_LQ8_TITLE">LQ8 pileup</h4>
+            </div>
+            <div class="flow-card-context-note" data-i18n="SPEEDUP_NOTE_ASSUMING_CQ">（連續管線化 pileup，不重複發 CQ）</div>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-step-num">1</div>
+                <div class="flow-step-msg msg-lq">HB9IPH TU2TU KL22 -02 / HB9IPH YO1YO KN34 -05</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">2</div>
+                <div class="flow-step-msg msg-lq">&lt;TU2TU&gt; R+05 &lt;YO1YO&gt; R-01 &lt;HB9IPH&gt;</div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-num">3</div>
+                <div class="flow-step-msg msg-lq">HB9IPH TU2TU 73 / HB9IPH YO1YO 73</div>
+              </div>
+            </div>
+            <div class="flow-summary summary-ultra" data-i18n="SPEEDUP_PL_LQ8_SUMMARY"><strong>定向交換：</strong>45 秒（3 個時槽完成 2 個 QSO）&mdash; 160 QSOs/h。<span style="color: var(--emerald); font-weight: 700;">在訊息 3 與新呼叫重疊的連續 pileup 中：每 30 秒完成 2 個 QSO = 240 QSOs/h（單載波 FT8 的 4×），功率損失 0.0 dB！</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strategic Roadmap -->
+    <section id="roadmap" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="ROADMAP_TITLE">策略路線圖 &amp; 生態系統里程碑</h2>
+          <p data-i18n="ROADMAP_SUBTITLE">我們邁向全球業餘無線電標準化、多平台應用程式、反向信標回報與電子日誌整合的明確路徑。</p>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <div class="roadmap-status-icon status-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="roadmap-content">
+              <h4><span data-i18n="ROADMAP_P1_TITLE">第 1 階段：數學規範 &amp; 參考函式庫</span> <span class="pill pill-emerald" data-i18n="ROADMAP_P1_STATUS">已完成</span></h4>
+              <p data-i18n="ROADMAP_P1_TEXT">完整定義可變長度 Huffman 前綴樹、104 字元 Varicode、CRC-14/CRC-24Q 演算法，以及開源的 C++20 參考函式庫（<code>lq_lib</code>），具備經驗證的測試覆蓋率與詳盡的跨平台驗證。</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-status-icon status-active"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="roadmap-content">
+              <h4><span data-i18n="ROADMAP_P2_TITLE">第 2 階段：原生行動應用程式 &amp; 實地驗證</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P2_STATUS">進行中 / 目前階段</span></h4>
+              <p data-i18n="ROADMAP_P2_TEXT">全面的空中實地驗證。在 <strong>Android 版 qFT8</strong>（<a href="https://qft8.com" target="_blank">qft8.com</a>）中原生實作，並開發原生的 <strong>iPhone / iPad（iOS）收發應用程式</strong>，供隨身與野外日（Field Day）操作使用。</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-status-icon status-active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="roadmap-content">
+              <h4><span data-i18n="ROADMAP_P3_TITLE">第 3 階段：廣泛應用程式採用 &amp; 回報網路</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P3_STATUS">進行中 / 推進中</span></h4>
+              <p data-i18n="ROADMAP_P3_TEXT">由 <strong>WSJT-X</strong>、<strong>JTDX</strong>、<strong>N1MM+</strong>、<strong>Ham Radio Deluxe</strong> 與 <strong>Log4OM</strong> 等廣泛使用的應用程式採用，並透過 <strong>PSKReporter 服務</strong>、<strong>Reverse Beacon Network (RBN)</strong> 與 <strong>HamSpots</strong> 即時回報。</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div class="roadmap-content">
+              <h4><span data-i18n="ROADMAP_P4_TITLE">第 4 階段：ADIF 正式標準化 &amp; 專屬日誌生態系統</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">進行中</span></h4>
+              <p data-i18n="ROADMAP_P4_TEXT">向 <strong>Amateur Data Interchange Format (ADIF)</strong> 工作小組正式提交 <code>LQ8</code> 列舉代碼（補充現有 100% 合規的 <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code> 匯出方式）。在第三方日誌軟體、<strong>QRZ.com Logbook API</strong>、<strong>ARRL Logbook of the World (LoTW / TQSL)</strong>、<strong>eQSL.cc</strong> 與 <strong>Club Log</strong> 中提供專屬原生下拉選單與1 鍵雲端同步整合。</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
+            <div class="roadmap-content">
+              <h4><span data-i18n="ROADMAP_P5_TITLE">第 5 階段：推出 LQ4（高速配置）&amp; 協定擴展</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">未來規劃</span></h4>
+              <p data-i18n="ROADMAP_P5_TEXT">在 LQ8 獲得廣泛實際採用之後，推出 <strong>LQ4</strong>——一種用於競賽與 VHF/UHF 的高速延伸模式，QSO 速率為 LQ8 的兩倍（4-GFSK、83.3&nbsp;Hz 頻寬、在 7.5&nbsp;s UTC 時槽內發射 5.04&nbsp;s）。LQ4 之於 LQ8，就如同 FT4 之於 FT8：結合 4-GFSK 7.5 秒實體傳輸層與 LQ 的 4 步 Huffman 前綴交換，LQ4 只需 30&nbsp;秒即可完成完整確認的 QSO（FT4 需 37.5&ndash;45&nbsp;秒），且相對 FT4 沒有任何 SNR 損失。第 5 階段也涵蓋協調擴展至更多業餘頻段（包括 160m、80m 與 60m），以及延伸的速度配置（LQ16、LQ2）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specifications & Library-->
+    <section id="technical" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="TECH_TITLE">技術規格 &amp; 函式庫</h2>
+          <p data-i18n="TECH_SUBTITLE">正式學術規範、開源參考實作、互動式實體層探索工具，以及位元層級的訊息檢視工具。</p>
+        </div>
+
+        <div class="tech-details-container">
+          <!-- Formal Specification Paper Banner -->
+          <div class="tech-sub-section">
+            <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: var(--radius-md); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+              <div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; margin-bottom: 4px;" data-i18n="PAPER_BANNER_TITLE">正式規範論文</h4>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0;" data-i18n="PAPER_BANNER_TEXT">完整論文，涵蓋實體層調變、可變長度 Huffman 前綴碼、Varicode 與協定狀態機。</p>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <!-- Official arXiv preprint link: http://arxiv.org/abs/2609.06427 -->
+                <a href="http://arxiv.org/abs/2609.06427" target="_blank" class="btn btn-primary" data-i18n="PAPER_BANNER_BTN">在 arXiv 閱讀論文 &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Source Reference Library -->
+          <div id="library" class="tech-sub-section">
+            <div class="library-card">
+              <div class="library-content">
+                <h3 data-i18n="LIBRARY_TITLE">開源參考函式庫（<code>lq_lib</code>）— C++20 &amp; 純 C API</h3>
+                <p data-i18n="LIBRARY_DESC">高效能、零動態配置的 C++20 與純 C99/C11 參考實作，支援所有 LQ 訊息編碼、GFSK 連續相位音訊合成、2D STFT 瀑布圖 Costas 同步、LDPC(174,91) Normalized Min-Sum 編解碼器，自動化程式碼行覆蓋率 &gt;90%，並支援平行多候選解調。</p>
+                <div class="library-badges">
+                  <span class="pill pill-emerald" data-i18n="LIBRARY_BADGE_1">C++20 &amp; 純 C99 API</span>
+                  <span class="pill pill-cyan" data-i18n="LIBRARY_BADGE_2">&gt;90% 程式碼行覆蓋率</span>
+                  <span class="pill pill-purple" data-i18n="LIBRARY_BADGE_3">多執行緒 / 平行 DSP</span>
+                  <span class="pill pill-amber" data-i18n="LIBRARY_BADGE_4">MIT License</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="https://github.com/lquesada/lq_lib" target="_blank" class="btn btn-primary" data-i18n="LIBRARY_BTN">在 GitHub 查看 &rarr;</a>
+                <a href="https://github.com/lquesada/lq_lib/issues" target="_blank" class="btn btn-secondary" data-i18n="LIBRARY_ISSUES_BTN">回報問題 &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Physical Mode Comparison -->
+          <div id="comparison" class="tech-sub-section">
+            <h3 data-i18n="MODE_COMPARE_TITLE">互動式實體模式比較</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;" data-i18n="MODE_COMPARE_SUBTITLE">探索主要的弱信號標準（<strong>LQ8</strong>）與延伸模式（<strong>LQ4</strong>、<strong>LQ2</strong>、<strong>LQ16</strong>）。</p>
+
+            <div class="mode-tabs">
+              <button class="mode-tab-btn active" id="tab_lq8" onclick="setMode('lq8')" data-i18n="TAB_LQ8">LQ8（HF 標準 · 50 Hz）</button>
+              <button class="mode-tab-btn" id="tab_lq4" onclick="setMode('lq4')" data-i18n="TAB_LQ4">LQ4（高速 · 83.3 Hz）</button>
+              <button class="mode-tab-btn" id="tab_lq2" onclick="setMode('lq2')" data-i18n="TAB_LQ2">LQ2（超高速 · 166.7 Hz）</button>
+              <button class="mode-tab-btn" id="tab_lq16" onclick="setMode('lq16')" data-i18n="TAB_LQ16">LQ16（慢速 · 25 Hz）</button>
+            </div>
+
+            <div class="mode-details-card">
+              <div class="mode-specs-grid">
+                <div class="spec-box">
+                  <div class="spec-label" data-i18n="SPEC_MODULATION">調變</div>
+                  <div class="spec-value" id="modeMod">8-GFSK</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-label" data-i18n="SPEC_BANDWIDTH">頻寬</div>
+                  <div class="spec-value" id="modeBw">50.0 Hz</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-label" data-i18n="SPEC_TX_DURATION">發射時長</div>
+                  <div class="spec-value" id="modeTx">12.64 s</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-label" data-i18n="SPEC_TIME_SLOT">時槽</div>
+                  <div class="spec-value" id="modeSlot">15.0 s</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-label" data-i18n="SPEC_SENSITIVITY">靈敏度（SNR）</div>
+                  <div class="spec-value highlight" id="modeSnr">-21.0 dB</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-label" data-i18n="SPEC_MAX_RATE">最高通聯速率</div>
+                  <div class="spec-value highlight" id="modeRate">1.00 QSO/min</div>
+                </div>
+              </div>
+              <div class="mode-compare-box" id="modeDesc">
+                <div class="mode-compare-title" data-i18n="MODECARD_LQ8_TITLE"><strong>LQ8 配置：</strong>標準 HF 弱信號數位模式</div>
+                <p data-i18n="MODECARD_LQ8_DESC">以 4 次發射完成完整的 1 對 1 通聯（60s，標準 6 時槽 FT8 需 90s [1.50×]，使用 RR73 需 75s [1.25×]），在相同的 50.0 Hz 頻寬內保有完整參考靈敏度（-21.0 dB SNR），並可在連續 pileup 中擴展至 240 QSOs/h（單載波 FT8 的 4×，每 30s 完成 2 個 QSO，雙載波最高 480 QSOs/h）。</p>
+                <ul class="mode-compare-list">
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_1"><strong>4 步完整交換：</strong>60s vs FT8 的 75–90s（連續單載波 pileup 中為 240 vs 60 QSOs/h），完整傳送網格與信號報告。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_2"><strong>零 SNR 損失：</strong>在 50.0 Hz 頻寬內精確達到 -21.0 dB 靈敏度（比 FT4 高 +3.5 dB）。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_3"><strong>24 位元雜湊：</strong>完整 CRC-24/Q（16.7M 個雜湊值），防止雜湊碰撞。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_4"><strong>13 字元呼號：</strong>支援延伸的複合呼號（FT8 為 11 字元）。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_5"><strong>104 字元 Varicode：</strong>每個訊框約 ~17.2 字元（字元傳輸量比 FT8 提升 +32.3%）。</span></li>
+                </ul>
+              </div>
+              <div id="modecard-strings" hidden>
+                <span data-i18n="MODECARD_LQ8_TITLE"><strong>LQ8 配置：</strong>標準 HF 弱信號數位模式</span>
+                <span data-i18n="MODECARD_LQ8_DESC">以 4 次發射完成完整的 1 對 1 通聯（60s，標準 6 時槽 FT8 需 90s [1.50×]，使用 RR73 需 75s [1.25×]），在相同的 50.0 Hz 頻寬內保有完整參考靈敏度（-21.0 dB SNR），並可在連續 pileup 中擴展至 240 QSOs/h（單載波 FT8 的 4×，每 30s 完成 2 個 QSO，雙載波最高 480 QSOs/h）。</span>
+                <span data-i18n="MODECARD_LQ8_LI_1"><strong>4 步完整交換：</strong>60s vs FT8 的 75–90s（連續單載波 pileup 中為 240 vs 60 QSOs/h），完整傳送網格與信號報告。</span>
+                <span data-i18n="MODECARD_LQ8_LI_2"><strong>零 SNR 損失：</strong>在 50.0 Hz 頻寬內精確達到 -21.0 dB 靈敏度（比 FT4 高 +3.5 dB）。</span>
+                <span data-i18n="MODECARD_LQ8_LI_3"><strong>24 位元雜湊：</strong>完整 CRC-24/Q（16.7M 個雜湊值），防止雜湊碰撞。</span>
+                <span data-i18n="MODECARD_LQ8_LI_4"><strong>13 字元呼號：</strong>支援延伸的複合呼號（FT8 為 11 字元）。</span>
+                <span data-i18n="MODECARD_LQ8_LI_5"><strong>104 字元 Varicode：</strong>每個訊框約 ~17.2 字元（字元傳輸量比 FT8 提升 +32.3%）。</span>
+                <span data-i18n="MODECARD_LQ4_TITLE"><strong>LQ4 vs FT4：</strong>高速 VHF / 競賽配置</span>
+                <span data-i18n="MODECARD_LQ4_DESC">結合 7.5 秒時槽的 4-GFSK 調變與 LQ 的 4 步 Huffman 前綴交換，只需 30 秒即可完成 QSO（FT4 需 37.5–45 秒），QSO 速率為 FT4 的 1.25–1.5×（120 vs 80–96 QSOs/h），且相對 FT4 沒有任何 SNR 損失。</span>
+                <span data-i18n="MODECARD_LQ4_LI_1"><strong>30 秒 QSO：</strong>30s 完成 4 步，FT4 需 37.5–45s（快 1.25–1.5×）。</span>
+                <span data-i18n="MODECARD_LQ4_LI_2"><strong>高傳輸量 pileup：</strong>同時確認多個電台。</span>
+                <span data-i18n="MODECARD_LQ4_LI_3"><strong>為競賽最佳化：</strong>在頻段開通期間將通聯速率最大化。</span>
+                <span data-i18n="MODECARD_LQ2_TITLE"><strong>LQ2：</strong>超高速突發 &amp; 流星散射配置</span>
+                <span data-i18n="MODECARD_LQ2_DESC">專為短暫的傳播突發、流星散射及高速 VHF/UHF 操作設計的高速配置。以 3.75 秒時槽，只需 15 秒即可完成完整確認的通聯。</span>
+                <span data-i18n="MODECARD_LQ2_LI_1"><strong>15 秒 QSO：</strong>15s 完成 4 步，把握稍縱即逝的電離層突發。</span>
+                <span data-i18n="MODECARD_LQ2_LI_2"><strong>快速收發切換：</strong>2.52s 發射視窗，低延遲。</span>
+                <span data-i18n="MODECARD_LQ16_TITLE"><strong>LQ16：</strong>極微弱信號 DX 配置</span>
+                <span data-i18n="MODECARD_LQ16_DESC">超窄頻配置，提供極高靈敏度（-24.0 dB SNR，比 FT8 深 3 dB），適用於 EME 與極微弱信號路徑。</span>
+                <span data-i18n="MODECARD_LQ16_LI_1"><strong>極高靈敏度：</strong>-24.0 dB SNR（比 FT8 優 3 dB）。</span>
+                <span data-i18n="MODECARD_LQ16_LI_2"><strong>超窄頻寬：</strong>通道僅占 25.0 Hz。</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Bit-Level Serialization Inspector -->
+          <div class="tech-sub-section">
+            <h3 data-i18n="INSPECTOR_TITLE">完整位元層級序列化檢視器（全部 13 種訊息類型）</h3>
+            <p data-i18n="INSPECTOR_SUBTITLE">選擇任一結構化訊息類型，檢視其二進位位元欄位、封裝後的十六進位值與計算出的 CRC-14 同位檢查碼。</p>
+            
+            <div class="inspector-card">
+              <div class="presets-category-title" data-i18n="PRESET_CAT_1">CQ 發起格式：</div>
+              <div class="presets-bar">
+                <button class="preset-btn active" id="btn_p1" onclick="loadPreset(1)" data-i18n="PRESET_BTN_P1">CQ 標準（類型 1）</button>
+                <button class="preset-btn" id="btn_p2" onclick="loadPreset(2)" data-i18n="PRESET_BTN_P2">CQ 非標準 9c+Loc（類型 2）</button>
+                <button class="preset-btn" id="btn_p3" onclick="loadPreset(3)" data-i18n="PRESET_BTN_P3">CQ 非標準 9c+Mod（類型 3）</button>
+                <button class="preset-btn" id="btn_p4" onclick="loadPreset(4)" data-i18n="PRESET_BTN_P4">CQ 非標準 13c（類型 4）</button>
+              </div>
+
+              <div class="presets-category-title" data-i18n="PRESET_CAT_2">CALL 回應格式：</div>
+              <div class="presets-bar">
+                <button class="preset-btn" id="btn_p5" onclick="loadPreset(5)" data-i18n="PRESET_BTN_P5">CALL 標準（類型 5）</button>
+                <button class="preset-btn" id="btn_p6" onclick="loadPreset(6)" data-i18n="PRESET_BTN_P6">CALL 標準+後綴（類型 6）</button>
+                <button class="preset-btn" id="btn_p7" onclick="loadPreset(7)" data-i18n="PRESET_BTN_P7">CALL 非標準（類型 7）</button>
+              </div>
+
+              <div class="presets-category-title" data-i18n="PRESET_CAT_3">REPORT+73 &amp; 73 格式：</div>
+              <div class="presets-bar">
+                <button class="preset-btn" id="btn_p8" onclick="loadPreset(8)" data-i18n="PRESET_BTN_P8">REPORT+73 標準（類型 8）</button>
+                <button class="preset-btn" id="btn_p9" onclick="loadPreset(9)" data-i18n="PRESET_BTN_P9">73 標準（類型 9）</button>
+                <button class="preset-btn" id="btn_p10" onclick="loadPreset(10)" data-i18n="PRESET_BTN_P10">73 非標準（類型 10）</button>
+              </div>
+
+              <div class="presets-category-title" data-i18n="PRESET_CAT_4">高速 pileup 格式：</div>
+              <div class="presets-bar">
+                <button class="preset-btn" id="btn_p11" onclick="loadPreset(11)" data-i18n="PRESET_BTN_P11">MULTI-REPORT+73（類型 11）</button>
+                <button class="preset-btn" id="btn_p12" onclick="loadPreset(12)" data-i18n="PRESET_BTN_P12">MULTI-73（類型 12）</button>
+              </div>
+
+              <div class="presets-category-title" data-i18n="PRESET_CAT_5">自由文字 &amp; 協定擴展：</div>
+              <div class="presets-bar">
+                <button class="preset-btn" id="btn_p13" onclick="loadPreset(13)" data-i18n="PRESET_BTN_P13">自由文字（類型 13）</button>
+              </div>
+
+              <div class="inspector-display">
+                <div class="display-row">
+                  <span class="display-label" data-i18n="INSP_LBL_MSG">訊息字串：</span>
+                  <span class="display-val radio-val" id="inspText">CQ DX HB9IPH JN47</span>
+                </div>
+                <div class="display-row">
+                  <span class="display-label" data-i18n="INSP_LBL_FORMAT">格式類型：</span>
+                  <span class="display-val" id="inspType">CQ Std (Type 1 — Standard ITU Callsign + Suffix + Modifier + Locator)</span>
+                </div>
+                <div class="display-row">
+                  <span class="display-label" data-i18n="INSP_LBL_PREFIX">Huffman 前綴：</span>
+                  <span class="display-val radio-val" id="inspPrefix">0000000000 (10 bits)</span>
+                </div>
+                <div class="display-row">
+                  <span class="display-label" data-i18n="INSP_LBL_FIELDS">欄位拆解：</span>
+                  <span class="display-val" id="inspFields">Callsign HB9IPH: 28b (129,895,118) · Suffix: 1b (0) · Modifier DX: 20b (156,648) · Locator JN47: 15b (17,547) · Zero Pad: 3b</span>
+                </div>
+                <div class="display-row">
+                  <span class="display-label" data-i18n="INSP_LBL_HEX">封裝十六進位（77b）：</span>
+                  <span class="display-val hex radio-val" id="inspHex">00 1E F8 2B 38 4C 7D 11 22 C0</span>
+                </div>
+                <div class="display-row">
+                  <span class="display-label" data-i18n="INSP_LBL_CRC">CRC-14 同位檢查：</span>
+                  <span class="display-val crc radio-val" id="inspCrc">0x1606</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modulation & Waterfall Spectrogram -->
+          <div class="tech-sub-section">
+            <h3 data-i18n="WATERFALL_TITLE">實體通道音調調變</h3>
+            <p data-i18n="WATERFALL_TEXT">連續相位 8-GFSK 訊框結構，含 Costas 同步陣列與 LDPC(174,91) 編碼的資料符號，頻寬 50.0&nbsp;Hz。</p>
+            <div class="waterfall-img-wrap">
+              <img src="../tones_waterfall_lq8.png" alt="LQ8 實體訊框瀑布頻譜圖" data-i18n="WATERFALL_IMG_ALT" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Support, Clubs, DXpeditions & Contact -->
+    <section id="community" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="COMMUNITY_TITLE">社群支持、社團 &amp; DX 遠征</h2>
+          <p data-i18n="COMMUNITY_SUBTITLE">獲得全球業餘無線電社團、DX 遠征隊、獎項計畫與操作員的認可與支持。</p>
+        </div>
+        <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 36px 32px; margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 32px;" class="community-cards-grid">
+            <style>
+              @media (min-width: 992px) {
+                .community-cards-grid {
+                  grid-template-columns: 0.81fr 0.81fr 1.44fr !important;
+                }
+              }
+            </style>
+            
+            <!-- 1. Clubs & Organizations -->
+            <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: var(--radius-md); padding: 22px 24px; display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(56, 189, 248, 0.15); display: flex; align-items: center; justify-content: center; color: var(--cyan); flex-shrink: 0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin: 0;" data-i18n="COMMUNITY_CLUBS_TITLE">社團 &amp; 組織</h4>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 16px 0;" data-i18n="COMMUNITY_CLUBS_DESC">正在試用並採用 LQ 數位模式的無線電社團、競賽團隊與緊急通訊團隊。</p>
+              <!-- Clubs Directory List -->
+              <div style="margin-top: auto; background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(56, 189, 248, 0.25); border-radius: var(--radius-sm); padding: 14px 16px;">
+                <ul id="community-clubs-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem;">
+                  <!-- Add club entries here: <li style="padding: 4px 0;"><a href="..." target="_blank" style="color: var(--text-primary); font-weight: 600;">Club Name</a> (Callsign) — Description</li> -->
+                  <li style="color: var(--text-tertiary); font-style: italic; display: flex; align-items: center; gap: 8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity: 0.7; flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span data-i18n="COMMUNITY_EMPTY_NOTE">目前尚無項目 — 歡迎在下方提交您的資料！</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 2. DXpeditions & Activations -->
+            <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: var(--radius-md); padding: 22px 24px; display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center; color: var(--emerald); flex-shrink: 0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin: 0;" data-i18n="COMMUNITY_DX_TITLE">DX 遠征 &amp; 啟用活動</h4>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 16px 0;" data-i18n="COMMUNITY_DX_DESC">DX 遠征、IOTA、SOTA 與 POTA 操作員，利用高傳輸量的多站回應訊框快速消化 pileup。</p>
+              <!-- DXpeditions Directory List -->
+              <div style="margin-top: auto; background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(16, 185, 129, 0.25); border-radius: var(--radius-sm); padding: 14px 16px;">
+                <ul id="community-dx-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem;">
+                  <!-- Add DXpedition entries here: <li style="padding: 4px 0;"><a href="..." target="_blank" style="color: var(--text-primary); font-weight: 600;">DXpedition / Activation</a> — Callsign, Grid/Location</li> -->
+                  <li style="padding: 4px 0;">
+                    <a href="../awards/firstdxpedition-db5bo-20261028.html" target="_blank" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">Corfu Island, Greece</a> &mdash; SV8/DB5BO, JM99vt, 20 m, 2026-10-28
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3. Operators -->
+            <div style="background: rgba(168, 85, 247, 0.05); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: var(--radius-md); padding: 22px 24px; display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(168, 85, 247, 0.15); display: flex; align-items: center; justify-content: center; color: #c084fc; flex-shrink: 0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                </div>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin: 0;" data-i18n="COMMUNITY_AWARDS_TITLE">操作員</h4>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 16px 0;" data-i18n="COMMUNITY_AWARDS_DESC">在 QRZ.com 個人檔案與社團名冊上標示 LQ8、並參與獎項追蹤的個人業餘無線電愛好者。</p>
+              <!-- Operators Directory List -->
+              <div style="margin-top: auto; background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(168, 85, 247, 0.25); border-radius: var(--radius-sm); padding: 14px 16px;">
+                <ul id="community-awards-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem;">
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/EA3ISA" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">EA3ISA</a>
+                    [<a href="../awards/firstqso-ea3isa-20260911.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_QSO_USING">首次使用 LQ8 的 QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/DB5BO" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">DB5BO</a>
+                    [<a href="../awards/firstqso-db5bo-20260911.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_QSO_USING">首次使用 LQ8 的 QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/VA3VBE" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">VA3VBE</a>
+                    [<a href="../awards/firstpota-va3vbe-20260911.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_POTA_QSO_USING">首次使用 LQ8 的 POTA QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/AD5MO" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">AD5MO</a>
+                    [<a href="../awards/firstpota-ad5mo-20260911.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_POTA_QSO_USING">首次使用 LQ8 的 POTA QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/EA3ISA" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">EA3ISA</a>
+                    [<a href="../awards/firstsota-ea3isa-20260913.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_SOTA_QSO_USING">首次使用 LQ8 的 SOTA QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/DB5BO" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">DB5BO</a>
+                    [<a href="../awards/firstsota-db5bo-20260913.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_SOTA_QSO_USING">首次使用 LQ8 的 SOTA QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/SP5UKR" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">SP5UKR</a>
+                    [<a href="../awards/firstpota2pota-sp5ukr-20261005.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_POTA2POTA_QSO_USING">首次使用 LQ8 的 POTA 對 POTA QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/DB5BO" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">DB5BO</a>
+                    [<a href="../awards/firstpota2pota-db5bo-20261005.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_POTA2POTA_QSO_USING">首次使用 LQ8 的 POTA 對 POTA QSO</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/DB5BO" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">DB5BO</a>
+                    [<a href="../awards/firstdxpedition-db5bo-20261028.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_DXPEDITION_USING">首次使用 LQ8 的 DX 遠征</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/DD0PD" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">DD0PD</a>
+                    [<a href="../awards/firstpileup-dd0pd-20261122.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_PILEUP_STATION_USING">首次使用 LQ8 的 QSO pileup 主台</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/R3WDU" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">R3WDU</a>
+                    [<a href="../awards/firstpileup-r3wdu-20261122.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING">首次使用 LQ8 的 QSO pileup 參與者</span>
+                  </li>
+                  <li style="padding: 4px 0;">
+                    <a href="https://www.qrz.com/db/SP5UKR" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">SP5UKR</a>
+                    [<a href="../awards/firstpileup-sp5ukr-20261122.html" target="_blank" style="color: var(--gold-light, #fef08a); font-weight: 600; text-decoration: underline;" data-i18n="COMMUNITY_AWARD_LABEL">獎項</a>]
+                    &mdash; <span data-i18n="COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING">首次使用 LQ8 的 QSO pileup 參與者</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Contact / Get Listed Banner -->
+          <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(168, 85, 247, 0.1) 100%); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: var(--radius-md); padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+            <div style="max-width: 650px;">
+              <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="COMMUNITY_FORM_TITLE">加入名錄或與我們聯絡</h4>
+              <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin: 0;" data-i18n="COMMUNITY_FORM_DESC">您是社團、DX 遠征主辦者、軟體開發者、獎項管理者，或是在 QRZ 簡介中提到 LQ 的業餘無線電愛好者嗎？請透過我們的聯絡表單與我們聯繫，以便在此列出，或與專案團隊取得聯絡。若要回報錯誤或提出功能需求，請前往我們的 GitHub Issues 追蹤系統。</p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+              <a href="https://forms.gle/nFJ6mLHqiqie2cMbA" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap;" data-i18n="COMMUNITY_FORM_BTN">聯絡 / 提交資訊 &rarr;</a>
+              <a href="https://github.com/lquesada/lq_lib/issues" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap;" data-i18n="COMMUNITY_ISSUES_BTN">回報問題（GitHub）&rarr;</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5 data-i18n="FOOTER_ABOUT_TITLE">LQ 數位模式家族</h5>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55;" data-i18n="FOOTER_ABOUT_TEXT">新一代弱信號數位模式家族，專為 HF、VHF 與 UHF 上的高效率業餘無線電通訊而設計。</p>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="FOOTER_ECOSYSTEM_TITLE">生態系統 &amp; 軟體</h5>
+          <ul>
+            <li><a href="https://qft8.com" target="_blank" data-i18n="FOOTER_LINK_QFT8">Android 版 qFT8</a></li>
+            <li><a href="https://t.me/lq8mode" target="_blank" data-i18n="FOOTER_LINK_TELEGRAM">Telegram 群組</a></li>
+            <li><a href="https://groups.google.com/g/lq8-news" target="_blank" data-i18n="FOOTER_LINK_MAILING">LQ8 新聞（郵件清單）</a></li>
+            <li><a href="#adif" data-i18n="FOOTER_LINK_ADIF">ADIF 日誌標準</a></li>
+            <li><a href="https://github.com/lquesada/lq_lib" target="_blank" data-i18n="FOOTER_LINK_GITHUB">lq_lib GitHub 儲存庫</a></li>
+            <li><a href="https://github.com/lquesada/lq_lib/issues" target="_blank" data-i18n="FOOTER_LINK_ISSUES">回報問題（GitHub Issues）</a></li>
+            <!-- Official arXiv preprint link: http://arxiv.org/abs/2609.06427 -->
+            <li><a href="http://arxiv.org/abs/2609.06427" target="_blank" data-i18n="FOOTER_LINK_PAPER">規範論文（arXiv）</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5 data-i18n="FOOTER_AUTHOR_TITLE">作者 &amp; 聯絡方式</h5>
+          <ul>
+            <li><a href="https://luisquesada.com" target="_blank" data-i18n="FOOTER_LINK_AUTHOR">Luis Quesada (HB9IPH)</a></li>
+            <li><a href="https://www.linkedin.com/in/luisquesadatorres/" target="_blank" data-i18n="FOOTER_LINK_LINKEDIN">LinkedIn 個人檔案</a></li>
+            <li><a href="https://www.qrz.com/db/HB9IPH" target="_blank" data-i18n="FOOTER_LINK_QRZ">QRZ: HB9IPH</a></li>
+            <li><a href="https://forms.gle/nFJ6mLHqiqie2cMbA" target="_blank" data-i18n="FOOTER_LINK_CONTACT">聯絡表單 &amp; 社群名錄</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="FOOTER_COPYRIGHT">&copy; 2026 Luis Quesada (HB9IPH) &middot; 以開源 MIT License 授權發布。</div>
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <button onclick="shareLQModes()" class="footer-share-btn" aria-label="Share lq8.org">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span data-i18n="COMMUNITY_SHARE_BTN">分享 lq8.org</span>
+          </button>
+          <div data-i18n="FOOTER_PORTAL">官方入口網站：<a href="https://lq8.org">lq8.org</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Centered Share Modal for Computer / Desktop & Fallback -->
+  <div id="share-modal-backdrop" class="share-modal-backdrop" onclick="handleShareBackdropClick(event)" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="share-modal-card" onclick="event.stopPropagation()">
+      <div class="share-modal-icon-wrap">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3 id="share-modal-title" class="share-modal-title" data-i18n="MODAL_SHARE_TITLE">連結已複製到剪貼簿！</h3>
+      <p class="share-modal-desc" data-i18n="MODAL_SHARE_DESC">連結已複製到您的剪貼簿。貼上並分享給其他業餘無線電愛好者、開發者社群以及各大論壇！</p>
+      <div class="share-modal-link-box">
+        <span id="share-modal-url">https://lq8.org</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; opacity:0.8;">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      </div>
+      <div class="share-modal-actions">
+        <button id="btn-share-modal-ok" class="btn-modal-ok" onclick="closeShareModal()" autofocus data-i18n="MODAL_SHARE_OK">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    const MODES = {
+      lq8: {
+        mod: "8-GFSK",
+        bw: "50.0 Hz",
+        tx: "12.64 s",
+        slot: "15.0 s",
+        snr: "-21.0 dB",
+        rate: "1.00 QSO/min",
+        bullets: 5
+      },
+      lq4: {
+        mod: "4-GFSK",
+        bw: "83.3 Hz",
+        tx: "5.04 s",
+        slot: "7.5 s",
+        snr: "-17.5 dB",
+        rate: "2.00 QSO/min",
+        bullets: 3
+      },
+      lq2: {
+        mod: "4-GFSK",
+        bw: "166.7 Hz",
+        tx: "2.52 s",
+        slot: "3.75 s",
+        snr: "-14.0 dB",
+        rate: "4.00 QSO/min",
+        bullets: 2
+      },
+      lq16: {
+        mod: "8-GFSK",
+        bw: "25.0 Hz",
+        tx: "25.28 s",
+        slot: "30.0 s",
+        snr: "-24.0 dB",
+        rate: "0.50 QSO/min",
+        bullets: 2
+      }
+    };
+
+    // The mode card's texts are translated: hidden <span data-i18n> elements in #modecard-strings (pre-rendered per language).
+    function modeCardText(key) {
+      const e = document.querySelector('#modecard-strings [data-i18n="' + key + '"]');
+      return e ? e.innerHTML : '';
+    }
+    function modeCardHtml(modeKey, bullets) {
+      const M = 'MODECARD_' + modeKey.toUpperCase() + '_';
+      const check = '<span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> ';
+      let h = '<div class="mode-compare-title">' + modeCardText(M + 'TITLE') + '</div><p>' + modeCardText(M + 'DESC') + '</p><ul class="mode-compare-list">';
+      for (let i = 1; i <= bullets; i++) h += '<li>' + check + '<span>' + modeCardText(M + 'LI_' + i) + '</span></li>';
+      return h + '</ul>';
+    }
+
+    function setMode(modeKey) {
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const activeBtn = document.getElementById('tab_' + modeKey);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const m = MODES[modeKey];
+      if (!m) return;
+
+      document.getElementById('modeMod').innerText = m.mod;
+      document.getElementById('modeBw').innerText = m.bw;
+      document.getElementById('modeTx').innerText = m.tx;
+      document.getElementById('modeSlot').innerText = m.slot;
+      document.getElementById('modeSnr').innerText = m.snr;
+      document.getElementById('modeRate').innerText = m.rate;
+      document.getElementById('modeDesc').innerHTML = modeCardHtml(modeKey, m.bullets);
+    }
+
+    const ADIF_MODES = {
+      LQ8: { proto: "LQ8", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
+      LQ4: { proto: "LQ4", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
+      LQ2: { proto: "LQ2", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
+      LQ16: { proto: "LQ16", mode: "<MODE:4>DATA", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
+    };
+
+    function setAdifMode(mKey) {
+      document.querySelectorAll('.adif-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const btn = document.getElementById('adif_tab_' + mKey.toLowerCase());
+      if (btn) btn.classList.add('active');
+      const info = ADIF_MODES[mKey];
+      if (!info) return;
+      document.getElementById('adifProto').innerText = info.proto;
+      document.getElementById('adifMode').innerText = info.mode;
+      document.getElementById('adifSubmode').innerText = info.submode;
+      document.getElementById('adifComment').innerText = info.comment;
+      document.getElementById('adifExampleCode').innerText = `<STATION_CALLSIGN:6>HB9IPH\n<MY_GRIDSQUARE:4>JN47\n<CALL:5>TU2TU\n<GRIDSQUARE:4>KL22\n<QSO_DATE:8>20260815\n<TIME_ON:6>002500\n<BAND:3>${info.band}\n<FREQ:9>${info.freq}\n${info.mode}\n${info.submode}\n<RST_SENT:3>-03\n<RST_RCVD:3>+05\n${info.comment}\n<EOR>`;
+    }
+
+    const PRESETS = {
+      1: {
+        text: "CQ DX HB9IPH JN47",
+        type: "CQ Std (Type 1 — Standard ITU Callsign + Suffix + Modifier + Locator)",
+        prefix: "0000000000 (10 bits)",
+        fields: "Callsign HB9IPH: 28b (129,895,118) · Suffix: 1b (0) · Modifier DX: 20b (156,648) · Locator JN47: 15b (17,547) · Zero Pad: 3b",
+        hex: "00 1E F8 2B 38 4C 7D 11 22 C0",
+        crc: "0x1606"
+      },
+      2: {
+        text: "CQ EA6/HB9IP JN47",
+        type: "CQ Non-Std 1 (Type 2 — 9-char Non-Standard Callsign + Suffix + Locator)",
+        prefix: "0000000001 (10 bits)",
+        fields: "Base-38 Callsign EA6/HB9IP: 48b (21,957,904,306,282) · Suffix: 1b (0) · Locator JN47: 15b (17,547) · Zero Pad: 3b",
+        hex: "00 44 FE 1E 45 84 1A 91 22 C0",
+        crc: "0x2AC8"
+      },
+      3: {
+        text: "CQ TEST EA6/HB9IP",
+        type: "CQ Non-Std 2 (Type 3 — 9-char Non-Standard Callsign + Suffix + Modifier)",
+        prefix: "00000001 (8 bits)",
+        fields: "Base-38 Callsign EA6/HB9IP: 48b (21,957,904,306,282) · Suffix: 1b (0) · Modifier TEST: 20b (662,108)",
+        hex: "01 13 F8 79 16 10 6A 50 D2 E0",
+        crc: "0x1AED"
+      },
+      4: {
+        text: "CQ 3B9/HB9IPH/P",
+        type: "CQ Non-Std 3 (Type 4 — 13-char Non-Standard Callsign + Suffix)",
+        prefix: "0000001 (7 bits)",
+        fields: "Base-38 Callsign 3B9/HB9IPH: 69b (281,751,809,060,221,462,368) · Suffix: 1b (1 = /P)",
+        hex: "02 F4 61 78 18 E2 22 FA 76 08",
+        crc: "0x268E"
+      },
+      5: {
+        text: "YO1YO HB9IPH JN47 -03",
+        type: "CALL Std (Type 5 — 1-Bit Prefix, Both Standard Calls + Locator + SNR)",
+        prefix: "1 (1 bit)",
+        fields: "Target YO1YO: 28b (252,768,033) · Caller HB9IPH: 28b (129,895,118) · Locator JN47: 15b (17,547) · SNR -03: 5b (23)",
+        hex: "F8 87 79 0B DF 05 67 44 8B B8",
+        crc: "0x25A0"
+      },
+      6: {
+        text: "<01A4F2> HB9IPH/P JN47 -03",
+        type: "CALL Std+Suf (Type 6 — Target Hash + Caller Call + Suffix + Locator + SNR)",
+        prefix: "0100 (4 bits)",
+        fields: "Target Hash: 24b (0x01A4F2) · Caller HB9IPH: 28b (129,895,118) · Caller Suffix /P: 1b (1) · Locator JN47: 15b (17,547) · SNR -03: 5b (23)",
+        hex: "40 1A 4F 27 BE 0A CE C4 8B B8",
+        crc: "0x3B36"
+      },
+      7: {
+        text: "<01A4F> EA6/HB9IP/P -03",
+        type: "CALL Non-Std (Type 7 — 20-bit Target Hash + Base-38 Caller + Suffix + SNR)",
+        prefix: "001 (3 bits)",
+        fields: "Target Hash: 20b (0x01A4F) · Caller Base-38 EA6/HB9IP: 48b (21,957,904,306,282) · Caller Suffix /P: 1b (1) · SNR -03: 5b (23)",
+        hex: "20 34 9E 27 F0 F2 2C 20 D5 B8",
+        crc: "0x14C4"
+      },
+      8: {
+        text: "HB9IPH/P YO1YO R+05",
+        type: "REPORT+73 Std (Type 8 — Standard Calls with Suffixes + Measured SNR)",
+        prefix: "0000000010 (10 bits)",
+        fields: "Target HB9IPH: 28b · Target Suffix /P: 1b (1) · Caller YO1YO: 28b · Caller Suffix: 1b (0) · SNR +05: 5b (31) · Zero Pad: 4b",
+        hex: "00 9E F8 2B 3B E2 1D E4 2F 80",
+        crc: "0x2CED"
+      },
+      9: {
+        text: "HB9IPH/P YO1YO 73",
+        type: "73 Std (Type 9 — Final Confirmation with Standard Calls and Suffixes)",
+        prefix: "0000000011 (10 bits)",
+        fields: "Target HB9IPH: 28b · Target Suffix /P: 1b (1) · Caller YO1YO: 28b · Caller Suffix: 1b (0) · Zero Pad: 9b",
+        hex: "00 DE F8 2B 3B E2 1D E4 20 00",
+        crc: "0x1AB2"
+      },
+      10: {
+        text: "<FE571D> EA6/HB9IP/P 73",
+        type: "73 Non-Std (Type 10 — 24-bit Target Hash + Non-Standard Caller + Suffix)",
+        prefix: "0001 (4 bits)",
+        fields: "Target Hash: 24b (0xFE571D) (<3B9/HB9IP>) · Caller Base-38 EA6/HB9IP: 48b (21,957,904,306,282) · Caller Suffix /P: 1b (1)",
+        hex: "1F E5 71 D1 3F 87 91 61 06 A8",
+        crc: "0x2D94"
+      },
+      11: {
+        text: "<YO1YO> R+05 <TU2TU> R-03 <HB9IPH>",
+        type: "MULTI-REPORT+73 (Type 11 — 16-bit DX Hash + Dual 24-bit Target Hashes + Reports)",
+        prefix: "011 (3 bits)",
+        fields: "DX Station Hash HB9IPH: 16b (0x7A8B) · Tgt 1 YO1YO: 24b (0xF674CB) + 5b (+05 dB) · Tgt 2 TU2TU: 24b (0x0B670E) + 5b (-03 dB)",
+        hex: "6F 51 7E CE 99 7F 0B 67 0E B8",
+        crc: "0x362B"
+      },
+      12: {
+        text: "<YO1YO> <TU2TU> <HB9IPH> 73",
+        type: "MULTI-73 (Type 12 — 16-bit DX Hash + Dual 24-bit Target Hashes)",
+        prefix: "00000111 (8 bits)",
+        fields: "DX Station Hash HB9IPH: 16b (0x7A8B) · Tgt 1 YO1YO: 24b (0xF674CB) · Tgt 2 TU2TU: 24b (0x0B670E) · Zero Pad: 5b",
+        hex: "07 7A 8B F6 74 CB 0B 67 0E 00",
+        crc: "0x38BC"
+      },
+      13: {
+        text: "73 DE HB9I",
+        type: "Free Text (Type 13 — 104-Character Canonical Varicode)",
+        prefix: "0101 (4 bits)",
+        fields: "Varicode Text '73 DE HB9I': 73b (73 DE HB9I + [EOM] + safe [FILL] padding)",
+        hex: "50 0C 01 A7 88 E8 60 12 81 C0",
+        crc: "0x182D"
+      }
+    };
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const activeBtn = document.getElementById('btn_' + (typeof key === 'number' ? 'p' + key : key));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.getElementById('inspText').innerText = p.text;
+      document.getElementById('inspType').innerText = p.type;
+      document.getElementById('inspPrefix').innerText = p.prefix;
+      document.getElementById('inspFields').innerText = p.fields;
+      document.getElementById('inspHex').innerText = p.hex;
+      document.getElementById('inspCrc').innerText = p.crc;
+    }
+
+    /* Web Share API & Centered Desktop Modal */
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+             (window.matchMedia && window.matchMedia('(max-width: 768px)').matches && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
+    }
+
+    async function shareLQModes() {
+      const shareUrl = 'https://lq8.org';
+      const shareData = {
+        title: 'The LQ8 Digital Mode Family — High-Efficiency Amateur Radio Protocols',
+        text: 'Discover The LQ8 Digital Mode: Full 4-step contacts in 60s (grid + reports), 4× pileup speed with single-carrier (240 vs 60 QSOs/h), 0.0 dB power penalty, and multi-rate family (LQ8, LQ4, LQ2, LQ16)!',
+        url: shareUrl
+      };
+
+      // On mobile devices, use native system share sheet if available
+      if (isMobileDevice() && navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      // On computers / desktop (or fallback), copy to clipboard and open centered modal with OK button
+      copyAndShowShareModal(shareUrl);
+    }
+
+    function copyAndShowShareModal(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      openShareModal(url);
+    }
+
+    function openShareModal(url) {
+      const backdrop = document.getElementById('share-modal-backdrop');
+      const urlSpan = document.getElementById('share-modal-url');
+      if (urlSpan && url) urlSpan.innerText = url;
+      if (backdrop) {
+        backdrop.classList.add('show');
+        const okBtn = document.getElementById('btn-share-modal-ok');
+        if (okBtn) setTimeout(() => okBtn.focus(), 50);
+      }
+    }
+
+    function closeShareModal() {
+      const backdrop = document.getElementById('share-modal-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('show');
+      }
+    }
+
+    function handleShareBackdropClick(event) {
+      if (event.target && event.target.id === 'share-modal-backdrop') {
+        closeShareModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeShareModal();
+      }
+    });
+  </script>
+  <script src="../live/world.js" defer></script>
+  <script src="../live/countries.js" defer></script>
+  <script src="../live/lqlive.js" defer></script>
+  <script>
+    // The nav bar stays one line in every language: tighter labels first, then (as on a phone) the links hide.
+    (function () {
+      function fitNav() {
+        var c = document.querySelector('.nav-container');
+        if (!c) return;
+        c.classList.remove('nav-tight', 'nav-hide');
+        if (c.scrollWidth > c.clientWidth + 1) {
+          c.classList.add('nav-tight');
+          if (c.scrollWidth > c.clientWidth + 1) c.classList.add('nav-hide');
+        }
+      }
+      window.addEventListener('resize', fitNav);
+      fitNav();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+    })();
+  </script>
+</body>
+</html>

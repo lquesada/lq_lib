@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LQ8 数字通信模式</title>
-  <meta name="description" content="下一代业余无线电数字模式家族 (LQ8, LQ4, LQ2, LQ16)。60秒内完成4步完整通联 (vs FT8的75–90秒)，堆叠通联速度提升单载波 4× 堆叠速度 (240 vs 60 QSOs/h)，0.0 dB功率惩罚，-21.0 dB SNR灵敏度。Android平台qFT8原生支持。">
+  <meta name="description" content="下一代业余无线电数字模式家族 (LQ8, LQ4, LQ2, LQ16)。60秒内完成4步完整通联，完整交换网格与报告 (vs FT8的75–90秒)，单载波 4× 堆叠速度 (240 vs 60 QSOs/h)，0.0 dB功率惩罚，并借助变长前缀编码实现 -21.0 dB SNR灵敏度。Android平台qFT8原生支持。">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lq8.org/zh/">
   <meta property="og:title" content="LQ8 数字通信模式">
-  <meta property="og:description" content="60秒内完成4步完整通联 (vs FT8的75–90秒)，堆叠吞吐量提升单载波 4× 堆叠速度 (240 vs 60 QSOs/h)，0.0 dB功率惩罚。连续相位8-GFSK与变长前缀编码。Android平台qFT8原生支持。">
+  <meta property="og:description" content="60秒内完成4步完整通联，完整交换网格与报告 (vs FT8的75–90秒)，单载波 4× 堆叠速度 (240 vs 60 QSOs/h)，0.0 dB功率惩罚。连续相位8-GFSK与变长前缀编码。Android平台qFT8原生支持。">
   <meta property="og:image" content="https://lq8.org/img/og_banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,18 +19,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://lq8.org/zh/">
   <meta name="twitter:title" content="LQ8 数字通信模式">
-  <meta name="twitter:description" content="60秒内完成4步完整通联 (vs FT8的75–90秒)，堆叠吞吐量提升单载波 4× 堆叠速度 (240 vs 60 QSOs/h)，0.0 dB功率惩罚。Android平台qFT8原生支持。">
+  <meta name="twitter:description" content="60秒内完成4步完整通联，完整交换网格与报告 (vs FT8的75–90秒)，单载波 4× 堆叠速度 (240 vs 60 QSOs/h)，0.0 dB功率惩罚。连续相位8-GFSK与变长前缀编码。Android平台qFT8原生支持。">
   <!-- SEO Canonical & Hreflang Tags -->
   <link rel="canonical" href="https://lq8.org/zh/">
   <link rel="alternate" hreflang="x-default" href="https://lq8.org/">
   <link rel="alternate" hreflang="en" href="https://lq8.org/">
   <link rel="alternate" hreflang="es" href="https://lq8.org/es/">
-  <link rel="alternate" hreflang="pt" href="https://lq8.org/pt/">
+  <link rel="alternate" hreflang="pt-br" href="https://lq8.org/pt-br/">
+  <link rel="alternate" hreflang="pt-pt" href="https://lq8.org/pt-pt/">
   <link rel="alternate" hreflang="fr" href="https://lq8.org/fr/">
   <link rel="alternate" hreflang="it" href="https://lq8.org/it/">
   <link rel="alternate" hreflang="de" href="https://lq8.org/de/">
   <link rel="alternate" hreflang="ru" href="https://lq8.org/ru/">
   <link rel="alternate" hreflang="zh" href="https://lq8.org/zh/">
+  <link rel="alternate" hreflang="zh-hant" href="https://lq8.org/zh-hant/">
   <link rel="alternate" hreflang="ja" href="https://lq8.org/ja/">
   <link rel="alternate" hreflang="ko" href="https://lq8.org/ko/">
   <link rel="alternate" hreflang="ar" href="https://lq8.org/ar/">
@@ -59,12 +61,33 @@
   <link rel="alternate" hreflang="eo" href="https://lq8.org/eo/">
   <link rel="alternate" hreflang="fa" href="https://lq8.org/fa/">
   <link rel="alternate" hreflang="uk" href="https://lq8.org/uk/">
+  <link rel="alternate" hreflang="bg" href="https://lq8.org/bg/">
+  <link rel="alternate" hreflang="mk" href="https://lq8.org/mk/">
+  <link rel="alternate" hreflang="sr-cyrl" href="https://lq8.org/sr-cyrl/">
+  <link rel="alternate" hreflang="sr-latn" href="https://lq8.org/sr-latn/">
+  <link rel="alternate" hreflang="hr" href="https://lq8.org/hr/">
+  <link rel="alternate" hreflang="bs" href="https://lq8.org/bs/">
+  <link rel="alternate" hreflang="sl" href="https://lq8.org/sl/">
+  <link rel="alternate" hreflang="sq" href="https://lq8.org/sq/">
+  <link rel="alternate" hreflang="be" href="https://lq8.org/be/">
+  <link rel="alternate" hreflang="lt" href="https://lq8.org/lt/">
+  <link rel="alternate" hreflang="lv" href="https://lq8.org/lv/">
+  <link rel="alternate" hreflang="et" href="https://lq8.org/et/">
+  <link rel="alternate" hreflang="is" href="https://lq8.org/is/">
+  <link rel="alternate" hreflang="ga" href="https://lq8.org/ga/">
+  <link rel="alternate" hreflang="af" href="https://lq8.org/af/">
   <link rel="alternate" hreflang="sw" href="https://lq8.org/sw/">
   <link rel="alternate" hreflang="ha" href="https://lq8.org/ha/">
   <link rel="alternate" hreflang="yo" href="https://lq8.org/yo/">
   <link rel="alternate" hreflang="am" href="https://lq8.org/am/">
   <link rel="alternate" hreflang="az" href="https://lq8.org/az/">
   <link rel="alternate" hreflang="uz" href="https://lq8.org/uz/">
+  <link rel="alternate" hreflang="kk" href="https://lq8.org/kk/">
+  <link rel="alternate" hreflang="ky" href="https://lq8.org/ky/">
+  <link rel="alternate" hreflang="tg" href="https://lq8.org/tg/">
+  <link rel="alternate" hreflang="mn" href="https://lq8.org/mn/">
+  <link rel="alternate" hreflang="hy" href="https://lq8.org/hy/">
+  <link rel="alternate" hreflang="ka" href="https://lq8.org/ka/">
   <link rel="alternate" hreflang="ta" href="https://lq8.org/ta/">
   <link rel="alternate" hreflang="te" href="https://lq8.org/te/">
   <link rel="alternate" hreflang="mr" href="https://lq8.org/mr/">
@@ -73,8 +96,12 @@
   <link rel="alternate" hreflang="ml" href="https://lq8.org/ml/">
   <link rel="alternate" hreflang="pa" href="https://lq8.org/pa/">
   <link rel="alternate" hreflang="or" href="https://lq8.org/or/">
+  <link rel="alternate" hreflang="ne" href="https://lq8.org/ne/">
+  <link rel="alternate" hreflang="si" href="https://lq8.org/si/">
   <link rel="alternate" hreflang="my" href="https://lq8.org/my/">
   <link rel="alternate" hreflang="tl" href="https://lq8.org/tl/">
+  <link rel="alternate" hreflang="fil" href="https://lq8.org/fil/">
+  <link rel="alternate" hreflang="ms" href="https://lq8.org/ms/">
   <link rel="alternate" hreflang="jv" href="https://lq8.org/jv/">
   <link rel="alternate" hreflang="su" href="https://lq8.org/su/">
   <link rel="alternate" hreflang="bho" href="https://lq8.org/bho/">
@@ -89,7 +116,7 @@
   <!-- End SEO Canonical & Hreflang Tags -->
   <!-- Language Switcher & Redirection -->
   <script>
-    const supportedLanguages = ["en", "es", "pt", "fr", "it", "de", "ru", "zh", "ja", "ko", "ar", "hi", "bn", "ur", "tr", "vi", "id", "nl", "pl", "sv", "fi", "da", "no", "cs", "sk", "hu", "ro", "el", "he", "th", "ca", "eu", "gl", "eo", "fa", "uk", "sw", "ha", "yo", "am", "az", "uz", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "my", "tl", "jv", "su", "bho", "pcm", "wuu", "yue", "apc", "apd", "arq", "ary", "arz"];
+    const supportedLanguages = ["en", "es", "pt-br", "pt-pt", "fr", "it", "de", "ru", "zh", "zh-hant", "ja", "ko", "ar", "hi", "bn", "ur", "tr", "vi", "id", "nl", "pl", "sv", "fi", "da", "no", "cs", "sk", "hu", "ro", "el", "he", "th", "ca", "eu", "gl", "eo", "fa", "uk", "bg", "mk", "sr-cyrl", "sr-latn", "hr", "bs", "sl", "sq", "be", "lt", "lv", "et", "is", "ga", "af", "sw", "ha", "yo", "am", "az", "uz", "kk", "ky", "tg", "mn", "hy", "ka", "ta", "te", "mr", "gu", "kn", "ml", "pa", "or", "ne", "si", "my", "tl", "fil", "ms", "jv", "su", "bho", "pcm", "wuu", "yue", "apc", "apd", "arq", "ary", "arz"];
 
         function onLanguageChange(lang) {
           if (!supportedLanguages.includes(lang)) return;
@@ -351,6 +378,10 @@
       .btn-nav-share { padding: 5px 8px; }
       .nav-actions { gap: 6px; }
     }
+    /* Languages with long nav labels: first tighter, then the links hide as on a phone (fitNav() at the end of the page) */
+    .nav-container.nav-tight .nav-links { gap: 10px; }
+    .nav-container.nav-tight .nav-links a { font-size: 0.78rem; }
+    .nav-container.nav-hide .nav-links { display: none; }
 
     .btn {
       display: inline-flex;
@@ -1028,6 +1059,11 @@
       filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
     }
 
+    /* Long button labels (some languages) wrap on a phone instead of widening the page */
+    @media (max-width: 480px) {
+      .btn { white-space: normal !important; max-width: 100%; text-align: center; }
+    }
+
     /* Tables */
     .table-container {
       overflow-x: auto;
@@ -1401,8 +1437,8 @@
         <li><a href="#operation" data-i18n="NAV_OPERATION">通联操作</a></li>
         <li><a href="#speedup" data-i18n="NAV_SPEEDUP">速度</a></li>
         <li><a href="#roadmap" data-i18n="NAV_ROADMAP">发展路线</a></li>
-        <li><a href="#technical" data-i18n="NAV_TECH_SPECS">技术规格与软件库</a></li>
-        <li><a href="#community" data-i18n="NAV_COMMUNITY">社区支持与联系</a></li>
+        <li><a href="#technical" data-i18n="NAV_TECH_SPECS">技术规格</a></li>
+        <li><a href="#community" data-i18n="NAV_COMMUNITY">社区</a></li>
         <li><a href="live/" data-i18n="NAV_LIVE">实时地图</a></li>
       </ul>
 
@@ -1423,12 +1459,14 @@
           <select id="lang-select" class="lang-dropdown" onchange="onLanguageChange(this.value)" aria-label="Select Language">
             <option value="en">English</option>
             <option value="es">Español</option>
-            <option value="pt">Português</option>
+            <option value="pt-br">Português (Brasil)</option>
+            <option value="pt-pt">Português (Portugal)</option>
             <option value="fr">Français</option>
             <option value="it">Italiano</option>
             <option value="de">Deutsch</option>
             <option value="ru">Русский</option>
-            <option value="zh" selected>中文</option>
+            <option value="zh" selected>简体中文</option>
+            <option value="zh-hant">繁體中文</option>
             <option value="ja">日本語</option>
             <option value="ko">한국어</option>
             <option value="ar">العربية</option>
@@ -1457,12 +1495,33 @@
             <option value="eo">Esperanto</option>
             <option value="fa">فارسی</option>
             <option value="uk">Українська</option>
+            <option value="bg">Български</option>
+            <option value="mk">Македонски</option>
+            <option value="sr-cyrl">Српски (ћирилица)</option>
+            <option value="sr-latn">Srpski (latinica)</option>
+            <option value="hr">Hrvatski</option>
+            <option value="bs">Bosanski</option>
+            <option value="sl">Slovenščina</option>
+            <option value="sq">Shqip</option>
+            <option value="be">Беларуская</option>
+            <option value="lt">Lietuvių</option>
+            <option value="lv">Latviešu</option>
+            <option value="et">Eesti</option>
+            <option value="is">Íslenska</option>
+            <option value="ga">Gaeilge</option>
+            <option value="af">Afrikaans</option>
             <option value="sw">Kiswahili</option>
             <option value="ha">Hausa</option>
             <option value="yo">Yorùbá</option>
             <option value="am">አማርኛ</option>
             <option value="az">Azərbaycan</option>
             <option value="uz">Oʻzbekcha</option>
+            <option value="kk">Қазақ тілі</option>
+            <option value="ky">Кыргызча</option>
+            <option value="tg">Тоҷикӣ</option>
+            <option value="mn">Монгол</option>
+            <option value="hy">Հայերեն</option>
+            <option value="ka">ქართული</option>
             <option value="ta">தமிழ்</option>
             <option value="te">తెలుగు</option>
             <option value="mr">मराठी</option>
@@ -1471,8 +1530,12 @@
             <option value="ml">മലയാളം</option>
             <option value="pa">ਪੰਜਾਬੀ</option>
             <option value="or">ଓଡ଼ିଆ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
             <option value="my">မြန်မာဘာသာ</option>
             <option value="tl">Tagalog</option>
+            <option value="fil">Filipino</option>
+            <option value="ms">Bahasa Melayu</option>
             <option value="jv">Basa Jawa</option>
             <option value="su">Basa Sunda</option>
             <option value="bho">भोजपुरी</option>
@@ -1565,7 +1628,7 @@
           <!-- Card 4 -->
           <div class="pitch-card">
             <div class="pitch-card-badge badge-speedup" data-i18n="PITCH_CARD_4_BADGE">多速率模式</div>
-            <h3 data-i18n="PITCH_CARD_4_TITLE">多速率自适应性</h3>
+            <h3 data-i18n="PITCH_CARD_4_TITLE">LQ 家族 (LQ4, LQ2, LQ16)</h3>
             <div class="pitch-stat">
               <span class="stat-main" data-i18n="PITCH_CARD_4_STAT_MAIN">30s / 15s</span>
               <span class="stat-sub" data-i18n="PITCH_CARD_4_STAT_SUB">快速 QSO (LQ4 / LQ2)</span>
@@ -1616,6 +1679,26 @@
           <span data-i18n="LIVE_PATH_SETTINGS">设置</span>
           <span data-i18n="LIVE_PATH_REPORTING">上报</span>
           <span data-i18n="LIVE_PATH_LABEL">向 qFT8 服务通告 LQ8 活动</span>
+          <span data-i18n="LIVE_HIDE_HINTS">隐藏提示</span>
+          <span data-i18n="LIVE_SHOW_HINTS">显示提示</span>
+          <span data-i18n="LIVE_HIDE">隐藏</span>
+          <span data-i18n="LIVE_EXIT_FULLSCREEN">退出全屏</span>
+          <span data-i18n="LIVE_FULLSCREEN">全屏</span>
+          <span data-i18n="LIVE_DX_ACTIVE">活跃</span>
+          <span data-i18n="LIVE_DX_IDLE">空闲</span>
+          <span data-i18n="LIVE_DX_IN">{t}后</span>
+          <span data-i18n="LIVE_DXCC_ENTITY">DXCC 实体</span>
+          <span data-i18n="LIVE_DXCC_PREFIX">前缀</span>
+          <span data-i18n="LIVE_DXCC_NUMBER">DXCC 编号</span>
+          <span data-i18n="LIVE_BAND">波段</span>
+          <span data-i18n="LIVE_FREQ">频率</span>
+          <span data-i18n="LIVE_TX_AUDIO">发射音频</span>
+          <span data-i18n="LIVE_HEARD">最近活跃</span>
+          <span data-i18n="LIVE_GRID">网格</span>
+          <span data-i18n="LIVE_DX_PLANNED">计划中的 LQ8 DX 远征</span>
+          <span data-i18n="LIVE_DX_ONGOING">进行中</span>
+          <span data-i18n="LIVE_BANDS_FILTER">显示的波段</span>
+          <span data-i18n="LIVE_THEME">地图主题</span>
         </div>
       </div>
     </section>
@@ -1721,8 +1804,8 @@
                 <tr>
                   <th data-i18n="FREQUENCIES_TH_BAND">频段</th>
                   <th class="th-lq" data-i18n="FREQUENCIES_TH_LQ8">LQ8 (3 kHz USB)</th>
-                  <th class="th-existing" data-i18n="FREQUENCIES_TH_FT8">FT8 (Ref)</th>
-                  <th class="th-existing" data-i18n="FREQUENCIES_TH_FT4">FT4 (Ref)</th>
+                  <th class="th-existing" data-i18n="FREQUENCIES_TH_FT8">FT8 (参考)</th>
+                  <th class="th-existing" data-i18n="FREQUENCIES_TH_FT4">FT4 (参考)</th>
                 </tr>
               </thead>
               <tbody>
@@ -1788,10 +1871,10 @@
               <div style="display: flex; align-items: flex-start; gap: 16px;">
                 <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
                 <div>
-                  <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">我可以记录并提交 LQ8 QSO 吗？<span style="color: var(--emerald);">100% 毫无问题！</span></h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">根据官方 <strong>ADIF 3.x 规范</strong>，主模式 <code class="radio-val">&lt;MODE:4&gt;DATA</code> 是公认的通用数字模式标准，而 <code class="radio-val">&lt;SUBMODE&gt;</code> 字段是<strong>完全开放且可扩展的</strong>。日志软件及操作员可直接使用 <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> 或 <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ4</code> 导出。</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">上传至 <strong>QRZ.com Logbook</strong>、<strong>ARRL LoTW</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 时，这些记录会被<strong>无缝接收且不会报错</strong>，并自动归入 <strong><code>DATA</code> / <code>DIGITAL</code></strong> 类别，计入 <strong>DXCC、WAS、VUCC、WAC 和 WPX 奖项学分</strong>。</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">未来 ADIF 委员会的正式子模式审批将为第三方竞赛及日志软件带来原生下拉选项支持。</p>
+                  <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">记录与提交 LQ8 QSO：实用指南</h4>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">根据 <strong>ADIF 3.x 规范</strong>，使用标准模式 <code class="radio-val">&lt;MODE:4&gt;DATA</code> 或 <code class="radio-val">&lt;MODE:4&gt;MFSK</code> 并配合 <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> 导出通联记录，可让电子日志软件和签名工具正常记录并处理通联，不会出现模式被拒的问题。</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">向 <strong>QRZ.com Logbook</strong>、<strong>ARRL Logbook of the World (LoTW)</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 提交日志时，以 <strong><code>DATA</code></strong> 记录的通联会被归入标准数字模式类别，用于 <strong>DXCC、WAS、VUCC、WAC 和 WPX 奖项认证</strong>（如有需要，可使用本地软件的模式映射）。</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">目前正在向 ADIF 工作组正式提交申请，以便在所有日志软件中建立专用的原生枚举代号和下拉菜单支持。</p>
                 </div>
               </div>
             </div>
@@ -1799,11 +1882,11 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">标准 ADIF 规范支持</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 家族所有协议均遵循 <strong>ADIF 3.x</strong> 规范，在主模式 <code>DATA</code> 下通过 <code>SUBMODE</code> 标明具体协议标识。</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 数字模式家族的所有协议均遵循 <strong>业余数据交换格式 (ADIF 3.x)</strong> 规范，使用模式 <code>DATA</code> 并附带协议子模式标识。</p>
               </div>
               <div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">即时平台与奖项兼容</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT"><strong>LoTW</strong>、<strong>QRZ.com</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 无需预先审批即可自动将 <code>DATA</code> 映射至 <strong><code>DATA</code></strong> 类别用于奖项评审。</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">在线日志平台以数字模式类别接收通联记录，用于数字模式奖项，并支持标准子模式追踪。</p>
               </div>
             </div>
 
@@ -1854,7 +1937,7 @@
 &lt;RST_RCVD:3&gt;+05
 &lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org
 &lt;EOR&gt;</code></pre>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; line-height: 1.6;" data-i18n="ADIF_POTA_EXCEPTION"><strong>POTA 例外：</strong>导出 <strong>Parks on the Air (POTA)</strong> 应用程序的日志时，联系人必须设置为模式 <code class="radio-val">&lt;MODE:4&gt;MFSK</code> 且不带子模式标签，因为 POTA 需要 <code>MFSK</code> 才能接受日志。</p>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; line-height: 1.6;" data-i18n="ADIF_POTA_EXCEPTION"><strong>POTA 例外：</strong>为 <strong>Parks on the Air (POTA)</strong> 应用程序导出日志时，通联记录必须设置为模式 <code class="radio-val">&lt;MODE:4&gt;MFSK</code> 且不带子模式标签，因为 POTA 需要 <code>MFSK</code> 才能接受日志。</p>
           </div>
         </div>
       </div>
@@ -1865,14 +1948,14 @@
       <div class="container">
         <div class="section-header">
           <h2 data-i18n="SPEEDUP_TITLE">如何实现 60 秒 QSO 与堆叠提速？</h2>
-          <p data-i18n="SPEEDUP_SUBTITLE">通过使用变长霍夫曼前缀码、24/16位抗碰撞哈希和多站响应帧取代僵化重复的交换序列，同时遵循两个关键原则：交换定位符和信号报告（超长呼号的CQ除外），并交换73以确认接收到对方电台的定位符和信号报告。</p>
+          <p data-i18n="SPEEDUP_SUBTITLE">通过用变长前缀码、24/16 位抗碰撞哈希和多站响应帧取代僵化重复的交换序列，确保完整的双向交换：双方互换梅登黑德定位符和信号报告，并相互发送 73 予以确认。</p>
         </div>
 
         <div class="speedup-quad-grid">
           <!-- 1. FT8 Standard -->
           <div class="flow-card flow-card-ft8">
             <div class="flow-card-header">
-              <h4 data-i18n="SPEEDUP_CARD_STD_FT8_TITLE">FT8 Standard</h4>
+              <h4 data-i18n="SPEEDUP_CARD_STD_FT8_TITLE">FT8 标准模式</h4>
             </div>
             <div class="flow-steps">
               <div class="flow-step">
@@ -1932,7 +2015,7 @@
           <!-- 3. FT8 Pileup -->
           <div class="flow-card flow-card-ft8">
             <div class="flow-card-header">
-              <h4 data-i18n="SPEEDUP_CARD_PL_FT8_TITLE">FT8 Pileup</h4>
+              <h4 data-i18n="SPEEDUP_CARD_PL_FT8_TITLE">FT8 堆叠通联</h4>
             </div>
             <div class="flow-card-context-note" data-i18n="SPEEDUP_NOTE_ASSUMING_CQ">(流水线连续堆叠通联，无需重复发射 CQ)</div>
             <div class="flow-steps">
@@ -1971,7 +2054,7 @@
           <!-- 4. LQ8 Pileup -->
           <div class="flow-card flow-card-ultra">
             <div class="flow-card-header">
-              <h4 data-i18n="SPEEDUP_CARD_PL_LQ8_TITLE">LQ8 Pileup</h4>
+              <h4 data-i18n="SPEEDUP_CARD_PL_LQ8_TITLE">LQ8 堆叠通联</h4>
             </div>
             <div class="flow-card-context-note" data-i18n="SPEEDUP_NOTE_ASSUMING_CQ">(流水线连续堆叠通联，无需重复发射 CQ)</div>
             <div class="flow-steps">
@@ -2007,7 +2090,7 @@
             <div class="roadmap-status-icon status-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P1_TITLE">阶段 1：数学规范与参考软件库</span> <span class="pill pill-emerald" data-i18n="ROADMAP_P1_STATUS">已完成</span></h4>
-              <p data-i18n="ROADMAP_P1_TEXT">完整定义变长霍夫曼前缀树、104字符 Varicode、CRC-14/CRC-24Q 校验算法，并开源经 &gt;90% 测试覆盖率验证的 C++20 参考库（<code>lq_lib</code>）。</p>
+              <p data-i18n="ROADMAP_P1_TEXT">完整定义变长霍夫曼前缀树、104 字符 Varicode、CRC-14/CRC-24Q 算法，以及开源 C++20 参考库（<code>lq_lib</code>），具备经过验证的测试覆盖率和详尽的跨平台验证。</p>
             </div>
           </div>
 
@@ -2031,7 +2114,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P4_TITLE">阶段 4：ADIF 正式标准化与日志生态拓展</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">进行中</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT">向 <strong>ADIF 工作组</strong> 正式提交 <code>LQ8</code> 与 <code>LQ4</code> 枚举代号，并在主流日志软件、<strong>QRZ.com Logbook API</strong>、<strong>LoTW (TQSL)</strong>、<strong>eQSL.cc</strong> 及 <strong>Club Log</strong> 提供专属原生菜单与一键同步。</p>
+              <p data-i18n="ROADMAP_P4_TEXT">向 <strong>业余数据交换格式 (ADIF)</strong> 工作组正式提交 <code>LQ8</code> 枚举代号（作为对现有 100% 合规的 <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code> 导出方式的补充）。在第三方日志软件、<strong>QRZ.com Logbook API</strong>、<strong>ARRL Logbook of the World (LoTW / TQSL)</strong>、<strong>eQSL.cc</strong> 和 <strong>Club Log</strong> 中实现专用原生下拉菜单和一键云同步集成。</p>
             </div>
           </div>
 
@@ -2039,7 +2122,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P5_TITLE">阶段 5：引入 LQ4（高速通信模式）与协议扩展</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">未来规划</span></h4>
-              <p data-i18n="ROADMAP_P5_TEXT">结合 4-GFSK 传输层与 LQ 4 步交换：LQ4 仅需 30&nbsp;秒即可完成确认联络。</p>
+              <p data-i18n="ROADMAP_P5_TEXT">在 LQ8 获得广泛实际应用之后，推出 <strong>LQ4</strong> — 一种面向高速竞赛和 VHF/UHF 的扩展模式，QSO 速率是 LQ8 的两倍（4-GFSK，83.3&nbsp;Hz 带宽，在 7.5&nbsp;s UTC 时隙中发射 5.04&nbsp;s）。LQ4 与 LQ8 的关系，正如 FT4 与 FT8：通过将 4-GFSK 7.5 秒物理传输层与 LQ 的 4 步霍夫曼前缀交换相结合，LQ4 仅需 30&nbsp;秒即可完成完整确认的 QSO（FT4 需 37.5&ndash;45&nbsp;秒），且相对于 FT4 没有任何 SNR 损失。阶段 5 还包括协调扩展到更多业余频段（包括 160m、80m 和 60m）以及更多速度配置（LQ16、LQ2）。</p>
             </div>
           </div>
         </div>
@@ -2073,10 +2156,10 @@
           <div id="library" class="tech-sub-section">
             <div class="library-card">
               <div class="library-content">
-                <h3 data-i18n="LIBRARY_TITLE">开源参考库 (<code>lq_lib</code>) — C++20 & 纯 C API</h3>
+                <h3 data-i18n="LIBRARY_TITLE">开源参考库 (<code>lq_lib</code>) — C++20 &amp; 纯 C API</h3>
                 <p data-i18n="LIBRARY_DESC">高性能、零动态内存分配的 C++20 与纯 C99/C11 参考实现，支持全部 LQ 消息编码、GFSK 连续相位音频合成、2D STFT 瀑布图 Costas 同步、LDPC(174,91) Normalized Min-Sum 编解码器，自动化测试覆盖率 &gt;90%，并支持多候选并行解调。</p>
                 <div class="library-badges">
-                  <span class="pill pill-emerald" data-i18n="LIBRARY_BADGE_1">C++20 & 纯 C99 API</span>
+                  <span class="pill pill-emerald" data-i18n="LIBRARY_BADGE_1">C++20 &amp; 纯 C99 API</span>
                   <span class="pill pill-cyan" data-i18n="LIBRARY_BADGE_2">&gt;90% 测试覆盖率</span>
                   <span class="pill pill-purple" data-i18n="LIBRARY_BADGE_3">多线程 / 并行 DSP</span>
                   <span class="pill pill-amber" data-i18n="LIBRARY_BADGE_4">MIT License</span>
@@ -2092,10 +2175,10 @@
           <!-- Interactive Physical Mode Comparison -->
           <div id="comparison" class="tech-sub-section">
             <h3 data-i18n="MODE_COMPARE_TITLE">物理层模式交互式对比</h3>
-            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;" data-i18n="MODE_COMPARE_SUBTITLE">探索主要的弱信号标准协议（<strong>LQ8</strong>）与对话聊天协议（<strong>LQ4</strong>）。</p>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;" data-i18n="MODE_COMPARE_SUBTITLE">探索主要的弱信号标准（<strong>LQ8</strong>）及扩展模式（<strong>LQ4</strong>、<strong>LQ2</strong>、<strong>LQ16</strong>）。</p>
 
             <div class="mode-tabs">
-              <button class="mode-tab-btn active" id="tab_lq8" onclick="setMode('lq8')" data-i18n="TAB_LQ8">LQ8 (高速 QSO 数字模式)</button>
+              <button class="mode-tab-btn active" id="tab_lq8" onclick="setMode('lq8')" data-i18n="TAB_LQ8">LQ8 (HF 标准 · 50 Hz)</button>
               <button class="mode-tab-btn" id="tab_lq4" onclick="setMode('lq4')" data-i18n="TAB_LQ4">LQ4 (高速 · 83.3 Hz)</button>
               <button class="mode-tab-btn" id="tab_lq2" onclick="setMode('lq2')" data-i18n="TAB_LQ2">LQ2 (超高速 · 166.7 Hz)</button>
               <button class="mode-tab-btn" id="tab_lq16" onclick="setMode('lq16')" data-i18n="TAB_LQ16">LQ16 (慢速 · 25 Hz)</button>
@@ -2129,15 +2212,37 @@
                 </div>
               </div>
               <div class="mode-compare-box" id="modeDesc">
-                <div class="mode-compare-title"><strong>LQ8 Profile:</strong> Standard HF Weak-Signal Digital Mode</div>
-                <p>Completes full 1-on-1 contacts in 4 transmissions (60s vs 90s in canonical 6-slot FT8 [1.50×] or 75s with RR73 [1.25×]) at full reference sensitivity (-21.0 dB SNR) in identical 50.0 Hz bandwidth, and scales to 240 QSOs/h in continuous pileups (4× over single-carrier FT8, 2 QSOs every 30s, up to 480 QSOs/h dual-carrier).</p>
+                <div class="mode-compare-title" data-i18n="MODECARD_LQ8_TITLE"><strong>LQ8 配置：</strong>标准 HF 弱信号数字模式</div>
+                <p data-i18n="MODECARD_LQ8_DESC">以 4 次发射完成完整的 1 对 1 通联（60s，标准 6 时隙 FT8 需 90s [1.50×]，使用 RR73 需 75s [1.25×]），在相同的 50.0 Hz 带宽内保持完整参考灵敏度（-21.0 dB SNR），并可在连续堆叠通联中扩展到 240 QSOs/h（单载波 FT8 的 4×，每 30s 完成 2 个 QSO，双载波最高 480 QSOs/h）。</p>
                 <ul class="mode-compare-list">
-                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>4-Step Full Exchange:</strong> 60s vs 75–90s in FT8 (and 240 vs 60 QSOs/h in continuous single-carrier pileups) with complete grid and report delivery.</span></li>
-                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>Zero SNR Penalty:</strong> Exact -21.0 dB sensitivity in 50.0 Hz bandwidth (+3.5 dB over FT4).</span></li>
-                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>24-bit Hashes:</strong> Full CRC-24/Q (16.7M bins) preventing collisions.</span></li>
-                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>13-char Callsigns:</strong> Extended compound callsign support (vs 11 chars in FT8).</span></li>
-                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>104-char Varicode:</strong> ~17.2 chars/frame (+32.3% character throughput gain vs FT8).</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_1"><strong>4 步完整交换：</strong>60s 对比 FT8 的 75–90s（连续单载波堆叠中为 240 vs 60 QSOs/h），完整传递网格和信号报告。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_2"><strong>零 SNR 损失：</strong>在 50.0 Hz 带宽内精确达到 -21.0 dB 灵敏度（比 FT4 高 +3.5 dB）。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_3"><strong>24 位哈希：</strong>完整 CRC-24/Q（16.7M 个哈希值），防止哈希碰撞。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_4"><strong>13 字符呼号：</strong>支持扩展的复合呼号（FT8 为 11 字符）。</span></li>
+                  <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span data-i18n="MODECARD_LQ8_LI_5"><strong>104 字符 Varicode：</strong>每帧约 ~17.2 字符（字符吞吐量比 FT8 提升 +32.3%）。</span></li>
                 </ul>
+              </div>
+              <div id="modecard-strings" hidden>
+                <span data-i18n="MODECARD_LQ8_TITLE"><strong>LQ8 配置：</strong>标准 HF 弱信号数字模式</span>
+                <span data-i18n="MODECARD_LQ8_DESC">以 4 次发射完成完整的 1 对 1 通联（60s，标准 6 时隙 FT8 需 90s [1.50×]，使用 RR73 需 75s [1.25×]），在相同的 50.0 Hz 带宽内保持完整参考灵敏度（-21.0 dB SNR），并可在连续堆叠通联中扩展到 240 QSOs/h（单载波 FT8 的 4×，每 30s 完成 2 个 QSO，双载波最高 480 QSOs/h）。</span>
+                <span data-i18n="MODECARD_LQ8_LI_1"><strong>4 步完整交换：</strong>60s 对比 FT8 的 75–90s（连续单载波堆叠中为 240 vs 60 QSOs/h），完整传递网格和信号报告。</span>
+                <span data-i18n="MODECARD_LQ8_LI_2"><strong>零 SNR 损失：</strong>在 50.0 Hz 带宽内精确达到 -21.0 dB 灵敏度（比 FT4 高 +3.5 dB）。</span>
+                <span data-i18n="MODECARD_LQ8_LI_3"><strong>24 位哈希：</strong>完整 CRC-24/Q（16.7M 个哈希值），防止哈希碰撞。</span>
+                <span data-i18n="MODECARD_LQ8_LI_4"><strong>13 字符呼号：</strong>支持扩展的复合呼号（FT8 为 11 字符）。</span>
+                <span data-i18n="MODECARD_LQ8_LI_5"><strong>104 字符 Varicode：</strong>每帧约 ~17.2 字符（字符吞吐量比 FT8 提升 +32.3%）。</span>
+                <span data-i18n="MODECARD_LQ4_TITLE"><strong>LQ4 vs FT4：</strong>高速 VHF / 比赛配置</span>
+                <span data-i18n="MODECARD_LQ4_DESC">将 7.5 秒时隙的 4-GFSK 调制与 LQ 的 4 步霍夫曼前缀交换相结合，仅需 30 秒即可完成 QSO（FT4 需 37.5–45 秒），QSO 速率为 FT4 的 1.25–1.5×（120 vs 80–96 QSOs/h），且相对 FT4 没有任何 SNR 损失。</span>
+                <span data-i18n="MODECARD_LQ4_LI_1"><strong>30 秒 QSO：</strong>30s 完成 4 步，FT4 需 37.5–45s（快 1.25–1.5×）。</span>
+                <span data-i18n="MODECARD_LQ4_LI_2"><strong>高吞吐量堆叠：</strong>并行确认多个电台。</span>
+                <span data-i18n="MODECARD_LQ4_LI_3"><strong>为比赛优化：</strong>在频段开通期间最大化通联速率。</span>
+                <span data-i18n="MODECARD_LQ2_TITLE"><strong>LQ2：</strong>超快速突发 &amp; 流星散射配置</span>
+                <span data-i18n="MODECARD_LQ2_DESC">专为短暂的传播突发、流星散射和高速率 VHF/UHF 操作设计的高速配置。以 3.75 秒时隙，仅需 15 秒即可完成完整确认的通联。</span>
+                <span data-i18n="MODECARD_LQ2_LI_1"><strong>15 秒 QSO：</strong>15s 完成 4 步，抓住转瞬即逝的电离层突发。</span>
+                <span data-i18n="MODECARD_LQ2_LI_2"><strong>快速收发切换：</strong>2.52s 发射窗口，低延迟。</span>
+                <span data-i18n="MODECARD_LQ16_TITLE"><strong>LQ16：</strong>极弱信号 DX 配置</span>
+                <span data-i18n="MODECARD_LQ16_DESC">超窄带配置，提供极高灵敏度（-24.0 dB SNR，比 FT8 深 3 dB），适用于 EME 和极弱信号路径。</span>
+                <span data-i18n="MODECARD_LQ16_LI_1"><strong>极高灵敏度：</strong>-24.0 dB SNR（比 FT8 优 3 dB）。</span>
+                <span data-i18n="MODECARD_LQ16_LI_2"><strong>超窄带宽：</strong>信道仅占 25.0 Hz。</span>
               </div>
             </div>
           </div>
@@ -2152,14 +2257,14 @@
               <div class="presets-bar">
                 <button class="preset-btn active" id="btn_p1" onclick="loadPreset(1)" data-i18n="PRESET_BTN_P1">CQ 标准 (类型 1)</button>
                 <button class="preset-btn" id="btn_p2" onclick="loadPreset(2)" data-i18n="PRESET_BTN_P2">CQ 非标 9字+定位 (类型 2)</button>
-                <button class="preset-btn" id="btn_p3" onclick="loadPreset(3)" data-i18n="PRESET_BTN_P3">CQ 非标 9字+前缀 (类型 3)</button>
+                <button class="preset-btn" id="btn_p3" onclick="loadPreset(3)" data-i18n="PRESET_BTN_P3">CQ 非标 9字+修饰符 (类型 3)</button>
                 <button class="preset-btn" id="btn_p4" onclick="loadPreset(4)" data-i18n="PRESET_BTN_P4">CQ 非标 13字 (类型 4)</button>
               </div>
 
               <div class="presets-category-title" data-i18n="PRESET_CAT_2">CALL 应答通联格式：</div>
               <div class="presets-bar">
                 <button class="preset-btn" id="btn_p5" onclick="loadPreset(5)" data-i18n="PRESET_BTN_P5">CALL 标准 (类型 5)</button>
-                <button class="preset-btn" id="btn_p6" onclick="loadPreset(6)" data-i18n="PRESET_BTN_P6">CALL 双后缀 (类型 6)</button>
+                <button class="preset-btn" id="btn_p6" onclick="loadPreset(6)" data-i18n="PRESET_BTN_P6">CALL 标准+后缀 (类型 6)</button>
                 <button class="preset-btn" id="btn_p7" onclick="loadPreset(7)" data-i18n="PRESET_BTN_P7">CALL 非标准 (类型 7)</button>
               </div>
 
@@ -2362,7 +2467,7 @@
           <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(168, 85, 247, 0.1) 100%); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: var(--radius-md); padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
             <div style="max-width: 650px;">
               <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="COMMUNITY_FORM_TITLE">加入展示名单或联系我们</h4>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin: 0;" data-i18n="COMMUNITY_FORM_DESC">如果您是俱乐部、远征组织者或在 QRZ 中标注了 LQ 的火腿，请通过联系表单与我们取得联系。如需报告缺陷或提出功能建议，请访问 GitHub Issues。</p>
+              <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin: 0;" data-i18n="COMMUNITY_FORM_DESC">您是俱乐部、DX 远征组织者、软件开发者、奖状管理者，或在 QRZ 简介中注明 LQ 的火腿吗？请通过我们的联系表单与我们联系，以便在此展示，或与项目团队取得联系。如需报告缺陷或提交功能建议，请访问我们的 GitHub Issues 跟踪页面。</p>
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
               <a href="https://forms.gle/nFJ6mLHqiqie2cMbA" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap;" data-i18n="COMMUNITY_FORM_BTN">联系 / 提交信息 &rarr;</a>
@@ -2461,15 +2566,7 @@
         slot: "15.0 s",
         snr: "-21.0 dB",
         rate: "1.00 QSO/min",
-        desc: `<div class="mode-compare-title"><strong>LQ8 Profile:</strong> Standard HF Weak-Signal Digital Mode</div>
-               <p>Completes full 1-on-1 contacts in 4 transmissions (60s vs 90s in canonical 6-slot FT8 [1.50×] or 75s with RR73 [1.25×]) at full reference sensitivity (-21.0 dB SNR) in identical 50.0 Hz bandwidth, and scales to 240 QSOs/h in continuous pileups (4× over single-carrier FT8, 2 QSOs every 30s, up to 480 QSOs/h dual-carrier).</p>
-               <ul class="mode-compare-list">
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>4-Step Full Exchange:</strong> 60s vs 75–90s in FT8 (and 240 vs 60 QSOs/h in continuous single-carrier pileups) with complete grid and report delivery.</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>Zero SNR Penalty:</strong> Exact -21.0 dB sensitivity in 50.0 Hz bandwidth (+3.5 dB over FT4).</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>24-bit Hashes:</strong> Full CRC-24/Q (16.7M bins) preventing hash collisions.</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>13-char Callsigns:</strong> Extended compound callsign support (vs 11 chars in FT8).</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>104-char Varicode:</strong> ~17.2 chars/frame (+32.3% character throughput gain vs FT8).</span></li>
-               </ul>`
+        bullets: 5
       },
       lq4: {
         mod: "4-GFSK",
@@ -2478,13 +2575,7 @@
         slot: "7.5 s",
         snr: "-17.5 dB",
         rate: "2.00 QSO/min",
-        desc: `<div class="mode-compare-title"><strong>LQ4 vs FT4:</strong> High-Speed VHF / Contesting Profile</div>
-               <p>Combines 4-GFSK modulation across 7.5-second time slots with LQ's 4-step Huffman prefix exchange to complete QSOs in just 30 seconds (vs 37.5–45 seconds in FT4), offering 1.25–1.5× the QSO rate of FT4 (120 vs 80–96 QSOs/h) with zero SNR penalty relative to FT4.</p>
-               <ul class="mode-compare-list">
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>30-Second QSO:</strong> 4 steps in 30s vs 37.5–45s in FT4 (1.25–1.5× faster).</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>High-Throughput Pileups:</strong> Confirm multiple stations in parallel.</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>Contest Optimized:</strong> Maximizes contact rates during band openings.</span></li>
-               </ul>`
+        bullets: 3
       },
       lq2: {
         mod: "4-GFSK",
@@ -2493,12 +2584,7 @@
         slot: "3.75 s",
         snr: "-14.0 dB",
         rate: "4.00 QSO/min",
-        desc: `<div class="mode-compare-title"><strong>LQ2:</strong> Ultra-Fast Burst &amp; Meteor Scatter Profile</div>
-               <p>High-speed profile designed for rapid propagation bursts, meteor scatter, and high-rate VHF/UHF operation. Completes full confirmed contacts in only 15 seconds across 3.75-second slots.</p>
-               <ul class="mode-compare-list">
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>15-Second QSO:</strong> 4 steps in 15s for fleeting ionospheric bursts.</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>Fast Turnaround:</strong> 2.52s transmission window with low latency.</span></li>
-               </ul>`
+        bullets: 2
       },
       lq16: {
         mod: "8-GFSK",
@@ -2507,14 +2593,22 @@
         slot: "30.0 s",
         snr: "-24.0 dB",
         rate: "0.50 QSO/min",
-        desc: `<div class="mode-compare-title"><strong>LQ16:</strong> Extreme Weak-Signal DX Profile</div>
-               <p>Ultra-narrowband profile providing extreme sensitivity (-24.0 dB SNR, 3 dB deeper than FT8) for EME and extreme weak-signal paths.</p>
-               <ul class="mode-compare-list">
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>Extreme Sensitivity:</strong> -24.0 dB SNR (3 dB advantage over FT8).</span></li>
-                 <li><span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> <span><strong>Ultra-Narrow Bandwidth:</strong> 25.0 Hz channel footprint.</span></li>
-               </ul>`
+        bullets: 2
       }
     };
+
+    // The mode card's texts are translated: hidden <span data-i18n> elements in #modecard-strings (pre-rendered per language).
+    function modeCardText(key) {
+      const e = document.querySelector('#modecard-strings [data-i18n="' + key + '"]');
+      return e ? e.innerHTML : '';
+    }
+    function modeCardHtml(modeKey, bullets) {
+      const M = 'MODECARD_' + modeKey.toUpperCase() + '_';
+      const check = '<span class="bullet"><svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> ';
+      let h = '<div class="mode-compare-title">' + modeCardText(M + 'TITLE') + '</div><p>' + modeCardText(M + 'DESC') + '</p><ul class="mode-compare-list">';
+      for (let i = 1; i <= bullets; i++) h += '<li>' + check + '<span>' + modeCardText(M + 'LI_' + i) + '</span></li>';
+      return h + '</ul>';
+    }
 
     function setMode(modeKey) {
       document.querySelectorAll('.mode-tab-btn').forEach(btn => {
@@ -2532,7 +2626,7 @@
       document.getElementById('modeSlot').innerText = m.slot;
       document.getElementById('modeSnr').innerText = m.snr;
       document.getElementById('modeRate').innerText = m.rate;
-      document.getElementById('modeDesc').innerHTML = m.desc;
+      document.getElementById('modeDesc').innerHTML = modeCardHtml(modeKey, m.bullets);
     }
 
     const ADIF_MODES = {
@@ -2748,5 +2842,22 @@
   <script src="../live/world.js" defer></script>
   <script src="../live/countries.js" defer></script>
   <script src="../live/lqlive.js" defer></script>
+  <script>
+    // The nav bar stays one line in every language: tighter labels first, then (as on a phone) the links hide.
+    (function () {
+      function fitNav() {
+        var c = document.querySelector('.nav-container');
+        if (!c) return;
+        c.classList.remove('nav-tight', 'nav-hide');
+        if (c.scrollWidth > c.clientWidth + 1) {
+          c.classList.add('nav-tight');
+          if (c.scrollWidth > c.clientWidth + 1) c.classList.add('nav-hide');
+        }
+      }
+      window.addEventListener('resize', fitNav);
+      fitNav();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+    })();
+  </script>
 </body>
 </html>
