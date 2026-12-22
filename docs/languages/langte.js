@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "అంబర్",
     "LIVE_THEME_NIGHT_RED": "రాత్రి ఎరుపు",
     "LIVE_THEME_DAYLIGHT": "పగటి వెలుగు",
-    "LIVE_THEME_MATRIX_GREEN": "మ్యాట్రిక్స్ ఆకుపచ్చ"
+    "LIVE_THEME_MATRIX_GREEN": "మ్యాట్రిక్స్ ఆకుపచ్చ",
+    "LIVE_DAY_EVERY": "ప్రతి ఆదివారం",
+    "LIVE_DAY_LOCAL": "మీ సమయం",
+    "LIVE_DAY_BANDS": "Telegram సమూహంలో బ్యాండ్‌లను నిర్ణయించుకోండి",
+    "LIVE_DAY_CALENDAR": "క్యాలెండర్‌కు జోడించండి",
+    "LIVE_DAY_LEFT": "{t} మిగిలి ఉంది",
+    "LIVE_DAY_AGAIN": "ఈరోజు మళ్లీ",
+    "LIVE_DAY_FOLD": "చుక్కగా చూపించు"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Ambra",
     "LIVE_THEME_NIGHT_RED": "Rosso notte",
     "LIVE_THEME_DAYLIGHT": "Luce diurna",
-    "LIVE_THEME_MATRIX_GREEN": "Verde Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Verde Matrix",
+    "LIVE_DAY_EVERY": "Ogni domenica",
+    "LIVE_DAY_LOCAL": "La tua ora",
+    "LIVE_DAY_BANDS": "Accordatevi sulle bande nel gruppo Telegram",
+    "LIVE_DAY_CALENDAR": "Aggiungi al calendario",
+    "LIVE_DAY_LEFT": "ancora {t}",
+    "LIVE_DAY_AGAIN": "di nuovo oggi",
+    "LIVE_DAY_FOLD": "Mostra come un punto"
 };

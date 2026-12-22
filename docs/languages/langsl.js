@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Jantar",
     "LIVE_THEME_NIGHT_RED": "Nočna rdeča",
     "LIVE_THEME_DAYLIGHT": "Dnevna svetloba",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix zelena"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix zelena",
+    "LIVE_DAY_EVERY": "Vsako nedeljo",
+    "LIVE_DAY_LOCAL": "Vaš čas",
+    "LIVE_DAY_BANDS": "O pasovih se dogovorite v skupini na Telegramu",
+    "LIVE_DAY_CALENDAR": "Dodaj v koledar",
+    "LIVE_DAY_LEFT": "še {t}",
+    "LIVE_DAY_AGAIN": "danes znova",
+    "LIVE_DAY_FOLD": "Prikaži kot piko"
 };

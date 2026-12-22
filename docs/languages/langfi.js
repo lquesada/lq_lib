@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Meripihka",
     "LIVE_THEME_NIGHT_RED": "Yöpunainen",
     "LIVE_THEME_DAYLIGHT": "Päivänvalo",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix-vihreä"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix-vihreä",
+    "LIVE_DAY_EVERY": "Joka sunnuntai",
+    "LIVE_DAY_LOCAL": "Sinun aikasi",
+    "LIVE_DAY_BANDS": "Sopikaa taajuusalueista Telegram-ryhmässä",
+    "LIVE_DAY_CALENDAR": "Lisää kalenteriin",
+    "LIVE_DAY_LEFT": "{t} jäljellä",
+    "LIVE_DAY_AGAIN": "tänään uudelleen",
+    "LIVE_DAY_FOLD": "Näytä pisteenä"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "ಅಂಬರ್",
     "LIVE_THEME_NIGHT_RED": "ರಾತ್ರಿ ಕೆಂಪು",
     "LIVE_THEME_DAYLIGHT": "ಹಗಲು ಬೆಳಕು",
-    "LIVE_THEME_MATRIX_GREEN": "ಮ್ಯಾಟ್ರಿಕ್ಸ್ ಹಸಿರು"
+    "LIVE_THEME_MATRIX_GREEN": "ಮ್ಯಾಟ್ರಿಕ್ಸ್ ಹಸಿರು",
+    "LIVE_DAY_EVERY": "ಪ್ರತಿ ಭಾನುವಾರ",
+    "LIVE_DAY_LOCAL": "ನಿಮ್ಮ ಸಮಯ",
+    "LIVE_DAY_BANDS": "Telegram ಗುಂಪಿನಲ್ಲಿ ಬ್ಯಾಂಡ್‌ಗಳನ್ನು ನಿರ್ಧರಿಸಿ",
+    "LIVE_DAY_CALENDAR": "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
+    "LIVE_DAY_LEFT": "{t} ಬಾಕಿ",
+    "LIVE_DAY_AGAIN": "ಇಂದು ಮತ್ತೊಮ್ಮೆ",
+    "LIVE_DAY_FOLD": "ಚುಕ್ಕೆಯಾಗಿ ತೋರಿಸಿ"
 };

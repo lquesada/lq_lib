@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Sukceno",
     "LIVE_THEME_NIGHT_RED": "Nokta ruĝo",
     "LIVE_THEME_DAYLIGHT": "Taglumo",
-    "LIVE_THEME_MATRIX_GREEN": "Matrica verdo"
+    "LIVE_THEME_MATRIX_GREEN": "Matrica verdo",
+    "LIVE_DAY_EVERY": "Ĉiun dimanĉon",
+    "LIVE_DAY_LOCAL": "Via horo",
+    "LIVE_DAY_BANDS": "Interkonsentu pri bendoj en la Telegram-grupo",
+    "LIVE_DAY_CALENDAR": "Aldoni al kalendaro",
+    "LIVE_DAY_LEFT": "restas {t}",
+    "LIVE_DAY_AGAIN": "denove hodiaŭ",
+    "LIVE_DAY_FOLD": "Montri kiel punkton"
 };

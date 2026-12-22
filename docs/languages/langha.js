@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Amba",
     "LIVE_THEME_NIGHT_RED": "Ja na dare",
     "LIVE_THEME_DAYLIGHT": "Hasken rana",
-    "LIVE_THEME_MATRIX_GREEN": "Koren Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Koren Matrix",
+    "LIVE_DAY_EVERY": "Kowace Lahadi",
+    "LIVE_DAY_LOCAL": "Lokacinka",
+    "LIVE_DAY_BANDS": "Ku yarda kan makadai a rukunin Telegram",
+    "LIVE_DAY_CALENDAR": "Ƙara zuwa kalanda",
+    "LIVE_DAY_LEFT": "saura {t}",
+    "LIVE_DAY_AGAIN": "yau kuma",
+    "LIVE_DAY_FOLD": "Nuna a matsayin ɗigo"
 };

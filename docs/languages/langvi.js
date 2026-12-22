@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Hổ phách",
     "LIVE_THEME_NIGHT_RED": "Đỏ ban đêm",
     "LIVE_THEME_DAYLIGHT": "Ánh sáng ban ngày",
-    "LIVE_THEME_MATRIX_GREEN": "Xanh Ma Trận"
+    "LIVE_THEME_MATRIX_GREEN": "Xanh Ma Trận",
+    "LIVE_DAY_EVERY": "Chủ nhật hằng tuần",
+    "LIVE_DAY_LOCAL": "Giờ của bạn",
+    "LIVE_DAY_BANDS": "Thống nhất băng tần trong nhóm Telegram",
+    "LIVE_DAY_CALENDAR": "Thêm vào lịch",
+    "LIVE_DAY_LEFT": "còn {t}",
+    "LIVE_DAY_AGAIN": "hôm nay lần nữa",
+    "LIVE_DAY_FOLD": "Hiển thị dạng chấm"
 };

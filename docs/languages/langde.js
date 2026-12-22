@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Bernstein",
     "LIVE_THEME_NIGHT_RED": "Nachtrot",
     "LIVE_THEME_DAYLIGHT": "Tageslicht",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix-Grün"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix-Grün",
+    "LIVE_DAY_EVERY": "Jeden Sonntag",
+    "LIVE_DAY_LOCAL": "Ihre Zeit",
+    "LIVE_DAY_BANDS": "Bänder in der Telegram-Gruppe absprechen",
+    "LIVE_DAY_CALENDAR": "Zum Kalender hinzufügen",
+    "LIVE_DAY_LEFT": "noch {t}",
+    "LIVE_DAY_AGAIN": "heute noch einmal",
+    "LIVE_DAY_FOLD": "Als Punkt anzeigen"
 };

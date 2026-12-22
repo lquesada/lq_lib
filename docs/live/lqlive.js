@@ -22,22 +22,22 @@
   function T(name, ocean, land, coast, border, grid, name1, halo, outline, extra) {
     var t = { name: name, ocean: ocean, land: land, coast: coast, border: border, grid: grid, nameFill: name1, nameHalo: halo,
       pinStroke: outline, tagStroke: outline, leader: name1, leaderHalo: halo, dx: '#D81B78', dxStroke: outline,
-      dxBadge: '#0F172A', dxBadgeText: '#F8FAFC', dxClock: '#F9A8D4' };
+      dxBadge: '#0F172A', dxBadgeText: '#F8FAFC', dxClock: '#F9A8D4', day: '#FFB020' };   // day: the LQ8 Day buoy
     for (var k in extra) t[k] = extra[k];
     return t;
   }
   var THEMES = [
     T('BRIGHT_FUTURE', '#1E477A', '#3B82B6', '#CBD5E1', 'rgba(226,232,240,0.7)', 'rgba(255,255,255,0.22)', '#E2E8F0', '#0F172A', '#0F172A',
       { leader: '#F8FAFC', pinHalo: 'rgba(248,250,252,0.85)' }),
-    T('CONSOLE', '#050B05', '#1B3D22', '#22C55E', 'rgba(22,163,74,0.85)', 'rgba(34,197,94,0.3)', '#86EFAC', '#050B05', '#86EFAC'),
+    T('CONSOLE', '#050B05', '#1B3D22', '#22C55E', 'rgba(22,163,74,0.85)', 'rgba(34,197,94,0.3)', '#86EFAC', '#050B05', '#86EFAC', { day: '#4ADE80' }),
     T('EARTH', '#1E3A8A', '#78350F', '#FDE68A', 'rgba(254,243,199,0.6)', 'rgba(254,243,199,0.25)', '#FEF3C7', '#1E293B', '#0F172A',
       { leader: '#FEF3C7', pinHalo: 'rgba(254,243,199,0.85)' }),
-    T('MIDNIGHT', '#090D16', '#223454', '#0EA5E9', 'rgba(100,116,139,0.9)', 'rgba(14,165,233,0.25)', '#E2E8F0', '#090D16', '#E2E8F0'),
+    T('MIDNIGHT', '#090D16', '#223454', '#0EA5E9', 'rgba(100,116,139,0.9)', 'rgba(14,165,233,0.25)', '#E2E8F0', '#090D16', '#E2E8F0', { day: '#38BDF8' }),
     T('AMBER', '#0B0702', '#3D2A0E', '#F59E0B', 'rgba(217,119,6,0.85)', 'rgba(245,158,11,0.25)', '#FCD34D', '#0B0702', '#FCD34D'),
-    T('NIGHT_RED', '#050000', '#581010', '#B91C1C', 'rgba(153,27,27,0.9)', 'rgba(185,28,28,0.25)', '#F87171', '#050000', '#FCA5A5'),
+    T('NIGHT_RED', '#050000', '#581010', '#B91C1C', 'rgba(153,27,27,0.9)', 'rgba(185,28,28,0.25)', '#F87171', '#050000', '#FCA5A5', { day: '#EF4444' }),
     T('DAYLIGHT', '#93C5FD', '#F5F0E1', '#64748B', 'rgba(148,163,184,0.9)', 'rgba(71,85,105,0.25)', '#1E293B', '#F8FAFC', '#1E293B',
-      { dxBadge: '#1E293B' }),
-    T('MATRIX_GREEN', '#000000', '#0A3D18', '#00FF41', 'rgba(0,168,43,0.85)', 'rgba(0,168,43,0.25)', '#00FF41', '#000000', '#CCFFD8')
+      { dxBadge: '#1E293B', day: '#B93815' }),
+    T('MATRIX_GREEN', '#000000', '#0A3D18', '#00FF41', 'rgba(0,168,43,0.85)', 'rgba(0,168,43,0.25)', '#00FF41', '#000000', '#CCFFD8', { day: '#00FF41' })
   ];
   var THEME_COOKIE = 'lq8live_map_theme';
   function readTheme() {
@@ -92,8 +92,8 @@
   function setupHints() {
     var panels = document.querySelectorAll('[data-hint]');
     var show = document.querySelector('.lqlive-hints-show');
-    if (!panels.length) return;
     var closed = hintsClosed = readCookieList(HINTS_COOKIE);
+    if (!panels.length) return;
     function apply() {
       hintsClosed = closed;
       var anyShown = false;
@@ -128,7 +128,7 @@
     if (show) show.addEventListener('click', function () {
       var anyShown = false;
       for (var i = 0; i < panels.length; i++) if (!panels[i].hidden) anyShown = true;
-      closed = anyShown ? Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-hint'); }) : [];
+      closed = anyShown ? Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-hint'); }).concat(DAY_ID) : [];
       writeCookieList(HINTS_COOKIE, closed);
       apply();
     });
@@ -287,6 +287,80 @@
       Math.abs(d.lat) <= 90 && Math.abs(d.lon) <= 180;
   }
 
+  // ---- LQ8 Day: every Sunday 11:00-12:00 and 16:00-17:00 UTC -------------------------------------------------------
+  // Pure functions between the two marks: tools/test_lq8_day.js runs exactly this text.
+  // <lq8day>
+  var DAY_ID = 'lq8day', DAY_MS = 86400000, WEEK_MS = 7 * DAY_MS, HOUR_MS = 3600000;
+  var DAY_HOURS = [[11, 12], [16, 17]];
+  // now (ms) -> the session on the air, or the next one. state: 'on' | 'soon' (last 15 minutes) | 'near' (under 24 h) |
+  // 'far'; again: the next one is today's second; sunday: 00:00 UTC of that session's day; left: ms to its end / start.
+  // UTC has no daylight saving, so a week is always 7 x 24 h (1970-01-04 was a Sunday).
+  function lqDay(now) {
+    var into = (((now - 3 * DAY_MS) % WEEK_MS) + WEEK_MS) % WEEK_MS, sunday = now - into;
+    for (var i = 0; i <= DAY_HOURS.length; i++) {
+      var s = i < DAY_HOURS.length ? DAY_HOURS[i] : DAY_HOURS[0], base = i < DAY_HOURS.length ? sunday : sunday + WEEK_MS;
+      var a = base + s[0] * HOUR_MS, b = base + s[1] * HOUR_MS;
+      if (now >= b) continue;
+      var on = now >= a, left = (on ? b : a) - now;
+      return { state: on ? 'on' : left <= 15 * 60000 ? 'soon' : left < DAY_MS ? 'near' : 'far', start: a, end: b, sunday: base,
+        left: left, again: !on && i > 0 && i < DAY_HOURS.length };
+    }
+  }
+  // "5 d 01:32:10", "01:32:10"; on the air, the time left: "42:10"
+  function lqDayClock(st) {
+    var sec = Math.ceil(st.left / 1000), d = Math.floor(sec / 86400);
+    function n2(n) { return (n < 10 ? '0' : '') + n; }
+    if (st.state === 'on') return n2(Math.floor(sec / 60)) + ':' + n2(sec % 60);
+    return (d ? d + ' d ' : '') + n2(Math.floor(sec / 3600) % 24) + ':' + n2(Math.floor(sec / 60) % 60) + ':' + n2(sec % 60);
+  }
+  // A viewer's clock that is wrong by a minute or more is corrected with the time of the site's own answer (its Date header).
+  function lqDaySkew(dateHeader, localMs) {
+    var d = Date.parse(dateHeader || '') - localMs;
+    return Math.abs(d) >= 60000 ? d : 0;   // no header: NaN, no correction
+  }
+  // ... until that clock is put right while the page is open: it then jumps by just that much between two ticks
+  function lqDaySkewKeep(skew, lastMs, localMs) { return skew && lastMs && Math.abs(localMs - lastMs - skew) < 30000 ? 0 : skew; }
+  // an hour as the viewer's own clock shows it, with the weekday where it is not a Sunday there: "Mon 01:00-02:00"
+  function lqDayRange(a, b, lang) {
+    function f(ms) { var o = { hour: 'numeric', minute: '2-digit' }; try { return new Date(ms).toLocaleTimeString(lang, o); } catch (e) { return new Date(ms).toLocaleTimeString([], o); } }
+    var d = new Date(a), wd = '';
+    if (d.getDay() !== 0) { try { wd = d.toLocaleDateString(lang, { weekday: 'short' }) + ' '; } catch (e) {} }
+    return wd + f(a) + '\u2013' + f(b);
+  }
+  // the calendar file: both hours, every Sunday, in UTC (the calendar shows them in local time, summer and winter)
+  function lqDayIcs(now, about) {
+    function t(ms) { return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+    function esc(x) { return String(x).replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n'); }
+    function fold(l) {   // at most 75 bytes a line, never inside a character
+      var out = '', n = 0;
+      Array.from(l).forEach(function (c) {
+        var p = c.codePointAt(0), b = p < 0x80 ? 1 : p < 0x800 ? 2 : p < 0x10000 ? 3 : 4;
+        if (n + b > 75) { out += '\r\n '; n = 1; }
+        out += c; n += b;
+      });
+      return out;
+    }
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//lq8.org//LQ8 Day//EN', 'CALSCALE:GREGORIAN'], sun = now - (((now - 3 * DAY_MS) % WEEK_MS) + WEEK_MS) % WEEK_MS;
+    DAY_HOURS.forEach(function (s) {
+      var w = now >= sun + s[1] * HOUR_MS ? sun + WEEK_MS : sun;
+      L.push('BEGIN:VEVENT', 'UID:lq8-day-' + s[0] + 'utc@lq8.org', 'DTSTAMP:' + t(now), 'DTSTART:' + t(w + s[0] * HOUR_MS), 'DTEND:' + t(w + s[1] * HOUR_MS),
+        'RRULE:FREQ=WEEKLY;BYDAY=SU', 'SUMMARY:LQ8 Day', 'DESCRIPTION:' + esc(about), 'URL:https://lq8.org/live/', 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    });
+    return L.concat('END:VCALENDAR').map(fold).join('\r\n') + '\r\n';
+  }
+  // </lq8day>
+  var DAY_CHAT = 'https://t.me/lq8mode';
+  // Where the buoy may float: a point in the open sea and the box of empty sea around it (degrees, from world.js). The first
+  // one that is free in the DEFAULT view is used, so panning and zooming never move it.
+  var DAY_SPOTS = [
+    { lon: -13, lat: -27, l: -34, r: 8, t: 2, b: -60 },        // South Atlantic
+    { lon: -118, lat: -32, l: -160, r: -82, t: -2, b: -60 },   // South Pacific
+    { lon: -6, lat: -47, l: -34, r: 12, t: -36, b: -62 },      // South Atlantic, further down: a phone held upright
+    { lon: -32, lat: 27, l: -48, r: -19, t: 36, b: 18 },       // North Atlantic
+    { lon: 84, lat: -27, l: 60, r: 110, t: -10, b: -60 },      // South Indian Ocean
+    { lon: -154, lat: 38, l: -180, r: -127, t: 50, b: 24 }     // North Pacific
+  ];
+
   // ---- DXCC entity of a station (dxcc.js; its tables, dxcc_data.js, are loaded on the first popup) ------------------
   var dxccState = 0;   // 0 = not loaded, 1 = loading, 2 = ready
   function dxccOf(call, map, kind, idx) {
@@ -350,6 +424,7 @@
     this.worldCopies = [];
     for (var k = -2; k <= 2; k++) this.worldCopies.push(el('use', { href: '#' + tile.id, x: k * 360, y: 0 }, this.world));
     this.names = el('g', { 'class': 'lqmap-names' }, this.svg);
+    this.gDay = el('g', {}, this.svg);   // the LQ8 Day buoy: under every station and DXpedition
     this.marks = el('g', {}, this.svg);
     this.gDx = el('g', {}, this.marks);
     this.gLead = el('g', {}, this.marks);
@@ -358,6 +433,7 @@
     this.live = {};
     this.pop = h('div', 'lqmap-pop', null, this.root);
     this.pop.hidden = true;
+    this.dayOff = 0; this.dayEls = {}; this.dayCount = 0;
     window.addEventListener('resize', function () { self.render(); });
     if (!this.mini) this.bindPanZoom();
     else if (this.href) {
@@ -379,6 +455,7 @@
       ps.coast.setAttribute('stroke', t.coast); ps.borders.setAttribute('stroke', t.border);
     });
     this.pGrid.setAttribute('stroke', t.grid);
+    this.root.style.setProperty('--lq-day', t.day);
     if (this.W) this.render();
   };
   // Finer map levels (map/<level>/<col>_<row>.json, built from the same Natural Earth source): once the full map is zoomed
@@ -542,12 +619,13 @@
         if (!this.live['p' + key] && !(this.hiddenPins && this.hiddenPins[key])) this.drawPinOnly({ it: vis[j], key: key, k: ps[q].k, x: ps[q].x, y: ps[q].y }, sc);
       }
     }
+    this.moveDay();
     if (this.popKey) this.placePop();
   };
   LiveMap.prototype.reset = function () {
     this.endGesture();
     this.st.zoom = 1; this.st.offsetX = 0; this.st.offsetY = 0;
-    this.hidePop();
+    this.hidePop(); this.closeDay();
     this.render();
   };
 
@@ -585,7 +663,7 @@
         self.st.offsetX += e.clientX - drag.x;
         self.st.offsetY += e.clientY - drag.y;
         drag.x = e.clientX; drag.y = e.clientY;
-        if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) >= 6) { svg.classList.add('dragging'); self.hidePop(); }
+        if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) >= 6) { svg.classList.add('dragging'); self.hidePop(); self.closeDay(); }
         self.moveLater();
       }
     });
@@ -596,7 +674,10 @@
       svg.classList.remove('dragging');
       if (drag && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) {
         var m = drag.target && drag.target.closest ? drag.target.closest('[data-idx]') : null;
-        if (m && m.getAttribute('data-kind') === 'cl') self.tapCluster(+m.getAttribute('data-idx'));
+        var day = drag.target && drag.target.closest && drag.target.closest('[data-day]') && !self.dayCard;
+        self.closeDay();
+        if (day) { self.hidePop(); self.openDay(); }
+        else if (m && m.getAttribute('data-kind') === 'cl') self.tapCluster(+m.getAttribute('data-idx'));
         else if (m) self.showPop(m.getAttribute('data-kind'), +m.getAttribute('data-idx'), true);
         else self.hidePop();
       }
@@ -613,7 +694,12 @@
       var m = e.target.closest ? e.target.closest('[data-idx]') : null;
       if (m && !self.pinned) self.hidePop();
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') self.hidePop(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { self.hidePop(); self.closeDay(); } });
+    this.gDay.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (self.dayCard) self.closeDay(); else { self.hidePop(); self.openDay(); self.dayCard.focus(); }
+    });
   };
 
   LiveMap.prototype.visibleItems = function () {
@@ -655,6 +741,7 @@
     this.geoAt = Date.now();
     this.updateGeo();
     this.drawMarks();
+    this.drawDay();
     this.drawMe();
     this.drawNames();   // after the markers: a name keeps off their tags (it is still drawn underneath them)
     if (this.popKey) this.placePop();
@@ -985,6 +1072,197 @@
     if (pc && pc._dx) pc.textContent = dxClock(pc._dx, now);
   };
 
+  // ---- the LQ8 Day buoy --------------------------------------------------------------------------------------------
+  LiveMap.prototype.dayNow = function () { return lqDay(Date.now() + this.dayOff); };
+  LiveMap.prototype.dayFolded = function (st) { return st.state !== 'on' && hintClosed(DAY_ID); };
+  LiveMap.prototype.dayScale = function () { return this.mini ? (this.W < 560 ? 0.75 : 0.9) : (this.W < 560 || this.H < 460 ? 1 : 1.3); };
+  // The spot: free of land, panels, stations and DXpeditions in the default view; the one in use stays while it is free.
+  LiveMap.prototype.pickDaySpot = function () {
+    var s = this.mini ? this.W / 360 : Math.max(this.H / 180, this.W / 360), W = this.W, H = this.H, sc = this.dayScale();
+    var small = this.mini && W < 560, hw = (small ? 34 : 54) * sc, up = 36 * sc, dn = (small ? 30 : 46) * sc, panels = this.panelBoxes(), self = this;
+    function at(o) { return { x: W / 2 + o.lon * s, y: H / 2 - o.lat * s }; }
+    function cost(o) {
+      var p = at(o), b = { l: p.x - hw, r: p.x + hw, t: p.y - up, b: p.y + dn };
+      if (b.l < 4 || b.t < 4 || b.r > W - 4 || b.b > H - 4) return 3;
+      if (panels.some(function (q) { return overlaps(b, q, 4); })) return 4;
+      if (o.lon - hw / s < o.l || o.lon + hw / s > o.r || o.lat + up / s > o.t || o.lat - dn / s < o.b) return 2;
+      var near = self.dx.filter(function (d) { var q = at(d); return overlaps(b, box(q.x - 90, q.y - 40, 200, 80)); }).length +
+        self.items.filter(function (it) { var q = at(it); return overlaps(b, box(q.x - 24, q.y - 46, 120, 58)); }).length;
+      return near ? 1 + Math.min(near, 99) / 100 : 0;
+    }
+    var best = null, bc = 9;
+    if (this.daySpot) { best = this.daySpot; bc = Math.floor(cost(best)); if (this.dayCard) return best; }   // no hopping between busy spots
+    for (var i = 0; i < DAY_SPOTS.length && bc > 0; i++) { var c = cost(DAY_SPOTS[i]); if (c < bc) { bc = c; best = DAY_SPOTS[i]; } }
+    return bc < 4 ? best : null;   // panels everywhere (a very small window): not drawn until one is closed
+  };
+  LiveMap.prototype.drawDay = function () {
+    var spot = this.pickDaySpot(), self = this;
+    if (spot !== this.daySpot) {
+      Object.keys(this.dayEls).forEach(function (k) { self.gDay.removeChild(self.dayEls[k].g); });
+      this.dayEls = {};
+      this.dayFade = !!this.daySpot && this.fadeNew;
+      this.daySpot = spot;
+    }
+    this.moveDay();
+    this.tickDay();
+  };
+  // its copies follow the map, like every marker; the drawing itself is made once and never rebuilt (its movement goes on)
+  LiveMap.prototype.moveDay = function () {
+    if (!this.daySpot) return;
+    var p = this.toScreen(this.daySpot.lon, this.daySpot.lat), w = 360 * this.scale(), sc = this.dayScale();
+    for (var k = -2; k <= 2; k++) {
+      var x = p.x + k * w, on = x > -90 && x < this.W + 90 && p.y > -70 && p.y < this.H + 60, n = this.dayEls[k];
+      if (!on) { if (n && n.on) { n.on = false; n.g.setAttribute('display', 'none'); } continue; }
+      if (!n) { n = this.dayEls[k] = this.buildDay(); this.paintDay(n, this.dayNow()); }
+      else if (!n.on) n.g.removeAttribute('display');
+      n.on = true; n.x = x; n.y = p.y;
+      n.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + p.y.toFixed(1) + ') scale(' + sc + ')');
+    }
+    if (this.dayCard) this.placeDay();
+  };
+  LiveMap.prototype.buildDay = function () {
+    var g = el('g', {}, this.gDay), n = { g: g };
+    n.m = el('g', this.mini ? {} : { 'class': 'lqmap-mark', 'data-day': 1, tabindex: 0, role: 'button', 'aria-haspopup': 'dialog' }, g);
+    if (this.dayFade) n.m.style.animation = 'lqday-in 1s ease';
+    n.hit = el('rect', { fill: 'transparent', rx: 8 }, n.m);
+    n.dot = el('g', { 'class': 'lqday-dot' }, n.m);
+    el('circle', { r: 7, 'class': 'lqday-ring' }, n.dot);
+    el('circle', { r: 3.6, 'class': 'lqday-core' }, n.dot);
+    n.full = el('g', {}, n.m);
+    for (var i = 0; i < 3; i++) el('circle', { cx: 0, cy: -24, r: 42, 'class': 'lqday-wave lqday-w' + i }, n.full);
+    el('ellipse', { cx: 0, cy: -1, rx: 14, ry: 3.4, 'class': 'lqday-sea' }, n.full);
+    var b = n.buoy = el('g', { 'class': 'lqday-buoy' }, n.full);
+    el('path', { d: 'M-5.4,-9 L-1.8,-21 M5.4,-9 L1.8,-21 M-4.4,-12.5 L2.8,-17.5 M4.4,-12.5 L-2.8,-17.5 M-3,-21 H3', 'class': 'lqday-mast' }, b);
+    el('path', { d: 'M-8,-10 H8 L9.6,-3.4 Q0,2.6 -9.6,-3.4 Z', 'class': 'lqday-hull' }, b);
+    el('path', { d: 'M-8.9,-6.6 Q0,-3.4 8.9,-6.6', 'class': 'lqday-stripe' }, b);
+    el('circle', { cx: 0, cy: -24, r: 3, 'class': 'lqday-lamp' }, b);
+    n.name = el('text', { x: 0, y: 14, 'text-anchor': 'middle', 'class': 'lqday-name', direction: 'ltr' }, n.full);
+    n.name.textContent = 'LQ8 Day';
+    n.l2 = el('text', { x: 0, 'text-anchor': 'middle' }, n.full);
+    n.l3 = el('text', { x: 0, 'text-anchor': 'middle' }, n.full);
+    return n;
+  };
+  LiveMap.prototype.paintDay = function (n, st) {
+    var folded = this.dayFolded(st), small = this.mini && this.W < 560, on = st.state === 'on', key = st.state + st.again + folded + small;
+    var clock = lqDayClock(st);
+    if (n.key !== key) {
+      n.key = key;
+      n.m.setAttribute('class', (this.mini ? '' : 'lqmap-mark ') + 'lqday lqday-' + st.state + (st.again ? ' lqday-again' : ''));
+      n.full.setAttribute('display', folded ? 'none' : 'inline'); n.dot.setAttribute('display', folded ? 'inline' : 'none');
+      var h2 = on && !small ? 27 : st.state === 'far' ? 27 : 30, third = !small && (on || st.again);
+      n.l2.setAttribute('y', h2); n.l2.setAttribute('class', on && !small ? 'lqday-word' : 'lqday-clock'); n.l3.setAttribute('y', on ? 40 : 43);
+      n.l3.setAttribute('class', 'lqday-more'); n.l3.setAttribute('display', third ? 'inline' : 'none');
+      n.l2.setAttribute('direction', on && !small ? this.textDir() : 'ltr'); n.l3.setAttribute('direction', this.textDir());
+      var r = folded ? [-14, -14, 28, 28] : [-46, -30, 92, third ? 78 : 66];
+      ['x', 'y', 'width', 'height'].forEach(function (a, i) { n.hit.setAttribute(a, r[i]); });
+      n.m.setAttribute('aria-label', 'LQ8 Day' + (on ? ': ' + str('LIVE_DX_ON_AIR', 'on the air now') : ''));
+      n.t2 = n.t3 = null;
+    }
+    if (folded) return;
+    // between the events it lies still and rocks once on a swell every 20 seconds (a movement without end costs battery)
+    var rock = !on && st.state !== 'soon' && Math.ceil(st.left / 1000) % 20 < 6;
+    if (n.rock !== rock) { n.rock = rock; n.buoy.setAttribute('class', 'lqday-buoy' + (rock ? ' lqday-rock' : '')); }
+    var t2 = on && !small ? str('LIVE_DX_ON_AIR', 'on the air now') : clock;
+    var t3 = on ? str('LIVE_DAY_LEFT', '{t} left').replace('{t}', clock) : st.again ? str('LIVE_DAY_AGAIN', 'again today') : '';
+    if (n.t2 !== t2) n.l2.textContent = n.t2 = t2;
+    if (n.t3 !== t3) n.l3.textContent = n.t3 = t3;
+  };
+  LiveMap.prototype.textDir = function () { return document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'; };
+  // every second, and at once when the tab comes back: only the words that changed
+  LiveMap.prototype.tickDay = function () {
+    var now = Date.now(), st, c = this.dayCard;
+    this.dayOff = lqDaySkewKeep(this.dayOff, this.dayLast, now); this.dayLast = now;
+    st = this.dayNow();
+    for (var k in this.dayEls) if (this.dayEls[k].on) this.paintDay(this.dayEls[k], st);
+    if (!c) return;
+    if (c._key !== st.start + st.state + this.dayCount) { this.fillDay(st); this.placeDay(); }
+    else c._clock.textContent = lqDayClock(st);
+  };
+  LiveMap.prototype.openDay = function () {
+    var c = this.dayCard = h('div', 'lqmap-pop lqday-card', null, this.root);
+    c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'LQ8 Day'); c.tabIndex = -1;
+    if (this.dayFolded(this.dayNow())) this.foldDay(false);   // the dot opens up again
+    this.fillDay(this.dayNow());
+    this.placeDay();
+  };
+  LiveMap.prototype.closeDay = function () {
+    var c = this.dayCard;
+    if (!c) return;
+    var back = c.contains(document.activeElement);
+    this.dayCard = null;
+    c.parentNode.removeChild(c);
+    if (back) for (var k in this.dayEls) if (this.dayEls[k].on) { this.dayEls[k].m.focus(); break; }
+  };
+  LiveMap.prototype.foldDay = function (fold) {
+    var i = hintsClosed.indexOf(DAY_ID);
+    if (fold && i < 0) hintsClosed.push(DAY_ID); else if (!fold && i >= 0) hintsClosed.splice(i, 1);
+    writeCookieList(HINTS_COOKIE, hintsClosed);
+    this.tickDay();
+  };
+  LiveMap.prototype.fillDay = function (st) {
+    var c = this.dayCard, self = this, on = st.state === 'on', focus = document.activeElement && c.contains(document.activeElement) && document.activeElement.className;
+    c.textContent = '';
+    c._key = st.start + st.state + this.dayCount;
+    c.classList.toggle('lqday-card-on', on);
+    var x = h('button', 'lqlive-x', null, c);
+    x.type = 'button'; x.title = str('LIVE_HIDE', 'Hide'); x.setAttribute('aria-label', x.title);
+    x.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" ' +
+      'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    x.addEventListener('click', function () { self.closeDay(); });
+    h('bdi', null, 'LQ8 Day', h('div', 'lqmap-pop-call', null, c)).dir = 'ltr';
+    var top = h('div', 'lqday-card-top', null, c), left = on ? str('LIVE_DAY_LEFT', '{t} left').split('{t}') : ['', ''];
+    if (on || st.again) h('span', 'lqday-card-word', on ? str('LIVE_DX_ON_AIR', 'on the air now') : str('LIVE_DAY_AGAIN', 'again today'), top);
+    var t = h('span', 'lqday-card-clock', null, top);
+    if (left[0]) t.appendChild(document.createTextNode(left[0]));
+    c._clock = h('bdi', null, lqDayClock(st), t); c._clock.dir = 'ltr';
+    if (left[1]) t.appendChild(document.createTextNode(left[1]));
+    function rows(label, list, utc) {
+      var r = h('div', 'lqmap-pop-row', null, c), v;
+      h('span', 'k', label, r); v = h('span', 'v', null, r);
+      list.forEach(function (z) { h('bdi', null, z, h('div', null, null, v)).dir = utc ? 'ltr' : 'auto'; });
+    }
+    function hh(n) { return two(n) + ':00'; }
+    // the page's language, in the viewer's own variety of it when the browser names one (en-GB: 24 h, en-US: AM / PM)
+    var lang = document.documentElement.lang || 'en';
+    lang = (navigator.languages || []).filter(function (l) { return l.toLowerCase().indexOf(lang + '-') === 0; })[0] || lang;
+    rows(str('LIVE_DAY_EVERY', 'Every Sunday'), DAY_HOURS.map(function (s) { return hh(s[0]) + '\u2013' + hh(s[1]) + ' UTC'; }), true);
+    if (DAY_HOURS.some(function (s) { return new Date(st.sunday + s[0] * HOUR_MS).getTimezoneOffset() !== 0; }))
+      rows(str('LIVE_DAY_LOCAL', 'Your time'), DAY_HOURS.map(function (s) { return lqDayRange(st.sunday + s[0] * HOUR_MS, st.sunday + s[1] * HOUR_MS, lang); }));
+    if (on) h('div', 'lqday-card-count', str('LIVE_COUNT', 'Active stations: {n}').replace('{n}', String(this.dayCount)), c);
+    h('div', 'lqday-card-say', str('LIVE_DAY_BANDS', 'Agree on bands in the Telegram group'), c);
+    var a = h('a', 'lqday-btn lqday-btn-main', str('COMMUNITY_TELEGRAM_BTN', 'Join Telegram'), c);
+    a.href = DAY_CHAT; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    var cal = h('button', 'lqday-btn', str('LIVE_DAY_CALENDAR', 'Add to calendar'), c);
+    cal.type = 'button';
+    cal.addEventListener('click', function () {
+      var url = URL.createObjectURL(new Blob([lqDayIcs(Date.now() + self.dayOff, str('LIVE_DAY_BANDS', 'Agree on bands in the Telegram group') + ': ' + DAY_CHAT)],
+        { type: 'text/calendar;charset=utf-8' })), d = h('a', null, null, document.body);
+      d.href = url; d.download = 'lq8-day.ics'; d.click();
+      document.body.removeChild(d);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    });
+    if (!on) {   // on the air it is always shown
+      var f = h('button', 'lqday-fold', str('LIVE_DAY_FOLD', 'Show as a dot'), c);
+      f.type = 'button';
+      f.addEventListener('click', function () { self.closeDay(); self.foldDay(true); });
+    }
+    if (focus) { var again = c.querySelector('.' + focus.split(' ').join('.')); (again || c).focus(); }
+  };
+  // above the buoy, or below it where there is more room; the buoy itself stays in sight
+  LiveMap.prototype.placeDay = function () {
+    var c = this.dayCard, n = null, best = Infinity;
+    for (var k in this.dayEls) { var e = this.dayEls[k], dd = Math.abs(e.x - this.W / 2); if (e.on && dd < best) { best = dd; n = e; } }
+    if (!n) { this.closeDay(); return; }
+    if (!this.gesturing || !c._size) c._size = [c.offsetWidth, c.offsetHeight];
+    var w = c._size[0], hh = c._size[1], sc = this.dayScale(), top = n.y - 36 * sc - hh - 6, bot = n.y + 50 * sc;
+    var y = top >= 8 ? top : bot + hh <= this.H - 8 ? bot : null, x = n.x - w / 2;
+    if (y === null) {   // no room above or below (a low window): beside it
+      y = Math.max(8, Math.min(this.H - hh - 8, n.y - hh / 2));
+      x = n.x + 56 * sc + w <= this.W - 8 ? n.x + 56 * sc : n.x - 56 * sc - w;
+    }
+    c.style.left = Math.min(Math.max(8, x), Math.max(8, this.W - w - 8)) + 'px'; c.style.top = y + 'px';
+  };
+
   // a "+N" badge: zoom in on its stations; at the closest zoom, pin the list of their calls instead
   LiveMap.prototype.tapCluster = function (id) {
     var c = this.clusters && this.clusters[id]; if (!c) return;
@@ -1153,7 +1431,7 @@
     this.holdTimer = setTimeout(function () { self.unhold(); }, HOLD_MS);
     setInterval(function () { self.poll(); }, POLL_MS);
     setInterval(function () { if (!document.hidden && self.dxRaw && self.dxRaw.length) self.update(); }, 60000);   // the DX list's day / hour wording
-    setInterval(function () { if (!document.hidden && self.map && self.map.tickDx) self.map.tickDx(); }, 1000);   // the live DX clocks
+    setInterval(function () { if (!document.hidden && self.map && self.map.tickDx) { self.map.tickDx(); self.map.tickDay(); } }, 1000);   // the live DX clocks, the LQ8 Day clock
     // LQ8-SITE-BG-EXPIRE-1: stale stations must already be gone when the tab comes back. While hidden, the browser holds
     // the page's animation frames and throttles its timers, so expiry used to be applied only at the first draw after
     // the return. Now (1) a 60 s tick (timers still run in background tabs) prunes the expired stations from the raw
@@ -1161,7 +1439,7 @@
     // the expiry is applied synchronously BEFORE the first paint (no fade: render() sees pageWasHidden), then polled.
     function refreshNow() { if (self.raw) self.update(); }
     setInterval(function () { if (document.hidden) { refreshNow(); self.poll(); } }, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { refreshNow(); self.poll(); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { self.map.tickDay(); refreshNow(); self.poll(); } });
     window.addEventListener('focus', refreshNow);
     window.addEventListener('pageshow', refreshNow);
   }
@@ -1197,7 +1475,10 @@
   Page.prototype.loadDx = function () {
     var self = this, url;
     try { url = new URL('dxpeditions.json', SCRIPT_SRC || location.href).href; } catch (e) { return; }
-    fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (r.ok) self.map.dayOff = lqDaySkew(r.headers.get('date'), Date.now());
+      return r.ok ? r.json() : null;
+    }).then(function (j) {
       self.dxRaw = j && Array.isArray(j.dxpeditions) ? j.dxpeditions.filter(validDx) : [];
       self.update();
     }).catch(function () {});
@@ -1224,6 +1505,9 @@
         mapItems = mapItems.filter(function (it) { return !(it.call.toUpperCase() === d.call.toUpperCase() || baseCall(it.call) === bc); });
       }
     });
+    var lq8 = {};   // the LQ8 Day card's count
+    items.forEach(function (it) { if (it.mode === 'LQ8') lq8[it.call] = 1; });
+    this.map.dayCount = Object.keys(lq8).length;
     // the first live data (and the DXpeditions written into the page) appear at once; later arrivals / departures fade
     this.map.setData(mapItems, dx, !!this.shownLive);
     if (this.raw) this.shownLive = true;

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Qahrabo",
     "LIVE_THEME_NIGHT_RED": "Tungi qizil",
     "LIVE_THEME_DAYLIGHT": "Kunduzgi yorug‘lik",
-    "LIVE_THEME_MATRIX_GREEN": "Matritsa yashili"
+    "LIVE_THEME_MATRIX_GREEN": "Matritsa yashili",
+    "LIVE_DAY_EVERY": "Har yakshanba",
+    "LIVE_DAY_LOCAL": "Sizning vaqtingiz",
+    "LIVE_DAY_BANDS": "Diapazonlarni Telegram guruhida kelishib oling",
+    "LIVE_DAY_CALENDAR": "Taqvimga qo‘shish",
+    "LIVE_DAY_LEFT": "{t} qoldi",
+    "LIVE_DAY_AGAIN": "bugun yana",
+    "LIVE_DAY_FOLD": "Nuqta sifatida ko‘rsatish"
 };

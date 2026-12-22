@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Каҳрабо",
     "LIVE_THEME_NIGHT_RED": "Сурхи шабона",
     "LIVE_THEME_DAYLIGHT": "Рӯшноии рӯз",
-    "LIVE_THEME_MATRIX_GREEN": "Сабзи Матритса"
+    "LIVE_THEME_MATRIX_GREEN": "Сабзи Матритса",
+    "LIVE_DAY_EVERY": "Ҳар якшанбе",
+    "LIVE_DAY_LOCAL": "Вақти шумо",
+    "LIVE_DAY_BANDS": "Диапазонҳоро дар гурӯҳи Telegram мувофиқа кунед",
+    "LIVE_DAY_CALENDAR": "Илова ба тақвим",
+    "LIVE_DAY_LEFT": "{t} монд",
+    "LIVE_DAY_AGAIN": "имрӯз боз",
+    "LIVE_DAY_FOLD": "Ҳамчун нуқта нишон додан"
 };

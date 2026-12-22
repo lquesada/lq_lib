@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Dzintars",
     "LIVE_THEME_NIGHT_RED": "Nakts sarkans",
     "LIVE_THEME_DAYLIGHT": "Dienasgaisma",
-    "LIVE_THEME_MATRIX_GREEN": "Matricas zaļš"
+    "LIVE_THEME_MATRIX_GREEN": "Matricas zaļš",
+    "LIVE_DAY_EVERY": "Katru svētdienu",
+    "LIVE_DAY_LOCAL": "Jūsu laiks",
+    "LIVE_DAY_BANDS": "Par joslām vienojieties Telegram grupā",
+    "LIVE_DAY_CALENDAR": "Pievienot kalendāram",
+    "LIVE_DAY_LEFT": "atlikušas {t}",
+    "LIVE_DAY_AGAIN": "šodien vēlreiz",
+    "LIVE_DAY_FOLD": "Rādīt kā punktu"
 };

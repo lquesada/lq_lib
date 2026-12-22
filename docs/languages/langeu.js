@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Anbarra",
     "LIVE_THEME_NIGHT_RED": "Gaueko gorria",
     "LIVE_THEME_DAYLIGHT": "Egun-argia",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix berdea"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix berdea",
+    "LIVE_DAY_EVERY": "Igandero",
+    "LIVE_DAY_LOCAL": "Zure ordua",
+    "LIVE_DAY_BANDS": "Adostu bandak Telegram taldean",
+    "LIVE_DAY_CALENDAR": "Gehitu egutegira",
+    "LIVE_DAY_LEFT": "{t} falta dira",
+    "LIVE_DAY_AGAIN": "gaur berriro",
+    "LIVE_DAY_FOLD": "Erakutsi puntu gisa"
 };

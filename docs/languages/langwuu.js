@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "琥珀",
     "LIVE_THEME_NIGHT_RED": "夜间红",
     "LIVE_THEME_DAYLIGHT": "日光",
-    "LIVE_THEME_MATRIX_GREEN": "黑客帝国绿"
+    "LIVE_THEME_MATRIX_GREEN": "黑客帝国绿",
+    "LIVE_DAY_EVERY": "每个礼拜日",
+    "LIVE_DAY_LOCAL": "侬个辰光",
+    "LIVE_DAY_BANDS": "勒 Telegram 群组里商量波段",
+    "LIVE_DAY_CALENDAR": "加到日历",
+    "LIVE_DAY_LEFT": "还剩 {t}",
+    "LIVE_DAY_AGAIN": "今朝还有一趟",
+    "LIVE_DAY_FOLD": "显示为圆点"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "앰버",
     "LIVE_THEME_NIGHT_RED": "나이트 레드",
     "LIVE_THEME_DAYLIGHT": "데이라이트",
-    "LIVE_THEME_MATRIX_GREEN": "매트릭스 그린"
+    "LIVE_THEME_MATRIX_GREEN": "매트릭스 그린",
+    "LIVE_DAY_EVERY": "매주 일요일",
+    "LIVE_DAY_LOCAL": "내 시간",
+    "LIVE_DAY_BANDS": "밴드는 텔레그램 그룹에서 정하세요",
+    "LIVE_DAY_CALENDAR": "캘린더에 추가",
+    "LIVE_DAY_LEFT": "{t} 남음",
+    "LIVE_DAY_AGAIN": "오늘 한 번 더",
+    "LIVE_DAY_FOLD": "점으로 표시"
 };

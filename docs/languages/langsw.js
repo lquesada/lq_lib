@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Kaharabu",
     "LIVE_THEME_NIGHT_RED": "Nyekundu ya usiku",
     "LIVE_THEME_DAYLIGHT": "Mwanga wa mchana",
-    "LIVE_THEME_MATRIX_GREEN": "Kijani cha Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Kijani cha Matrix",
+    "LIVE_DAY_EVERY": "Kila Jumapili",
+    "LIVE_DAY_LOCAL": "Saa yako",
+    "LIVE_DAY_BANDS": "Kubalianeni bendi katika kikundi cha Telegram",
+    "LIVE_DAY_CALENDAR": "Ongeza kwenye kalenda",
+    "LIVE_DAY_LEFT": "zimebaki {t}",
+    "LIVE_DAY_AGAIN": "tena leo",
+    "LIVE_DAY_FOLD": "Onyesha kama nukta"
 };

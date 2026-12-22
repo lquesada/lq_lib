@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Borostyán",
     "LIVE_THEME_NIGHT_RED": "Éjszakai vörös",
     "LIVE_THEME_DAYLIGHT": "Nappali fény",
-    "LIVE_THEME_MATRIX_GREEN": "Mátrix-zöld"
+    "LIVE_THEME_MATRIX_GREEN": "Mátrix-zöld",
+    "LIVE_DAY_EVERY": "Minden vasárnap",
+    "LIVE_DAY_LOCAL": "Az Ön ideje szerint",
+    "LIVE_DAY_BANDS": "Egyeztessék a sávokat a Telegram csoportban",
+    "LIVE_DAY_CALENDAR": "Hozzáadás a naptárhoz",
+    "LIVE_DAY_LEFT": "még {t}",
+    "LIVE_DAY_AGAIN": "ma újra",
+    "LIVE_DAY_FOLD": "Megjelenítés pontként"
 };

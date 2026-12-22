@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Սաթ",
     "LIVE_THEME_NIGHT_RED": "Գիշերային կարմիր",
     "LIVE_THEME_DAYLIGHT": "Ցերեկ",
-    "LIVE_THEME_MATRIX_GREEN": "Մատրիցային կանաչ"
+    "LIVE_THEME_MATRIX_GREEN": "Մատրիցային կանաչ",
+    "LIVE_DAY_EVERY": "Ամեն կիրակի",
+    "LIVE_DAY_LOCAL": "Ձեր ժամով",
+    "LIVE_DAY_BANDS": "Ժապավենները համաձայնեցրեք Telegram խմբում",
+    "LIVE_DAY_CALENDAR": "Ավելացնել օրացույցում",
+    "LIVE_DAY_LEFT": "մնաց {t}",
+    "LIVE_DAY_AGAIN": "այսօր կրկին",
+    "LIVE_DAY_FOLD": "Ցույց տալ որպես կետ"
 };

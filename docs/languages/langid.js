@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Amber",
     "LIVE_THEME_NIGHT_RED": "Merah malam",
     "LIVE_THEME_DAYLIGHT": "Siang hari",
-    "LIVE_THEME_MATRIX_GREEN": "Hijau Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Hijau Matrix",
+    "LIVE_DAY_EVERY": "Setiap hari Minggu",
+    "LIVE_DAY_LOCAL": "Waktu Anda",
+    "LIVE_DAY_BANDS": "Sepakati band di grup Telegram",
+    "LIVE_DAY_CALENDAR": "Tambahkan ke kalender",
+    "LIVE_DAY_LEFT": "sisa {t}",
+    "LIVE_DAY_AGAIN": "lagi hari ini",
+    "LIVE_DAY_FOLD": "Tampilkan sebagai titik"
 };

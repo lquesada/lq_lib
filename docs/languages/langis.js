@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Rafgult",
     "LIVE_THEME_NIGHT_RED": "Næturrautt",
     "LIVE_THEME_DAYLIGHT": "Dagsbirta",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix-grænt"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix-grænt",
+    "LIVE_DAY_EVERY": "Alla sunnudaga",
+    "LIVE_DAY_LOCAL": "Þinn tími",
+    "LIVE_DAY_BANDS": "Komið ykkur saman um bönd í Telegram hópnum",
+    "LIVE_DAY_CALENDAR": "Bæta við dagatal",
+    "LIVE_DAY_LEFT": "{t} eftir",
+    "LIVE_DAY_AGAIN": "aftur í dag",
+    "LIVE_DAY_FOLD": "Sýna sem punkt"
 };

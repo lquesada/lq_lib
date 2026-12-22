@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Бурштын",
     "LIVE_THEME_NIGHT_RED": "Начны чырвоны",
     "LIVE_THEME_DAYLIGHT": "Дзённае святло",
-    "LIVE_THEME_MATRIX_GREEN": "Матрычны зялёны"
+    "LIVE_THEME_MATRIX_GREEN": "Матрычны зялёны",
+    "LIVE_DAY_EVERY": "Кожную нядзелю",
+    "LIVE_DAY_LOCAL": "Ваш час",
+    "LIVE_DAY_BANDS": "Дамаўляйцеся пра дыяпазоны ў групе Telegram",
+    "LIVE_DAY_CALENDAR": "Дадаць у каляндар",
+    "LIVE_DAY_LEFT": "засталося {t}",
+    "LIVE_DAY_AGAIN": "сёння зноў",
+    "LIVE_DAY_FOLD": "Паказваць кропкай"
 };

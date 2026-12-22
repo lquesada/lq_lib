@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Àmbà",
     "LIVE_THEME_NIGHT_RED": "Pupa òru",
     "LIVE_THEME_DAYLIGHT": "Ìmọ́lẹ̀ ọ̀sán",
-    "LIVE_THEME_MATRIX_GREEN": "Ewé Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Ewé Matrix",
+    "LIVE_DAY_EVERY": "Gbogbo ọjọ́ Àìkú",
+    "LIVE_DAY_LOCAL": "Àkókò rẹ",
+    "LIVE_DAY_BANDS": "Ẹ fẹnu kò lórí àwọn bándì nínú ẹgbẹ́ Telegram",
+    "LIVE_DAY_CALENDAR": "Fi kún kàlẹ́ńdà",
+    "LIVE_DAY_LEFT": "ó ku {t}",
+    "LIVE_DAY_AGAIN": "lẹ́ẹ̀kan sí i lónìí",
+    "LIVE_DAY_FOLD": "Fi hàn bí àmì kékeré"
 };

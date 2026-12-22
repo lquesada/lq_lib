@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Янтарь",
     "LIVE_THEME_NIGHT_RED": "Ночной красный",
     "LIVE_THEME_DAYLIGHT": "Дневной свет",
-    "LIVE_THEME_MATRIX_GREEN": "Зелёный «Матрицы»"
+    "LIVE_THEME_MATRIX_GREEN": "Зелёный «Матрицы»",
+    "LIVE_DAY_EVERY": "Каждое воскресенье",
+    "LIVE_DAY_LOCAL": "Ваше время",
+    "LIVE_DAY_BANDS": "Договаривайтесь о диапазонах в группе Telegram",
+    "LIVE_DAY_CALENDAR": "Добавить в календарь",
+    "LIVE_DAY_LEFT": "осталось {t}",
+    "LIVE_DAY_AGAIN": "сегодня ещё раз",
+    "LIVE_DAY_FOLD": "Показывать точкой"
 };

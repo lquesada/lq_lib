@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Kəhrəba",
     "LIVE_THEME_NIGHT_RED": "Gecə qırmızısı",
     "LIVE_THEME_DAYLIGHT": "Gün işığı",
-    "LIVE_THEME_MATRIX_GREEN": "Matris yaşılı"
+    "LIVE_THEME_MATRIX_GREEN": "Matris yaşılı",
+    "LIVE_DAY_EVERY": "Hər bazar günü",
+    "LIVE_DAY_LOCAL": "Sizin vaxtınız",
+    "LIVE_DAY_BANDS": "Diapazonları Telegram qrupunda razılaşdırın",
+    "LIVE_DAY_CALENDAR": "Təqvimə əlavə et",
+    "LIVE_DAY_LEFT": "{t} qalıb",
+    "LIVE_DAY_AGAIN": "bu gün yenidən",
+    "LIVE_DAY_FOLD": "Nöqtə kimi göstər"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "ქარვისფერი",
     "LIVE_THEME_NIGHT_RED": "ღამის წითელი",
     "LIVE_THEME_DAYLIGHT": "დღის სინათლე",
-    "LIVE_THEME_MATRIX_GREEN": "მატრიცის მწვანე"
+    "LIVE_THEME_MATRIX_GREEN": "მატრიცის მწვანე",
+    "LIVE_DAY_EVERY": "ყოველ კვირადღეს",
+    "LIVE_DAY_LOCAL": "თქვენი დრო",
+    "LIVE_DAY_BANDS": "დიაპაზონებზე შეთანხმდით Telegram ჯგუფში",
+    "LIVE_DAY_CALENDAR": "კალენდარში დამატება",
+    "LIVE_DAY_LEFT": "დარჩა {t}",
+    "LIVE_DAY_AGAIN": "დღეს კიდევ ერთხელ",
+    "LIVE_DAY_FOLD": "წერტილად ჩვენება"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Merevaik",
     "LIVE_THEME_NIGHT_RED": "Öine punane",
     "LIVE_THEME_DAYLIGHT": "Päevavalgus",
-    "LIVE_THEME_MATRIX_GREEN": "Matrixi roheline"
+    "LIVE_THEME_MATRIX_GREEN": "Matrixi roheline",
+    "LIVE_DAY_EVERY": "Igal pühapäeval",
+    "LIVE_DAY_LOCAL": "Sinu aeg",
+    "LIVE_DAY_BANDS": "Leppige sagedusalad kokku Telegrami grupis",
+    "LIVE_DAY_CALENDAR": "Lisa kalendrisse",
+    "LIVE_DAY_LEFT": "jäänud {t}",
+    "LIVE_DAY_AGAIN": "täna uuesti",
+    "LIVE_DAY_FOLD": "Näita punktina"
 };

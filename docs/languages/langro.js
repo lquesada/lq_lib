@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Chihlimbar",
     "LIVE_THEME_NIGHT_RED": "Roșu de noapte",
     "LIVE_THEME_DAYLIGHT": "Lumina zilei",
-    "LIVE_THEME_MATRIX_GREEN": "Verde Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Verde Matrix",
+    "LIVE_DAY_EVERY": "În fiecare duminică",
+    "LIVE_DAY_LOCAL": "Ora dvs.",
+    "LIVE_DAY_BANDS": "Stabiliți benzile în grupul Telegram",
+    "LIVE_DAY_CALENDAR": "Adaugă în calendar",
+    "LIVE_DAY_LEFT": "au rămas {t}",
+    "LIVE_DAY_AGAIN": "din nou astăzi",
+    "LIVE_DAY_FOLD": "Afișează ca punct"
 };

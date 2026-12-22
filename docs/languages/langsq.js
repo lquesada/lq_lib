@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Qelibar",
     "LIVE_THEME_NIGHT_RED": "E kuqe nate",
     "LIVE_THEME_DAYLIGHT": "Dritë dite",
-    "LIVE_THEME_MATRIX_GREEN": "E gjelbër Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "E gjelbër Matrix",
+    "LIVE_DAY_EVERY": "Çdo të diel",
+    "LIVE_DAY_LOCAL": "Ora juaj",
+    "LIVE_DAY_BANDS": "Bini dakord për bandat në grupin në Telegram",
+    "LIVE_DAY_CALENDAR": "Shto në kalendar",
+    "LIVE_DAY_LEFT": "edhe {t}",
+    "LIVE_DAY_AGAIN": "sërish sot",
+    "LIVE_DAY_FOLD": "Shfaq si pikë"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Ambar",
     "LIVE_THEME_NIGHT_RED": "Pula sa gabi",
     "LIVE_THEME_DAYLIGHT": "Liwanag ng araw",
-    "LIVE_THEME_MATRIX_GREEN": "Berdeng Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Berdeng Matrix",
+    "LIVE_DAY_EVERY": "Tuwing Linggo",
+    "LIVE_DAY_LOCAL": "Oras mo",
+    "LIVE_DAY_BANDS": "Pagkasunduan ang mga band sa grupo ng Telegram",
+    "LIVE_DAY_CALENDAR": "Idagdag sa kalendaryo",
+    "LIVE_DAY_LEFT": "{t} na lang",
+    "LIVE_DAY_AGAIN": "muli ngayong araw",
+    "LIVE_DAY_FOLD": "Ipakita bilang tuldok"
 };

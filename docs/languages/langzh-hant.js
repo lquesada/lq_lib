@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "琥珀",
     "LIVE_THEME_NIGHT_RED": "夜間紅",
     "LIVE_THEME_DAYLIGHT": "日光",
-    "LIVE_THEME_MATRIX_GREEN": "駭客任務綠"
+    "LIVE_THEME_MATRIX_GREEN": "駭客任務綠",
+    "LIVE_DAY_EVERY": "每週日",
+    "LIVE_DAY_LOCAL": "你的時間",
+    "LIVE_DAY_BANDS": "在 Telegram 群組中商定頻段",
+    "LIVE_DAY_CALENDAR": "加入行事曆",
+    "LIVE_DAY_LEFT": "剩餘 {t}",
+    "LIVE_DAY_AGAIN": "今天再次",
+    "LIVE_DAY_FOLD": "顯示為圓點"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "アンバー",
     "LIVE_THEME_NIGHT_RED": "ナイトレッド",
     "LIVE_THEME_DAYLIGHT": "デイライト",
-    "LIVE_THEME_MATRIX_GREEN": "マトリックスグリーン"
+    "LIVE_THEME_MATRIX_GREEN": "マトリックスグリーン",
+    "LIVE_DAY_EVERY": "毎週日曜日",
+    "LIVE_DAY_LOCAL": "現地時間",
+    "LIVE_DAY_BANDS": "バンドは Telegram グループで相談",
+    "LIVE_DAY_CALENDAR": "カレンダーに追加",
+    "LIVE_DAY_LEFT": "残り {t}",
+    "LIVE_DAY_AGAIN": "本日もう一度",
+    "LIVE_DAY_FOLD": "点で表示"
 };

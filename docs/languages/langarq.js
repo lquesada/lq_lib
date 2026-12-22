@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "كهرماني",
     "LIVE_THEME_NIGHT_RED": "أحمر ليلي",
     "LIVE_THEME_DAYLIGHT": "ضوء النهار",
-    "LIVE_THEME_MATRIX_GREEN": "أخضر ماتريكس"
+    "LIVE_THEME_MATRIX_GREEN": "أخضر ماتريكس",
+    "LIVE_DAY_EVERY": "كل نهار حد",
+    "LIVE_DAY_LOCAL": "الوقت تاعك",
+    "LIVE_DAY_BANDS": "اتفقو على النطاقات في مجموعة Telegram",
+    "LIVE_DAY_CALENDAR": "زيد للرزنامة",
+    "LIVE_DAY_LEFT": "بقات {t}",
+    "LIVE_DAY_AGAIN": "مرة أخرى اليوم",
+    "LIVE_DAY_FOLD": "بيّنها كنقطة"
 };

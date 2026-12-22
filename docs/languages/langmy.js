@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "ပယင်းရောင်",
     "LIVE_THEME_NIGHT_RED": "ညအနီ",
     "LIVE_THEME_DAYLIGHT": "နေ့အလင်း",
-    "LIVE_THEME_MATRIX_GREEN": "မေထရစ် အစိမ်း"
+    "LIVE_THEME_MATRIX_GREEN": "မေထရစ် အစိမ်း",
+    "LIVE_DAY_EVERY": "တနင်္ဂနွေနေ့တိုင်း",
+    "LIVE_DAY_LOCAL": "သင့်အချိန်",
+    "LIVE_DAY_BANDS": "Telegram အဖွဲ့တွင် ဘန်းများကို ညှိနှိုင်းပါ",
+    "LIVE_DAY_CALENDAR": "ပြက္ခဒိန်သို့ ထည့်ပါ",
+    "LIVE_DAY_LEFT": "{t} ကျန်သည်",
+    "LIVE_DAY_AGAIN": "ယနေ့ ထပ်မံ၍",
+    "LIVE_DAY_FOLD": "အစက်အဖြစ် ပြပါ"
 };

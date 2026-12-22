@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Янтарь",
     "LIVE_THEME_NIGHT_RED": "Түнкү кызыл",
     "LIVE_THEME_DAYLIGHT": "Күндүзгү жарык",
-    "LIVE_THEME_MATRIX_GREEN": "Матрица жашыл"
+    "LIVE_THEME_MATRIX_GREEN": "Матрица жашыл",
+    "LIVE_DAY_EVERY": "Ар жекшемби",
+    "LIVE_DAY_LOCAL": "Сиздин убакыт",
+    "LIVE_DAY_BANDS": "Диапазондорду Telegram тобунда макулдашыңыз",
+    "LIVE_DAY_CALENDAR": "Календарга кошуу",
+    "LIVE_DAY_LEFT": "{t} калды",
+    "LIVE_DAY_AGAIN": "бүгүн кайра",
+    "LIVE_DAY_FOLD": "Чекит катары көрсөтүү"
 };

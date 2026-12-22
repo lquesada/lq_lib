@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Amber",
     "LIVE_THEME_NIGHT_RED": "रातो रात",
     "LIVE_THEME_DAYLIGHT": "दिउँसो",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix हरियो"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix हरियो",
+    "LIVE_DAY_EVERY": "हरेक आइतबार",
+    "LIVE_DAY_LOCAL": "तपाईंको समय",
+    "LIVE_DAY_BANDS": "Telegram समूहमा ब्यान्ड तय गर्नुहोस्",
+    "LIVE_DAY_CALENDAR": "क्यालेन्डरमा थप्नुहोस्",
+    "LIVE_DAY_LEFT": "{t} बाँकी",
+    "LIVE_DAY_AGAIN": "आज फेरि",
+    "LIVE_DAY_FOLD": "थोप्लोको रूपमा देखाउनुहोस्"
 };

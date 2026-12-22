@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "ଅମ୍ବର",
     "LIVE_THEME_NIGHT_RED": "ରାତ୍ରି ଲାଲ",
     "LIVE_THEME_DAYLIGHT": "ଦିନର ଆଲୋକ",
-    "LIVE_THEME_MATRIX_GREEN": "ମ୍ୟାଟ୍ରିକ୍ସ ସବୁଜ"
+    "LIVE_THEME_MATRIX_GREEN": "ମ୍ୟାଟ୍ରିକ୍ସ ସବୁଜ",
+    "LIVE_DAY_EVERY": "ପ୍ରତି ରବିବାର",
+    "LIVE_DAY_LOCAL": "ଆପଣଙ୍କ ସମୟ",
+    "LIVE_DAY_BANDS": "Telegram ଗ୍ରୁପ୍‌ରେ ବ୍ୟାଣ୍ଡ ସ୍ଥିର କରନ୍ତୁ",
+    "LIVE_DAY_CALENDAR": "କ୍ୟାଲେଣ୍ଡରରେ ଯୋଡ଼ନ୍ତୁ",
+    "LIVE_DAY_LEFT": "{t} ବାକି",
+    "LIVE_DAY_AGAIN": "ଆଜି ପୁଣି ଥରେ",
+    "LIVE_DAY_FOLD": "ବିନ୍ଦୁ ଭାବେ ଦେଖାନ୍ତୁ"
 };

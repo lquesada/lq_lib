@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "एम्बर",
     "LIVE_THEME_NIGHT_RED": "रात्रि लाल",
     "LIVE_THEME_DAYLIGHT": "दिन का उजाला",
-    "LIVE_THEME_MATRIX_GREEN": "मैट्रिक्स हरा"
+    "LIVE_THEME_MATRIX_GREEN": "मैट्रिक्स हरा",
+    "LIVE_DAY_EVERY": "हर एतवार",
+    "LIVE_DAY_LOCAL": "राउर समय",
+    "LIVE_DAY_BANDS": "Telegram ग्रुप में बैंड तय करीं",
+    "LIVE_DAY_CALENDAR": "कैलेंडर में जोड़ीं",
+    "LIVE_DAY_LEFT": "{t} बाकी",
+    "LIVE_DAY_AGAIN": "आज फेर से",
+    "LIVE_DAY_FOLD": "बिंदु के रूप में देखाईं"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Gintaras",
     "LIVE_THEME_NIGHT_RED": "Nakties raudona",
     "LIVE_THEME_DAYLIGHT": "Dienos šviesa",
-    "LIVE_THEME_MATRIX_GREEN": "Matricos žalia"
+    "LIVE_THEME_MATRIX_GREEN": "Matricos žalia",
+    "LIVE_DAY_EVERY": "Kiekvieną sekmadienį",
+    "LIVE_DAY_LOCAL": "Jūsų laikas",
+    "LIVE_DAY_BANDS": "Dėl ruožų susitarkite Telegram grupėje",
+    "LIVE_DAY_CALENDAR": "Pridėti į kalendorių",
+    "LIVE_DAY_LEFT": "liko {t}",
+    "LIVE_DAY_AGAIN": "šiandien dar kartą",
+    "LIVE_DAY_FOLD": "Rodyti kaip tašką"
 };

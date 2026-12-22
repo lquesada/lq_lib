@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Ћилибар",
     "LIVE_THEME_NIGHT_RED": "Ноћна црвена",
     "LIVE_THEME_DAYLIGHT": "Дневна светлост",
-    "LIVE_THEME_MATRIX_GREEN": "Матрикс зелена"
+    "LIVE_THEME_MATRIX_GREEN": "Матрикс зелена",
+    "LIVE_DAY_EVERY": "Сваке недеље",
+    "LIVE_DAY_LOCAL": "Ваше време",
+    "LIVE_DAY_BANDS": "Договорите опсеге у групи на Telegram-у",
+    "LIVE_DAY_CALENDAR": "Додај у календар",
+    "LIVE_DAY_LEFT": "још {t}",
+    "LIVE_DAY_AGAIN": "поново данас",
+    "LIVE_DAY_FOLD": "Прикажи као тачку"
 };

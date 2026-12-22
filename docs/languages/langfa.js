@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "کهربایی",
     "LIVE_THEME_NIGHT_RED": "قرمز شب",
     "LIVE_THEME_DAYLIGHT": "روشنایی روز",
-    "LIVE_THEME_MATRIX_GREEN": "سبز ماتریکس"
+    "LIVE_THEME_MATRIX_GREEN": "سبز ماتریکس",
+    "LIVE_DAY_EVERY": "هر یکشنبه",
+    "LIVE_DAY_LOCAL": "به وقت شما",
+    "LIVE_DAY_BANDS": "باندها را در گروه تلگرام هماهنگ کنید",
+    "LIVE_DAY_CALENDAR": "افزودن به تقویم",
+    "LIVE_DAY_LEFT": "{t} مانده",
+    "LIVE_DAY_AGAIN": "امروز دوباره",
+    "LIVE_DAY_FOLD": "نمایش به‌صورت نقطه"
 };

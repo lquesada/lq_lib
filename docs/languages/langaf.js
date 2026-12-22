@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Amber",
     "LIVE_THEME_NIGHT_RED": "Nagrooi",
     "LIVE_THEME_DAYLIGHT": "Daglig",
-    "LIVE_THEME_MATRIX_GREEN": "Matriksgroen"
+    "LIVE_THEME_MATRIX_GREEN": "Matriksgroen",
+    "LIVE_DAY_EVERY": "Elke Sondag",
+    "LIVE_DAY_LOCAL": "Jou tyd",
+    "LIVE_DAY_BANDS": "Spreek bande af in die Telegram-groep",
+    "LIVE_DAY_CALENDAR": "Voeg by kalender",
+    "LIVE_DAY_LEFT": "nog {t}",
+    "LIVE_DAY_AGAIN": "weer vandag",
+    "LIVE_DAY_FOLD": "Wys as ’n kolletjie"
 };

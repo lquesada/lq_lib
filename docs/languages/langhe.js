@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "ענבר",
     "LIVE_THEME_NIGHT_RED": "אדום לילה",
     "LIVE_THEME_DAYLIGHT": "אור יום",
-    "LIVE_THEME_MATRIX_GREEN": "ירוק מטריקס"
+    "LIVE_THEME_MATRIX_GREEN": "ירוק מטריקס",
+    "LIVE_DAY_EVERY": "בכל יום ראשון",
+    "LIVE_DAY_LOCAL": "השעה שלך",
+    "LIVE_DAY_BANDS": "תאמו תחומים בקבוצת Telegram",
+    "LIVE_DAY_CALENDAR": "הוספה ליומן",
+    "LIVE_DAY_LEFT": "נותרו {t}",
+    "LIVE_DAY_AGAIN": "שוב היום",
+    "LIVE_DAY_FOLD": "הצגה כנקודה"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "อำพัน",
     "LIVE_THEME_NIGHT_RED": "แดงยามค่ำคืน",
     "LIVE_THEME_DAYLIGHT": "กลางวัน",
-    "LIVE_THEME_MATRIX_GREEN": "เขียวเมทริกซ์"
+    "LIVE_THEME_MATRIX_GREEN": "เขียวเมทริกซ์",
+    "LIVE_DAY_EVERY": "ทุกวันอาทิตย์",
+    "LIVE_DAY_LOCAL": "เวลาของคุณ",
+    "LIVE_DAY_BANDS": "ตกลงย่านความถี่กันในกลุ่ม Telegram",
+    "LIVE_DAY_CALENDAR": "เพิ่มลงในปฏิทิน",
+    "LIVE_DAY_LEFT": "เหลือ {t}",
+    "LIVE_DAY_AGAIN": "อีกครั้งวันนี้",
+    "LIVE_DAY_FOLD": "แสดงเป็นจุด"
 };

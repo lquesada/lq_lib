@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Rav",
     "LIVE_THEME_NIGHT_RED": "Natrød",
     "LIVE_THEME_DAYLIGHT": "Dagslys",
-    "LIVE_THEME_MATRIX_GREEN": "Matrix-grøn"
+    "LIVE_THEME_MATRIX_GREEN": "Matrix-grøn",
+    "LIVE_DAY_EVERY": "Hver søndag",
+    "LIVE_DAY_LOCAL": "Din tid",
+    "LIVE_DAY_BANDS": "Aftal bånd i Telegram-gruppen",
+    "LIVE_DAY_CALENDAR": "Føj til kalender",
+    "LIVE_DAY_LEFT": "{t} tilbage",
+    "LIVE_DAY_AGAIN": "igen i dag",
+    "LIVE_DAY_FOLD": "Vis som en prik"
 };

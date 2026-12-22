@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Ómra",
     "LIVE_THEME_NIGHT_RED": "Dearg oíche",
     "LIVE_THEME_DAYLIGHT": "Solas an lae",
-    "LIVE_THEME_MATRIX_GREEN": "Glas Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Glas Matrix",
+    "LIVE_DAY_EVERY": "Gach Domhnach",
+    "LIVE_DAY_LOCAL": "D'am féin",
+    "LIVE_DAY_BANDS": "Socraígí na bandaí sa ghrúpa Telegram",
+    "LIVE_DAY_CALENDAR": "Cuir leis an bhféilire",
+    "LIVE_DAY_LEFT": "{t} fágtha",
+    "LIVE_DAY_AGAIN": "arís inniu",
+    "LIVE_DAY_FOLD": "Taispeáin mar phonc"
 };

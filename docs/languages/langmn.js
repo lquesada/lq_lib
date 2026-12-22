@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Шар хув",
     "LIVE_THEME_NIGHT_RED": "Шөнийн улаан",
     "LIVE_THEME_DAYLIGHT": "Өдрийн гэрэл",
-    "LIVE_THEME_MATRIX_GREEN": "Матриц ногоон"
+    "LIVE_THEME_MATRIX_GREEN": "Матриц ногоон",
+    "LIVE_DAY_EVERY": "Ням гараг бүр",
+    "LIVE_DAY_LOCAL": "Таны цаг",
+    "LIVE_DAY_BANDS": "Зурвасаа Telegram бүлэгт тохиролцоорой",
+    "LIVE_DAY_CALENDAR": "Календарьт нэмэх",
+    "LIVE_DAY_LEFT": "{t} үлдсэн",
+    "LIVE_DAY_AGAIN": "өнөөдөр дахин",
+    "LIVE_DAY_FOLD": "Цэгээр харуулах"
 };

@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "አምበር",
     "LIVE_THEME_NIGHT_RED": "የሌሊት ቀይ",
     "LIVE_THEME_DAYLIGHT": "የቀን ብርሃን",
-    "LIVE_THEME_MATRIX_GREEN": "ማትሪክስ አረንጓዴ"
+    "LIVE_THEME_MATRIX_GREEN": "ማትሪክስ አረንጓዴ",
+    "LIVE_DAY_EVERY": "በየእሁዱ",
+    "LIVE_DAY_LOCAL": "የእርስዎ ሰዓት",
+    "LIVE_DAY_BANDS": "ስለ ባንዶች በቴሌግራም ቡድኑ ውስጥ ይስማሙ",
+    "LIVE_DAY_CALENDAR": "ወደ ቀን መቁጠሪያ አክል",
+    "LIVE_DAY_LEFT": "{t} ቀርቷል",
+    "LIVE_DAY_AGAIN": "ዛሬ እንደገና",
+    "LIVE_DAY_FOLD": "እንደ ነጥብ አሳይ"
 };

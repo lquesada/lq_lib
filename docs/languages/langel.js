@@ -325,5 +325,12 @@ const langData = {
     "LIVE_THEME_AMBER": "Κεχριμπάρι",
     "LIVE_THEME_NIGHT_RED": "Νυχτερινό κόκκινο",
     "LIVE_THEME_DAYLIGHT": "Φως ημέρας",
-    "LIVE_THEME_MATRIX_GREEN": "Πράσινο Matrix"
+    "LIVE_THEME_MATRIX_GREEN": "Πράσινο Matrix",
+    "LIVE_DAY_EVERY": "Κάθε Κυριακή",
+    "LIVE_DAY_LOCAL": "Η ώρα σας",
+    "LIVE_DAY_BANDS": "Συμφωνήστε μπάντες στην ομάδα Telegram",
+    "LIVE_DAY_CALENDAR": "Προσθήκη στο ημερολόγιο",
+    "LIVE_DAY_LEFT": "απομένουν {t}",
+    "LIVE_DAY_AGAIN": "ξανά σήμερα",
+    "LIVE_DAY_FOLD": "Εμφάνιση ως κουκκίδα"
 };
