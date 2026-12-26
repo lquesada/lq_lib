@@ -950,6 +950,19 @@
       color: var(--cyan);
       box-shadow: 0 0 16px var(--cyan-glow);
     }
+    #adif p code { white-space: nowrap; }
+    #adif code { direction: ltr; unicode-bidi: isolate; }
+    /* Phones: the ADIF table's rows as blocks and the example record wrapped, so that nothing is cut */
+    @media (max-width: 600px) {
+      #adif .spec-table, #adif .spec-table tbody, #adif .spec-table tr, #adif .spec-table td { display: block; min-width: 0; }
+      #adif .spec-table thead, #adif .spec-table td.adif-none { display: none; }
+      #adif .spec-table tr { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+      #adif .spec-table tr:last-child { border-bottom: none; }
+      #adif .spec-table td { padding: 3px 14px; border: none; }
+      #adif .spec-table code { white-space: normal; overflow-wrap: anywhere; }
+      #adif pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+
     .adif-tab-btn {
       display: inline-flex;
       align-items: center;
@@ -1760,7 +1773,7 @@
 
         <div class="section-header">
           <h2 data-i18n="SECTION_OPERATION_TITLE">പ്രവർത്തനവും ഇക്കോസിസ്റ്റവും</h2>
-          <p data-i18n="SECTION_OPERATION_SUBTITLE">നേറ്റീവ് മൊബൈൽ സോഫ്‌റ്റ്‌വെയർ, സമർപ്പിത ബാൻഡ് പ്ലാനുകൾ, തടസ്സമില്ലാത്ത ഇലക്ട്രോണിക് ലോഗിംഗ് അനുയോജ്യത എന്നിവയോടെ ഓൺ എയറിൽ എത്തുക.</p>
+          <p data-i18n="SECTION_OPERATION_SUBTITLE">നേറ്റീവ് മൊബൈൽ സോഫ്റ്റ്‌വെയർ, പ്രത്യേക ബാൻഡ് പ്ലാനുകൾ, ഇലക്ട്രോണിക് ലോഗിംഗ് എന്നിവയോടെ ഓൺ എയറിൽ എത്തുക.</p>
         </div>
 
         <!-- Featured App Card (qFT8) -->
@@ -1865,7 +1878,7 @@
         <div id="adif">
           <div class="section-header" style="margin-bottom: 20px;">
             <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">ADIF ഇലക്ട്രോണിക് ലോഗിംഗും അവാർഡ് അനുയോജ്യതയും</h3>
-            <p data-i18n="ADIF_SUBTITLE">LoTW, QRZ.com, eQSL, ClubLog, അമച്വർ റേഡിയോ സോഫ്‌റ്റ്‌വെയർ സ്യൂട്ടുകൾ എന്നിവയ്‌ക്കായുള്ള സ്റ്റാൻഡേർഡ് ഇലക്‌ട്രോണിക് ലോഗിംഗ് ഫോർമാറ്റ്.</p>
+            <p data-i18n="ADIF_SUBTITLE">LoTW, QRZ.com, eQSL, Club Log, മറ്റ് ലോഗിംഗ് സോഫ്റ്റ്‌വെയറുകൾ എന്നിവയ്ക്കായി LQ8 കോൺടാക്റ്റുകൾ എങ്ങനെ ലോഗ് ചെയ്യാം.</p>
           </div>
 
           <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
@@ -1876,25 +1889,24 @@
                 <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">LQ8 QSO-കൾ ലോഗിൻ ചെയ്യുകയും സമർപ്പിക്കുകയും ചെയ്യുന്നു: പ്രായോഗിക മാർഗ്ഗനിർദ്ദേശങ്ങൾ</h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1"><strong>ADIF 3.x സ്‌പെസിഫിക്കേഷൻ</strong> പ്രകാരം, സ്റ്റാൻഡേർഡ് മോഡ് <code class="radio-val">&lt;MODE:4&gt;DATA</code> അല്ലെങ്കിൽ <code class="radio-val">&lt;MODE:4&gt;MFSK</code> ഒപ്പം <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> ഉപയോഗിച്ച് കോൺടാക്റ്റുകൾ എക്‌സ്‌പോർട്ട് ചെയ്യുന്നത്, ഇലക്ട്രോണിക് ലോഗറുകൾക്കും സൈനിംഗ് ടൂളുകൾക്കും മോഡ്-റിജക്ഷൻ പ്രശ്നങ്ങളില്ലാതെ കോൺടാക്റ്റുകൾ രേഖപ്പെടുത്താനും പ്രോസസ്സ് ചെയ്യാനും അനുവദിക്കുന്നു.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2"><strong>QRZ.com ലോഗ്‌ബുക്ക്</strong>, <strong>ARRL ലോഗ്‌ബുക്ക് ഓഫ് ദി വേൾഡ് (LoTW)</strong>, <strong>eQSL.cc</strong>, <strong>Club Log</strong> എന്നിവയിലേക്ക് ലോഗുകൾ സമർപ്പിക്കുമ്പോൾ, <strong><code>DATA</code></strong> പ്രകാരം ലോഗ് ചെയ്‌ത കോൺടാക്റ്റുകൾ <strong>DXCC, WAS, VUCC, WAC, WPX അവാർഡ് ക്രെഡിറ്റുകൾക്കായി</strong> സ്റ്റാൻഡേർഡ് ഡിജിറ്റൽ വിഭാഗങ്ങളിൽ അംഗീകരിക്കപ്പെടുന്നു (ആവശ്യമെങ്കിൽ പ്രാദേശിക സോഫ്‌റ്റ്‌വെയർ മോഡ് മാപ്പിംഗ് ഉപയോഗിച്ച്).</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">എല്ലാ ലോഗിംഗ് ആപ്ലിക്കേഷനുകളിലും സമർപ്പിത നേറ്റീവ് എനം ടോക്കണുകളും ഡ്രോപ്പ്-ഡൗൺ മെനു പിന്തുണയും സ്ഥാപിക്കുന്നതിനായി ADIF വർക്കിംഗ് ഗ്രൂപ്പിലേക്കുള്ള ഔപചാരികമായ സമർപ്പണം നടന്നുകൊണ്ടിരിക്കുകയാണ്.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">ADIF ഫയലുകളിൽ, FT4, JS8, Q65 എന്നിവയെപ്പോലെ LQ8-ഉം <code>MODE = MFSK</code>, <code>SUBMODE = LQ8</code> എന്നാണ് രേഖപ്പെടുത്തേണ്ടത്. LQ8 ഔദ്യോഗിക പട്ടികയിൽ വരുന്നതുവരെ ചില സേവനങ്ങൾക്ക് ഇത് മറ്റൊരു രൂപത്തിൽ വേണം: <strong>LoTW</strong>, <strong>QRZ.com</strong> എന്നിവ <code>MODE = DATA</code>, <code>SUBMODE = LQ8</code> എന്ന രൂപം സ്വീകരിക്കുന്നു; <strong>POTA</strong>, <strong>eQSL</strong> എന്നിവ സബ്മോഡ് ഇല്ലാതെ <code>MODE = MFSK</code> സ്വീകരിക്കുന്നു. ഓരോന്നിനും വേണ്ട ശരിയായ രൂപം qFT8 സ്വയം എഴുതുന്നു. LQ8 അംഗീകരിക്കപ്പെട്ടുകഴിഞ്ഞാൽ എല്ലായിടത്തും LQ8 സബ്മോഡോടുകൂടിയ MFSK ആയിരിക്കും. ഇതിനകം അപ്‌ലോഡ് ചെയ്ത രേഖകൾ സാധുവായി തുടരും, ഒന്നും വീണ്ടും അയയ്ക്കേണ്ടതില്ല.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P2">LQ8 ഇതുവരെ ഔദ്യോഗിക ADIF പട്ടികയിൽ ഇല്ല. ADIF Developers Group-ന് നൽകാനുള്ള ഒരു നിർദ്ദേശം തയ്യാറാക്കിക്കൊണ്ടിരിക്കുകയാണ്.</p>
                 </div>
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">സ്റ്റാൻഡേർഡ് ADIF സ്പെസിഫിക്കേഷൻ</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ ഡിജിറ്റൽ മോഡ് ഫാമിലിയിലെ എല്ലാ പ്രോട്ടോക്കോളുകളും <strong>അമേച്വർ ഡാറ്റ ഇൻ്റർചേഞ്ച് ഫോർമാറ്റ് (ADIF 3.x)</strong> മോഡ് <code>DATA</code> പ്രോട്ടോക്കോൾ സബ്മോഡ് ഐഡൻ്റിഫയറുകൾക്ക് കീഴിലുള്ള മാർഗ്ഗനിർദ്ദേശങ്ങൾ പിന്തുടരുന്നു.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">LQ4, LQ2, LQ16</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ കുടുംബത്തിലെ മറ്റ് മോഡുകളും ഇതേ രീതിയിലാണ് ലോഗ് ചെയ്യുന്നത്; ഓരോന്നിന്റെയും സ്വന്തം പേരാണ് സബ്മോഡ്.</p>
               </div>
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">തൽക്ഷണ പ്ലാറ്റ്‌ഫോമും അവാർഡ് അനുയോജ്യതയും</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">സ്റ്റാൻഡേർഡ് സബ്മോഡ് ട്രാക്കിംഗ് ഉള്ള ഡിജിറ്റൽ അവാർഡുകൾക്കായി ഡിജിറ്റൽ മോഡ് വിഭാഗങ്ങൾക്ക് കീഴിലുള്ള കോൺടാക്റ്റുകൾ ഓൺലൈൻ ലോഗ്ബുക്കുകൾ സ്വീകരിക്കുന്നു.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">ഡിജിറ്റൽ അവാർഡുകൾ</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">LQ8 പട്ടികയിൽ വരുന്നതുവരെ ചില ലോഗ്ബുക്കുകൾ കോൺടാക്റ്റ് MFSK എന്നോ DATA (ഡിജിറ്റൽ കോൺടാക്റ്റ്) എന്നോ കാണിക്കും. ഡിജിറ്റൽ അവാർഡുകൾക്ക് അത് ഒരുപോലെ കണക്കാക്കപ്പെടും.</p>
               </div>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">സ്റ്റാൻഡേർഡ് മോഡ് &amp; സബ്മോഡ് ടാഗ് റഫറൻസ്:</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">LQ8-നുള്ള MODE, SUBMODE എന്നിവ:</h4>
 
             <!-- Hidden for now because there is only one mode:
             <div class="adif-tabs" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
@@ -1917,17 +1929,29 @@
                 </thead>
                 <tbody>
                   <tr id="adifRow">
-                    <td><strong id="adifProto">LQ8</strong></td>
-                    <td><code class="radio-val" id="adifMode">&lt;MODE:4&gt;DATA</code></td>
-                    <td><code class="radio-val badge-lq" id="adifSubmode">&lt;SUBMODE:3&gt;LQ8</code></td>
-                    <td><code class="radio-val" id="adifComment">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                    <td><strong class="adif-proto">LQ8</strong></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">LoTW, QRZ.com</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;DATA</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">POTA, eQSL</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td class="adif-none">&ndash;</td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">ഉദാഹരണം സ്റ്റാൻഡേർഡ് ADIF QSO റെക്കോർഡ് (<code>.adi</code>):</h4>
-            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">ADIF QSO റെക്കോർഡിന്റെ ഉദാഹരണം (<code>.adi</code>):</h4>
+            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;" dir="ltr"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
 &lt;MY_GRIDSQUARE:4&gt;JN47
 &lt;CALL:5&gt;TU2TU
 &lt;GRIDSQUARE:4&gt;KL22
@@ -1935,7 +1959,7 @@
 &lt;TIME_ON:6&gt;002500
 &lt;BAND:3&gt;30M
 &lt;FREQ:9&gt;10.146000
-&lt;MODE:4&gt;DATA
+&lt;MODE:4&gt;MFSK
 &lt;SUBMODE:3&gt;LQ8
 &lt;RST_SENT:3&gt;-03
 &lt;RST_RCVD:3&gt;+05
@@ -2107,9 +2131,9 @@
           </div>
 
           <div class="roadmap-item">
-            <div class="roadmap-status-icon status-active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P3_TITLE">ഘട്ടം 3: വൈഡ് ആപ്ലിക്കേഷനുകളും സ്പോട്ടിംഗ് നെറ്റ്‌വർക്കുകളും വഴി സ്വീകരിക്കൽ</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P3_STATUS">സജീവം / പുരോഗതിയിലാണ്</span></h4>
+              <h4><span data-i18n="ROADMAP_P3_TITLE">ഘട്ടം 3: വൈഡ് ആപ്ലിക്കേഷനുകളും സ്പോട്ടിംഗ് നെറ്റ്‌വർക്കുകളും വഴി സ്വീകരിക്കൽ</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">ഭാവി റോഡ്മാപ്പ്</span></h4>
               <p data-i18n="ROADMAP_P3_TEXT"><strong>WSJT-X</strong>, <strong>JTDX</strong>, <strong>N1MM+</strong>, <strong>Ham Radio Deluxe</strong>, <strong>Log4OM</strong> തുടങ്ങിയ വിപുലമായ ആപ്ലിക്കേഷനുകൾ വഴിയുള്ള സ്വീകരണം, ഒപ്പം <strong>PSKReporter സേവനം</strong>, <strong>Reverse Beacon Network (RBN)</strong>, <strong>HamSpots</strong> എന്നിവയിലൂടെയുള്ള തത്സമയ റിപ്പോർട്ടിംഗും.</p>
             </div>
           </div>
@@ -2118,7 +2142,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P4_TITLE">ഘട്ടം 4: ഔപചാരിക ADIF സ്റ്റാൻഡേർഡൈസേഷനും സമർപ്പിത ലോഗിംഗ് ഇക്കോസിസ്റ്റവും</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">പുരോഗതിയിലാണ്</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT"><strong>അമേച്വർ ഡാറ്റാ ഇന്റർചേഞ്ച് ഫോർമാറ്റ് (ADIF)</strong> വർക്കിംഗ് ഗ്രൂപ്പിലേക്ക് <code>LQ8</code> enum ടോക്കണിന്റെ ഔപചാരിക സമർപ്പണം (നിലവിലുള്ള 100% അനുസൃത <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code> എക്‌സ്‌പോർട്ടിന് അനുബന്ധമായി). മൂന്നാം-കക്ഷി ലോഗിംഗ് സ്യൂട്ടുകൾ, <strong>QRZ.com ലോഗ്‌ബുക്ക് API</strong>, <strong>ARRL ലോഗ്‌ബുക്ക് ഓഫ് ദി വേൾഡ് (LoTW / TQSL)</strong>, <strong>eQSL.cc</strong>, <strong>Club Log</strong> എന്നിവയിലുടനീളം സമർപ്പിത നേറ്റീവ് ഡ്രോപ്പ്-ഡൗണുകളും 1-ക്ലിക്ക് ക്ലൗഡ് സമന്വയ സംയോജനവും.</p>
+              <p data-i18n="ROADMAP_P4_TEXT">ഔദ്യോഗിക <strong>Amateur Data Interchange Format (ADIF)</strong> പട്ടികയിൽ <code>MFSK</code>-ന്റെ സബ്മോഡായി <code>LQ8</code> ചേർക്കാൻ <strong>ADIF Developers Group</strong>-ന് നൽകാനുള്ള ഒരു നിർദ്ദേശം തയ്യാറാക്കിക്കൊണ്ടിരിക്കുകയാണ്. ലക്ഷ്യം: ലോഗിംഗ് സോഫ്റ്റ്‌വെയറിൽ LQ8 നേരിട്ട് തിരഞ്ഞെടുക്കാൻ കഴിയുകയും <strong>QRZ.com</strong>, <strong>LoTW / TQSL</strong>, <strong>eQSL.cc</strong>, <strong>Club Log</strong> എന്നിവ അത് ഒരേ രൂപത്തിൽ സ്വീകരിക്കുകയും ചെയ്യുക.</p>
             </div>
           </div>
 
@@ -2634,10 +2658,10 @@
     }
 
     const ADIF_MODES = {
-      LQ8: { proto: "LQ8", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
-      LQ4: { proto: "LQ4", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
-      LQ2: { proto: "LQ2", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
-      LQ16: { proto: "LQ16", mode: "<MODE:4>DATA", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
+      LQ8: { proto: "LQ8", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
+      LQ4: { proto: "LQ4", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
+      LQ2: { proto: "LQ2", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
+      LQ16: { proto: "LQ16", mode: "<MODE:4>MFSK", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
     };
 
     function setAdifMode(mKey) {
@@ -2646,10 +2670,9 @@
       if (btn) btn.classList.add('active');
       const info = ADIF_MODES[mKey];
       if (!info) return;
-      document.getElementById('adifProto').innerText = info.proto;
-      document.getElementById('adifMode').innerText = info.mode;
-      document.getElementById('adifSubmode').innerText = info.submode;
-      document.getElementById('adifComment').innerText = info.comment;
+      document.querySelectorAll('.adif-proto').forEach(e => { e.innerText = info.proto; });
+      document.querySelectorAll('.adif-submode').forEach(e => { e.innerText = info.submode; });
+      document.querySelectorAll('.adif-comment').forEach(e => { e.innerText = info.comment; });
       document.getElementById('adifExampleCode').innerText = `<STATION_CALLSIGN:6>HB9IPH\n<MY_GRIDSQUARE:4>JN47\n<CALL:5>TU2TU\n<GRIDSQUARE:4>KL22\n<QSO_DATE:8>20260815\n<TIME_ON:6>002500\n<BAND:3>${info.band}\n<FREQ:9>${info.freq}\n${info.mode}\n${info.submode}\n<RST_SENT:3>-03\n<RST_RCVD:3>+05\n${info.comment}\n<EOR>`;
     }
 

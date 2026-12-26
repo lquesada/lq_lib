@@ -950,6 +950,19 @@
       color: var(--cyan);
       box-shadow: 0 0 16px var(--cyan-glow);
     }
+    #adif p code { white-space: nowrap; }
+    #adif code { direction: ltr; unicode-bidi: isolate; }
+    /* Phones: the ADIF table's rows as blocks and the example record wrapped, so that nothing is cut */
+    @media (max-width: 600px) {
+      #adif .spec-table, #adif .spec-table tbody, #adif .spec-table tr, #adif .spec-table td { display: block; min-width: 0; }
+      #adif .spec-table thead, #adif .spec-table td.adif-none { display: none; }
+      #adif .spec-table tr { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+      #adif .spec-table tr:last-child { border-bottom: none; }
+      #adif .spec-table td { padding: 3px 14px; border: none; }
+      #adif .spec-table code { white-space: normal; overflow-wrap: anywhere; }
+      #adif pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+
     .adif-tab-btn {
       display: inline-flex;
       align-items: center;
@@ -1760,7 +1773,7 @@
 
         <div class="section-header">
           <h2 data-i18n="SECTION_OPERATION_TITLE">운용 및 생태계</h2>
-          <p data-i18n="SECTION_OPERATION_SUBTITLE">네이티브 모바일 소프트웨어, 전용 밴드 플랜, 원활한 전자 로그 호환성으로 지금 바로 온에어하세요.</p>
+          <p data-i18n="SECTION_OPERATION_SUBTITLE">네이티브 모바일 소프트웨어, 전용 밴드 플랜, 전자 로깅으로 지금 바로 온에어하세요.</p>
         </div>
 
         <!-- Featured App Card (qFT8) -->
@@ -1865,7 +1878,7 @@
         <div id="adif">
           <div class="section-header" style="margin-bottom: 20px;">
             <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">ADIF 전자 로그 &amp; 어워드 호환성</h3>
-            <p data-i18n="ADIF_SUBTITLE">LoTW, QRZ.com, eQSL, ClubLog 및 아마추어 라디오 소프트웨어 제품군에 대한 표준화된 전자 로깅 형식입니다.</p>
+            <p data-i18n="ADIF_SUBTITLE">LoTW, QRZ.com, eQSL, Club Log 및 기타 로깅 소프트웨어용으로 LQ8 교신을 기록하는 방법입니다.</p>
           </div>
 
           <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
@@ -1876,25 +1889,24 @@
                 <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">LQ8 QSO 로깅 및 제출: 실제 지침</h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1"><strong>ADIF 3.x 사양</strong>에 따라 표준 모드 <code class="radio-val">&lt;MODE:4&gt;DATA</code> 또는 <code class="radio-val">&lt;MODE:4&gt;MFSK</code>와 <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code>을 함께 사용해 교신을 내보내면, 전자 로거와 서명 도구가 모드 거부 문제 없이 교신을 기록하고 처리할 수 있습니다.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2"><strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World(LoTW)</strong>, <strong>eQSL.cc</strong>, <strong>Club Log</strong>에 로그를 제출하면 <strong><code>DATA</code></strong>로 기록된 교신은 표준 디지털 카테고리로 인정되어 <strong>DXCC, WAS, VUCC, WAC, WPX 어워드 크레딧</strong>을 받을 수 있습니다(필요한 경우 로컬 소프트웨어의 모드 매핑 사용).</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">모든 로깅 애플리케이션에서 전용 기본 열거형 토큰 및 드롭다운 메뉴 지원을 설정하기 위해 ADIF 실무 그룹에 대한 공식 제출이 진행 중입니다.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">ADIF 파일에서 LQ8은 FT4, JS8, Q65와 마찬가지로 <code>MODE = MFSK</code>에 <code>SUBMODE = LQ8</code>을 붙여 기록합니다. LQ8이 공식 목록에 오르기 전까지는 일부 서비스가 다른 형식을 요구합니다. <strong>LoTW</strong>와 <strong>QRZ.com</strong>은 <code>MODE = DATA</code>에 <code>SUBMODE = LQ8</code>을 붙인 형식을 받고, <strong>POTA</strong>와 <strong>eQSL</strong>은 서브모드 없이 <code>MODE = MFSK</code>만 받습니다. qFT8은 각 서비스에 맞는 형식을 자동으로 기록합니다. LQ8이 승인되면 어디서나 MFSK에 LQ8을 붙인 형식으로 통일됩니다. 이미 업로드한 기록은 그대로 유효하며, 다시 보낼 필요가 없습니다.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P2">LQ8은 아직 공식 ADIF 목록에 없습니다. ADIF Developers Group에 제출할 제안서를 준비하고 있습니다.</p>
                 </div>
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">표준 ADIF 사양</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 디지털 모드 패밀리의 모든 프로토콜은 프로토콜 서브모드 식별자와 함께 <code>DATA</code> 모드로 <strong>Amateur Data Interchange Format(ADIF 3.x)</strong> 지침을 따릅니다.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">LQ4, LQ2, LQ16</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ 계열의 다른 모드도 같은 방식으로 기록하며, 각 모드의 이름을 서브모드로 씁니다.</p>
               </div>
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">즉시 사용 가능한 플랫폼 및 어워드 호환성</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">온라인 로그북은 표준 서브모드 추적과 함께 디지털 어워드용 디지털 모드 카테고리로 교신을 받아들입니다.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">디지털 어워드</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">LQ8이 목록에 오르기 전까지 일부 로그북은 교신을 MFSK 또는 DATA(디지털 교신)로 표시합니다. 디지털 어워드에는 똑같이 인정됩니다.</p>
               </div>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">표준 모드 및 하위 모드 태그 참조:</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">LQ8의 MODE와 SUBMODE:</h4>
 
             <!-- Hidden for now because there is only one mode:
             <div class="adif-tabs" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
@@ -1917,17 +1929,29 @@
                 </thead>
                 <tbody>
                   <tr id="adifRow">
-                    <td><strong id="adifProto">LQ8</strong></td>
-                    <td><code class="radio-val" id="adifMode">&lt;MODE:4&gt;DATA</code></td>
-                    <td><code class="radio-val badge-lq" id="adifSubmode">&lt;SUBMODE:3&gt;LQ8</code></td>
-                    <td><code class="radio-val" id="adifComment">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                    <td><strong class="adif-proto">LQ8</strong></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">LoTW, QRZ.com</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;DATA</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">POTA, eQSL</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td class="adif-none">&ndash;</td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">표준 ADIF QSO 레코드 예(<code>.adi</code>):</h4>
-            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">ADIF QSO 레코드 예(<code>.adi</code>):</h4>
+            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;" dir="ltr"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
 &lt;MY_GRIDSQUARE:4&gt;JN47
 &lt;CALL:5&gt;TU2TU
 &lt;GRIDSQUARE:4&gt;KL22
@@ -1935,7 +1959,7 @@
 &lt;TIME_ON:6&gt;002500
 &lt;BAND:3&gt;30M
 &lt;FREQ:9&gt;10.146000
-&lt;MODE:4&gt;DATA
+&lt;MODE:4&gt;MFSK
 &lt;SUBMODE:3&gt;LQ8
 &lt;RST_SENT:3&gt;-03
 &lt;RST_RCVD:3&gt;+05
@@ -2107,9 +2131,9 @@
           </div>
 
           <div class="roadmap-item">
-            <div class="roadmap-status-icon status-active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P3_TITLE">3단계: 주요 애플리케이션 및 스포팅 네트워크의 채택</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P3_STATUS">활성/진행 중</span></h4>
+              <h4><span data-i18n="ROADMAP_P3_TITLE">3단계: 주요 애플리케이션 및 스포팅 네트워크의 채택</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">미래 로드맵</span></h4>
               <p data-i18n="ROADMAP_P3_TEXT"><strong>WSJT-X</strong>, <strong>JTDX</strong>, <strong>N1MM+</strong>, <strong>Ham Radio Deluxe</strong>, <strong>Log4OM</strong> 등 주요 애플리케이션의 채택과 <strong>PSKReporter 서비스</strong>, <strong>RBN(Reverse Beacon Network)</strong>, <strong>HamSpots</strong>를 통한 실시간 보고.</p>
             </div>
           </div>
@@ -2118,7 +2142,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P4_TITLE">4단계: 공식 ADIF 표준화 및 전용 로깅 생태계</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">진행 중</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT"><strong>Amateur Data Interchange Format(ADIF)</strong> 작업 그룹에 <code>LQ8</code> 열거형 토큰을 공식 제출합니다(기존의 100% 호환 <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code> 내보내기를 보완). 타사 로깅 소프트웨어, <strong>QRZ.com Logbook API</strong>, <strong>ARRL Logbook of the World(LoTW / TQSL)</strong>, <strong>eQSL.cc</strong>, <strong>Club Log</strong> 전반에 걸친 전용 네이티브 드롭다운 및 원클릭 클라우드 동기화 통합.</p>
+              <p data-i18n="ROADMAP_P4_TEXT"><code>LQ8</code>을 <code>MFSK</code>의 서브모드로 공식 <strong>Amateur Data Interchange Format (ADIF)</strong> 목록에 추가하기 위해 <strong>ADIF Developers Group</strong>에 제출할 제안서를 준비하고 있습니다. 목표는 로깅 소프트웨어에서 LQ8을 바로 선택할 수 있고, <strong>QRZ.com</strong>, <strong>LoTW / TQSL</strong>, <strong>eQSL.cc</strong>, <strong>Club Log</strong>에서 모두 같은 형식으로 받아들여지는 것입니다.</p>
             </div>
           </div>
 
@@ -2634,10 +2658,10 @@
     }
 
     const ADIF_MODES = {
-      LQ8: { proto: "LQ8", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
-      LQ4: { proto: "LQ4", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
-      LQ2: { proto: "LQ2", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
-      LQ16: { proto: "LQ16", mode: "<MODE:4>DATA", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
+      LQ8: { proto: "LQ8", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
+      LQ4: { proto: "LQ4", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
+      LQ2: { proto: "LQ2", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
+      LQ16: { proto: "LQ16", mode: "<MODE:4>MFSK", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
     };
 
     function setAdifMode(mKey) {
@@ -2646,10 +2670,9 @@
       if (btn) btn.classList.add('active');
       const info = ADIF_MODES[mKey];
       if (!info) return;
-      document.getElementById('adifProto').innerText = info.proto;
-      document.getElementById('adifMode').innerText = info.mode;
-      document.getElementById('adifSubmode').innerText = info.submode;
-      document.getElementById('adifComment').innerText = info.comment;
+      document.querySelectorAll('.adif-proto').forEach(e => { e.innerText = info.proto; });
+      document.querySelectorAll('.adif-submode').forEach(e => { e.innerText = info.submode; });
+      document.querySelectorAll('.adif-comment').forEach(e => { e.innerText = info.comment; });
       document.getElementById('adifExampleCode').innerText = `<STATION_CALLSIGN:6>HB9IPH\n<MY_GRIDSQUARE:4>JN47\n<CALL:5>TU2TU\n<GRIDSQUARE:4>KL22\n<QSO_DATE:8>20260815\n<TIME_ON:6>002500\n<BAND:3>${info.band}\n<FREQ:9>${info.freq}\n${info.mode}\n${info.submode}\n<RST_SENT:3>-03\n<RST_RCVD:3>+05\n${info.comment}\n<EOR>`;
     }
 

@@ -950,6 +950,19 @@
       color: var(--cyan);
       box-shadow: 0 0 16px var(--cyan-glow);
     }
+    #adif p code { white-space: nowrap; }
+    #adif code { direction: ltr; unicode-bidi: isolate; }
+    /* Phones: the ADIF table's rows as blocks and the example record wrapped, so that nothing is cut */
+    @media (max-width: 600px) {
+      #adif .spec-table, #adif .spec-table tbody, #adif .spec-table tr, #adif .spec-table td { display: block; min-width: 0; }
+      #adif .spec-table thead, #adif .spec-table td.adif-none { display: none; }
+      #adif .spec-table tr { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+      #adif .spec-table tr:last-child { border-bottom: none; }
+      #adif .spec-table td { padding: 3px 14px; border: none; }
+      #adif .spec-table code { white-space: normal; overflow-wrap: anywhere; }
+      #adif pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+
     .adif-tab-btn {
       display: inline-flex;
       align-items: center;
@@ -1760,7 +1773,7 @@
 
         <div class="section-header">
           <h2 data-i18n="SECTION_OPERATION_TITLE">Praca i ekosystem</h2>
-          <p data-i18n="SECTION_OPERATION_SUBTITLE">Wejdź na pasmo z natywnym oprogramowaniem mobilnym, dedykowanymi planami pasm i bezproblemową zgodnością z elektronicznymi dziennikami łączności.</p>
+          <p data-i18n="SECTION_OPERATION_SUBTITLE">Wejdź na pasmo z natywnym oprogramowaniem mobilnym, dedykowanymi planami pasm i elektronicznym dziennikiem łączności.</p>
         </div>
 
         <!-- Featured App Card (qFT8) -->
@@ -1864,8 +1877,8 @@
         <!-- ADIF Electronic Logging Standard -->
         <div id="adif">
           <div class="section-header" style="margin-bottom: 20px;">
-            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">Standard ADIF i kompatybilność z dyplomami</h3>
-            <p data-i18n="ADIF_SUBTITLE">Standaryzowany format elektronicznego dziennika dla LoTW, QRZ.com, eQSL, ClubLog i programów krótkofalarskich.</p>
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">Elektroniczny dziennik ADIF i zgodność z dyplomami</h3>
+            <p data-i18n="ADIF_SUBTITLE">Jak zapisywać łączności LQ8 dla LoTW, QRZ.com, eQSL, Club Log i innych programów do logowania.</p>
           </div>
 
           <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
@@ -1876,25 +1889,24 @@
                 <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">Logowanie i przesyłanie łączności LQ8: praktyczne wskazówki</h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">Zgodnie ze <strong>specyfikacją ADIF 3.x</strong> eksport łączności ze standardowym trybem <code class="radio-val">&lt;MODE:4&gt;DATA</code> lub <code class="radio-val">&lt;MODE:4&gt;MFSK</code> z <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> pozwala elektronicznym dziennikom i narzędziom podpisującym zapisywać i przetwarzać łączności bez odrzucania trybu.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">Przy przesyłaniu logów do <strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong> łączności zapisane jako <strong><code>DATA</code></strong> są rozpoznawane w standardowych kategoriach cyfrowych do <strong>dyplomów DXCC, WAS, VUCC, WAC i WPX</strong> (w razie potrzeby z lokalnym mapowaniem trybu w oprogramowaniu).</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">Trwa formalne zgłoszenie do Grupy Roboczej ADIF w celu utworzenia dedykowanych natywnych tokenów enum i obsługi list rozwijanych we wszystkich aplikacjach do logowania.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">W plikach ADIF LQ8 zapisuje się jako <code>MODE = MFSK</code> z <code>SUBMODE = LQ8</code>, tak samo jak FT4, JS8 i Q65. Dopóki LQ8 nie ma na oficjalnej liście, niektóre serwisy wymagają innej postaci: <strong>LoTW</strong> i <strong>QRZ.com</strong> przyjmują <code>MODE = DATA</code> z <code>SUBMODE = LQ8</code>, natomiast <strong>POTA</strong> i <strong>eQSL</strong> przyjmują <code>MODE = MFSK</code> bez podtrybu. qFT8 sam zapisuje właściwą postać dla każdego z nich. Po zatwierdzeniu LQ8 wszędzie będzie to MFSK z LQ8. Zapisy już przesłane pozostają ważne i niczego nie trzeba wysyłać ponownie.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P2">LQ8 nie ma jeszcze na oficjalnej liście ADIF. Propozycja dla ADIF Developers Group jest w przygotowaniu.</p>
                 </div>
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">Standardowa specyfikacja ADIF</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Wszystkie protokoły rodziny trybów cyfrowych LQ stosują wytyczne <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> w trybie <code>DATA</code> z identyfikatorami podtrybu protokołu.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">LQ4, LQ2, LQ16</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Pozostałe tryby rodziny LQ zapisuje się w ten sam sposób, każdy z własną nazwą jako podtrybem.</p>
               </div>
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">Natychmiastowa zgodność z platformami i dyplomami</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">Internetowe dzienniki przyjmują łączności w kategoriach trybów cyfrowych do dyplomów cyfrowych ze standardowym śledzeniem podtrybu.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">Dyplomy cyfrowe</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">Dopóki LQ8 nie ma na liście, niektóre dzienniki pokazują łączność jako MFSK lub jako DATA (łączność cyfrowa). Do dyplomów cyfrowych liczy się ona tak samo.</p>
               </div>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">Zestawienie standardowych znaczników trybu i podtrybu:</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">MODE i SUBMODE dla LQ8:</h4>
 
             <!-- Hidden for now because there is only one mode:
             <div class="adif-tabs" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
@@ -1917,17 +1929,29 @@
                 </thead>
                 <tbody>
                   <tr id="adifRow">
-                    <td><strong id="adifProto">LQ8</strong></td>
-                    <td><code class="radio-val" id="adifMode">&lt;MODE:4&gt;DATA</code></td>
-                    <td><code class="radio-val badge-lq" id="adifSubmode">&lt;SUBMODE:3&gt;LQ8</code></td>
-                    <td><code class="radio-val" id="adifComment">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                    <td><strong class="adif-proto">LQ8</strong></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">LoTW, QRZ.com</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;DATA</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">POTA, eQSL</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td class="adif-none">&ndash;</td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">Przykładowy standardowy zapis QSO w ADIF (<code>.adi</code>):</h4>
-            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">Przykładowy zapis QSO w ADIF (<code>.adi</code>):</h4>
+            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;" dir="ltr"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
 &lt;MY_GRIDSQUARE:4&gt;JN47
 &lt;CALL:5&gt;TU2TU
 &lt;GRIDSQUARE:4&gt;KL22
@@ -1935,7 +1959,7 @@
 &lt;TIME_ON:6&gt;002500
 &lt;BAND:3&gt;30M
 &lt;FREQ:9&gt;10.146000
-&lt;MODE:4&gt;DATA
+&lt;MODE:4&gt;MFSK
 &lt;SUBMODE:3&gt;LQ8
 &lt;RST_SENT:3&gt;-03
 &lt;RST_RCVD:3&gt;+05
@@ -2107,9 +2131,9 @@
           </div>
 
           <div class="roadmap-item">
-            <div class="roadmap-status-icon status-active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P3_TITLE">Faza 3: Przyjęcie w powszechnych aplikacjach i sieciach spotowych</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P3_STATUS">Aktywna / W toku</span></h4>
+              <h4><span data-i18n="ROADMAP_P3_TITLE">Faza 3: Przyjęcie w powszechnych aplikacjach i sieciach spotowych</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">Przyszłe plany</span></h4>
               <p data-i18n="ROADMAP_P3_TEXT">Przyjęcie w powszechnych aplikacjach, takich jak <strong>WSJT-X</strong>, <strong>JTDX</strong>, <strong>N1MM+</strong>, <strong>Ham Radio Deluxe</strong> i <strong>Log4OM</strong>, a także raportowanie na żywo przez <strong>usługę PSKReporter</strong>, <strong>Reverse Beacon Network (RBN)</strong> i <strong>HamSpots</strong>.</p>
             </div>
           </div>
@@ -2118,7 +2142,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P4_TITLE">Faza 4: Formalna standaryzacja ADIF i dedykowany ekosystem logowania</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">W toku</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT">Formalne zgłoszenie tokenu enum <code>LQ8</code> do Grupy Roboczej <strong>Amateur Data Interchange Format (ADIF)</strong> (uzupełniające obecny, w 100% zgodny eksport <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code>). Dedykowane natywne listy rozwijane i synchronizacja z chmurą jednym kliknięciem w zewnętrznych programach do logowania, <strong>QRZ.com Logbook API</strong>, <strong>ARRL Logbook of the World (LoTW / TQSL)</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong>.</p>
+              <p data-i18n="ROADMAP_P4_TEXT">W przygotowaniu jest propozycja dla <strong>ADIF Developers Group</strong>, aby dodać <code>LQ8</code> do oficjalnej listy <strong>Amateur Data Interchange Format (ADIF)</strong> jako podtryb <code>MFSK</code>. Cel: LQ8 będzie można wybrać bezpośrednio w programach do logowania, a <strong>QRZ.com</strong>, <strong>LoTW / TQSL</strong>, <strong>eQSL.cc</strong> i <strong>Club Log</strong> będą go przyjmować w tej samej postaci.</p>
             </div>
           </div>
 
@@ -2634,10 +2658,10 @@
     }
 
     const ADIF_MODES = {
-      LQ8: { proto: "LQ8", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
-      LQ4: { proto: "LQ4", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
-      LQ2: { proto: "LQ2", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
-      LQ16: { proto: "LQ16", mode: "<MODE:4>DATA", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
+      LQ8: { proto: "LQ8", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
+      LQ4: { proto: "LQ4", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
+      LQ2: { proto: "LQ2", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
+      LQ16: { proto: "LQ16", mode: "<MODE:4>MFSK", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
     };
 
     function setAdifMode(mKey) {
@@ -2646,10 +2670,9 @@
       if (btn) btn.classList.add('active');
       const info = ADIF_MODES[mKey];
       if (!info) return;
-      document.getElementById('adifProto').innerText = info.proto;
-      document.getElementById('adifMode').innerText = info.mode;
-      document.getElementById('adifSubmode').innerText = info.submode;
-      document.getElementById('adifComment').innerText = info.comment;
+      document.querySelectorAll('.adif-proto').forEach(e => { e.innerText = info.proto; });
+      document.querySelectorAll('.adif-submode').forEach(e => { e.innerText = info.submode; });
+      document.querySelectorAll('.adif-comment').forEach(e => { e.innerText = info.comment; });
       document.getElementById('adifExampleCode').innerText = `<STATION_CALLSIGN:6>HB9IPH\n<MY_GRIDSQUARE:4>JN47\n<CALL:5>TU2TU\n<GRIDSQUARE:4>KL22\n<QSO_DATE:8>20260815\n<TIME_ON:6>002500\n<BAND:3>${info.band}\n<FREQ:9>${info.freq}\n${info.mode}\n${info.submode}\n<RST_SENT:3>-03\n<RST_RCVD:3>+05\n${info.comment}\n<EOR>`;
     }
 

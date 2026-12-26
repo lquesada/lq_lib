@@ -950,6 +950,19 @@
       color: var(--cyan);
       box-shadow: 0 0 16px var(--cyan-glow);
     }
+    #adif p code { white-space: nowrap; }
+    #adif code { direction: ltr; unicode-bidi: isolate; }
+    /* Phones: the ADIF table's rows as blocks and the example record wrapped, so that nothing is cut */
+    @media (max-width: 600px) {
+      #adif .spec-table, #adif .spec-table tbody, #adif .spec-table tr, #adif .spec-table td { display: block; min-width: 0; }
+      #adif .spec-table thead, #adif .spec-table td.adif-none { display: none; }
+      #adif .spec-table tr { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+      #adif .spec-table tr:last-child { border-bottom: none; }
+      #adif .spec-table td { padding: 3px 14px; border: none; }
+      #adif .spec-table code { white-space: normal; overflow-wrap: anywhere; }
+      #adif pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+
     .adif-tab-btn {
       display: inline-flex;
       align-items: center;
@@ -1760,7 +1773,7 @@
 
         <div class="section-header">
           <h2 data-i18n="SECTION_OPERATION_TITLE">Uendeshaji na Mfumo</h2>
-          <p data-i18n="SECTION_OPERATION_SUBTITLE">Ingia hewani ukitumia programu asili ya rununu, mipango maalum ya bendi, na utangamano kamili wa uwekaji kumbukumbu wa kielektroniki.</p>
+          <p data-i18n="SECTION_OPERATION_SUBTITLE">Ingia hewani ukitumia programu asili ya simu, mipango maalum ya bendi, na uwekaji kumbukumbu wa kielektroniki.</p>
         </div>
 
         <!-- Featured App Card (qFT8) -->
@@ -1865,7 +1878,7 @@
         <div id="adif">
           <div class="section-header" style="margin-bottom: 20px;">
             <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">Kumbukumbu ya ADIF na Upatanifu wa Tuzo</h3>
-            <p data-i18n="ADIF_SUBTITLE">Muundo sanifu wa uwekaji kumbukumbu wa kielektroniki kwa LoTW, QRZ.com, eQSL, ClubLog, na programu za redio ya amateur.</p>
+            <p data-i18n="ADIF_SUBTITLE">Jinsi ya kuweka kumbukumbu za mawasiliano ya LQ8 kwa ajili ya LoTW, QRZ.com, eQSL, Club Log, na programu nyingine za kumbukumbu.</p>
           </div>
 
           <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
@@ -1876,25 +1889,24 @@
                 <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">Kuweka na Kuwasilisha QSO za LQ8: Miongozo ya Vitendo</h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">Chini ya <strong>ubainifu wa ADIF 3.x</strong>, kuhamisha mawasiliano kwa kutumia modi ya kawaida <code class="radio-val">&lt;MODE:4&gt;DATA</code> au <code class="radio-val">&lt;MODE:4&gt;MFSK</code> pamoja na <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code> huruhusu programu za kumbukumbu za kielektroniki na zana za kusaini kurekodi na kuchakata mawasiliano bila matatizo ya kukataliwa kwa modi.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2">Wakati wa kuwasilisha kumbukumbu kwenye <strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong>, na <strong>Club Log</strong>, mawasiliano yaliyorekodiwa chini ya <strong><code>DATA</code></strong> yanatambuliwa katika kategoria za kawaida za kidijitali kwa <strong>alama za tuzo za DXCC, WAS, VUCC, WAC na WPX</strong> (kwa kutumia ramani ya modi ya programu ya ndani ikihitajika).</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">Uwasilishaji rasmi kwa Kikundi Kazi cha ADIF unaendelea ili kuanzisha tokeni maalum za asili za enum na usaidizi wa menyu kunjuzi katika programu zote za uwekaji kumbukumbu.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">Katika faili za ADIF, LQ8 huwekwa chini ya <code>MODE = MFSK</code> pamoja na <code>SUBMODE = LQ8</code>, sawa na FT4, JS8 na Q65. Hadi LQ8 itakapokuwa kwenye orodha rasmi, baadhi ya huduma zinaihitaji kwa namna tofauti: <strong>LoTW</strong> na <strong>QRZ.com</strong> hupokea <code>MODE = DATA</code> pamoja na <code>SUBMODE = LQ8</code>, ilhali <strong>POTA</strong> na <strong>eQSL</strong> hupokea <code>MODE = MFSK</code> bila modi ndogo. qFT8 huandika yenyewe muundo sahihi kwa kila moja. LQ8 ikishaidhinishwa, itakuwa MFSK pamoja na LQ8 kila mahali. Rekodi zilizokwisha kupakiwa zinabaki halali, na hakuna kinachohitaji kutumwa tena.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P2">LQ8 bado haimo kwenye orodha rasmi ya ADIF. Pendekezo kwa ADIF Developers Group linaandaliwa.</p>
                 </div>
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">Vipimo vya kawaida vya ADIF</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Itifaki zote katika familia ya modi za kidijitali za LQ hufuata miongozo ya <strong>Amateur Data Interchange Format (ADIF 3.x)</strong> chini ya modi <code>DATA</code> yenye vitambulishi vya modi ndogo ya itifaki.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">LQ4, LQ2, LQ16</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">Modi nyingine za familia ya LQ huwekwa kwenye kumbukumbu kwa njia ileile, kila moja ikiwa na jina lake kama modi ndogo.</p>
               </div>
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">Upatanifu wa Mfumo wa Papo Hapo na Tuzo</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">Vitabu vya kumbukumbu mtandaoni hukubali mawasiliano chini ya kategoria za modi za kidijitali kwa ajili ya tuzo za kidijitali zenye ufuatiliaji wa kawaida wa modi ndogo.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">Tuzo za Kidijitali</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">Hadi LQ8 itakapokuwa kwenye orodha, baadhi ya vitabu vya kumbukumbu huonyesha mawasiliano kama MFSK au kama DATA (mawasiliano ya kidijitali). Yanahesabiwa kwa njia ileile kwa tuzo za kidijitali.</p>
               </div>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">Marejeleo ya Lebo za Modi na Modi Ndogo za Kawaida:</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">MODE na SUBMODE kwa LQ8:</h4>
 
             <!-- Hidden for now because there is only one mode:
             <div class="adif-tabs" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
@@ -1917,17 +1929,29 @@
                 </thead>
                 <tbody>
                   <tr id="adifRow">
-                    <td><strong id="adifProto">LQ8</strong></td>
-                    <td><code class="radio-val" id="adifMode">&lt;MODE:4&gt;DATA</code></td>
-                    <td><code class="radio-val badge-lq" id="adifSubmode">&lt;SUBMODE:3&gt;LQ8</code></td>
-                    <td><code class="radio-val" id="adifComment">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                    <td><strong class="adif-proto">LQ8</strong></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">LoTW, QRZ.com</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;DATA</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">POTA, eQSL</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td class="adif-none">&ndash;</td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">Mfano Rekodi ya Kawaida ya ADIF QSO (<code>.adi</code>):</h4>
-            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">Mfano wa Rekodi ya QSO ya ADIF (<code>.adi</code>):</h4>
+            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;" dir="ltr"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
 &lt;MY_GRIDSQUARE:4&gt;JN47
 &lt;CALL:5&gt;TU2TU
 &lt;GRIDSQUARE:4&gt;KL22
@@ -1935,7 +1959,7 @@
 &lt;TIME_ON:6&gt;002500
 &lt;BAND:3&gt;30M
 &lt;FREQ:9&gt;10.146000
-&lt;MODE:4&gt;DATA
+&lt;MODE:4&gt;MFSK
 &lt;SUBMODE:3&gt;LQ8
 &lt;RST_SENT:3&gt;-03
 &lt;RST_RCVD:3&gt;+05
@@ -2107,9 +2131,9 @@
           </div>
 
           <div class="roadmap-item">
-            <div class="roadmap-status-icon status-active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P3_TITLE">Awamu ya 3: Kuasili kwa Programu Nzima na Mitandao ya Kugundua</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P3_STATUS">Inayotumika / Inaendelea</span></h4>
+              <h4><span data-i18n="ROADMAP_P3_TITLE">Awamu ya 3: Kuasili kwa Programu Nzima na Mitandao ya Kugundua</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">Ramani ya Baadaye</span></h4>
               <p data-i18n="ROADMAP_P3_TEXT">Kupitishwa kwa programu pana kama vile <strong>WSJT-X</strong>, <strong>JTDX</strong>, <strong>N1MM+</strong>, <strong>Ham Radio Deluxe</strong>, na <strong>Log4OM</strong>, pamoja na kuripoti moja kwa moja kupitia <strong>huduma ya PSKReporter</strong>, <strong>Reverse Beacon Network (RBN)</strong>, na <strong>HamSpots</strong>.</p>
             </div>
           </div>
@@ -2118,7 +2142,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P4_TITLE">Awamu ya 4: Usanifu Rasmi wa ADIF na Mfumo Maalum wa Uwekaji Kumbukumbu</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">Inaendelea</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT">Uwasilishaji rasmi wa tokeni ya enum <code>LQ8</code> kwa Kikundi Kazi cha <strong>Amateur Data Interchange Format (ADIF)</strong> (kukamilisha usafirishaji uliopo unaotii 100% wa <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code>). Menyu kunjuzi asili maalum na usawazishaji wa wingu kwa mbofyo 1 katika programu za kumbukumbu za wahusika wengine, <strong>QRZ.com Logbook API</strong>, <strong>ARRL Logbook of the World (LoTW / TQSL)</strong>, <strong>eQSL.cc</strong>, na <strong>Club Log</strong>.</p>
+              <p data-i18n="ROADMAP_P4_TEXT">Pendekezo kwa <strong>ADIF Developers Group</strong> linaandaliwa, ili kuongeza <code>LQ8</code> kwenye orodha rasmi ya <strong>Amateur Data Interchange Format (ADIF)</strong> kama modi ndogo ya <code>MFSK</code>. Lengo: LQ8 iweze kuchaguliwa moja kwa moja katika programu za kumbukumbu na ikubaliwe kwa muundo uleule na <strong>QRZ.com</strong>, <strong>LoTW / TQSL</strong>, <strong>eQSL.cc</strong>, na <strong>Club Log</strong>.</p>
             </div>
           </div>
 
@@ -2634,10 +2658,10 @@
     }
 
     const ADIF_MODES = {
-      LQ8: { proto: "LQ8", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
-      LQ4: { proto: "LQ4", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
-      LQ2: { proto: "LQ2", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
-      LQ16: { proto: "LQ16", mode: "<MODE:4>DATA", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
+      LQ8: { proto: "LQ8", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
+      LQ4: { proto: "LQ4", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
+      LQ2: { proto: "LQ2", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
+      LQ16: { proto: "LQ16", mode: "<MODE:4>MFSK", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
     };
 
     function setAdifMode(mKey) {
@@ -2646,10 +2670,9 @@
       if (btn) btn.classList.add('active');
       const info = ADIF_MODES[mKey];
       if (!info) return;
-      document.getElementById('adifProto').innerText = info.proto;
-      document.getElementById('adifMode').innerText = info.mode;
-      document.getElementById('adifSubmode').innerText = info.submode;
-      document.getElementById('adifComment').innerText = info.comment;
+      document.querySelectorAll('.adif-proto').forEach(e => { e.innerText = info.proto; });
+      document.querySelectorAll('.adif-submode').forEach(e => { e.innerText = info.submode; });
+      document.querySelectorAll('.adif-comment').forEach(e => { e.innerText = info.comment; });
       document.getElementById('adifExampleCode').innerText = `<STATION_CALLSIGN:6>HB9IPH\n<MY_GRIDSQUARE:4>JN47\n<CALL:5>TU2TU\n<GRIDSQUARE:4>KL22\n<QSO_DATE:8>20260815\n<TIME_ON:6>002500\n<BAND:3>${info.band}\n<FREQ:9>${info.freq}\n${info.mode}\n${info.submode}\n<RST_SENT:3>-03\n<RST_RCVD:3>+05\n${info.comment}\n<EOR>`;
     }
 

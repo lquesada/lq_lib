@@ -72,7 +72,7 @@ For contest and DXpedition pileups where multiple stations answer simultaneously
 
 All protocols in the LQ Digital Mode family use dedicated **3.0 kHz USB audio channels** (dial frequency to dial + 3.0 kHz) across HF, VHF, and UHF bands, enabling multiple simultaneous QSOs on distinct audio subcarrier offsets without mutual interference.
 
-For live, up-to-date recommended dial frequencies, IARU band-plan coordination notes, and standardized ADIF logging specifications for LoTW, QRZ.com, and eQSL, please refer to the official web portal:
+For live, up-to-date recommended dial frequencies, IARU band-plan coordination notes, and how to log LQ contacts in ADIF for LoTW, QRZ.com, POTA, and eQSL, please refer to the official web portal:
 
 👉 **[https://lq8.org#frequencies](https://lq8.org#frequencies)** &bull; **[https://lq8.org#adif](https://lq8.org#adif)**
 

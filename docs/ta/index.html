@@ -950,6 +950,19 @@
       color: var(--cyan);
       box-shadow: 0 0 16px var(--cyan-glow);
     }
+    #adif p code { white-space: nowrap; }
+    #adif code { direction: ltr; unicode-bidi: isolate; }
+    /* Phones: the ADIF table's rows as blocks and the example record wrapped, so that nothing is cut */
+    @media (max-width: 600px) {
+      #adif .spec-table, #adif .spec-table tbody, #adif .spec-table tr, #adif .spec-table td { display: block; min-width: 0; }
+      #adif .spec-table thead, #adif .spec-table td.adif-none { display: none; }
+      #adif .spec-table tr { padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+      #adif .spec-table tr:last-child { border-bottom: none; }
+      #adif .spec-table td { padding: 3px 14px; border: none; }
+      #adif .spec-table code { white-space: normal; overflow-wrap: anywhere; }
+      #adif pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+
     .adif-tab-btn {
       display: inline-flex;
       align-items: center;
@@ -1760,7 +1773,7 @@
 
         <div class="section-header">
           <h2 data-i18n="SECTION_OPERATION_TITLE">செயல்பாடு &amp; சுற்றுச்சூழல் அமைப்பு</h2>
-          <p data-i18n="SECTION_OPERATION_SUBTITLE">சொந்த மொபைல் மென்பொருள், பிரத்யேக பேண்ட் திட்டங்கள் மற்றும் தடையற்ற மின்னணு பதிவு இணக்கத்தன்மையுடன் ஒலிபரப்பில் இறங்குங்கள்.</p>
+          <p data-i18n="SECTION_OPERATION_SUBTITLE">நேட்டிவ் மொபைல் மென்பொருள், பிரத்யேக பேண்ட் திட்டங்கள் மற்றும் மின்னணு பதிவுடன் ஒலிபரப்பில் இறங்குங்கள்.</p>
         </div>
 
         <!-- Featured App Card (qFT8) -->
@@ -1865,7 +1878,7 @@
         <div id="adif">
           <div class="section-header" style="margin-bottom: 20px;">
             <h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800;" data-i18n="ADIF_TITLE">ADIF மின்னணு பதிவு &amp; விருது இணக்கத்தன்மை</h3>
-            <p data-i18n="ADIF_SUBTITLE">LoTW, QRZ.com, eQSL, ClubLog மற்றும் அமெச்சூர் ரேடியோ மென்பொருள் தொகுப்புகளுக்கான தரப்படுத்தப்பட்ட மின்னணு பதிவு வடிவம்.</p>
+            <p data-i18n="ADIF_SUBTITLE">LoTW, QRZ.com, eQSL, Club Log மற்றும் பிற பதிவு மென்பொருள்களுக்காக LQ8 தொடர்புகளைப் பதிவு செய்வது எப்படி.</p>
           </div>
 
           <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 24px;">
@@ -1876,25 +1889,24 @@
                 <div style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); flex-shrink: 0; color: var(--emerald);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
                 <div>
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">LQ8 QSO களைப் பதிவுசெய்தல் மற்றும் சமர்ப்பித்தல்: நடைமுறை வழிகாட்டுதல்கள்</h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1"><strong>ADIF 3.x விவரக்குறிப்பின்</strong> கீழ், நிலையான முறை <code class="radio-val">&lt;MODE:4&gt;DATA</code> அல்லது <code class="radio-val">&lt;MODE:4&gt;MFSK</code> உடன் <code class="radio-val badge-lq">&lt;SUBMODE:3&gt;LQ8</code>-ஐப் பயன்படுத்தி தொடர்புகளை ஏற்றுமதி செய்வது, மின்னணு பதிவு மென்பொருள்களும் கையொப்பக் கருவிகளும் முறை நிராகரிப்பு சிக்கல்கள் இல்லாமல் தொடர்புகளைப் பதிவுசெய்து செயலாக்க அனுமதிக்கிறது.</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P2"><strong>QRZ.com Logbook</strong>, <strong>ARRL Logbook of the World (LoTW)</strong>, <strong>eQSL.cc</strong> மற்றும் <strong>Club Log</strong> ஆகியவற்றில் பதிவுகளைச் சமர்ப்பிக்கும்போது, <strong><code>DATA</code></strong> இன் கீழ் பதிவுசெய்யப்பட்ட தொடர்புகள் <strong>DXCC, WAS, VUCC, WAC மற்றும் WPX விருது கிரெடிட்களுக்கான</strong> நிலையான டிஜிட்டல் பிரிவுகளில் அங்கீகரிக்கப்படுகின்றன (தேவைப்பட்டால் உள்ளூர் மென்பொருள் முறை மேப்பிங்கைப் பயன்படுத்தி).</p>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P3">அனைத்து லாக்கிங் அப்ளிகேஷன்களிலும் பிரத்யேக நேட்டிவ் enum டோக்கன்கள் மற்றும் கீழ்தோன்றும் மெனு ஆதரவை நிறுவுவதற்கு ADIF பணிக்குழுவிற்கு முறையான சமர்ப்பிப்பு நடந்து வருகிறது.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">ADIF கோப்புகளில், FT4, JS8 மற்றும் Q65 போலவே LQ8-உம் <code>SUBMODE = LQ8</code> உடன் <code>MODE = MFSK</code> இன் கீழ் வருகிறது. அதிகாரப்பூர்வ பட்டியலில் LQ8 இடம்பெறும் வரை, சில சேவைகளுக்கு அது வேறு விதமாகத் தேவைப்படுகிறது: <strong>LoTW</strong> மற்றும் <strong>QRZ.com</strong> ஆகியவை <code>SUBMODE = LQ8</code> உடன் <code>MODE = DATA</code>-ஐ ஏற்கின்றன; <strong>POTA</strong> மற்றும் <strong>eQSL</strong> ஆகியவை துணை முறை இல்லாமல் <code>MODE = MFSK</code>-ஐ ஏற்கின்றன. ஒவ்வொன்றுக்கும் சரியான வடிவத்தை qFT8 தானாகவே எழுதுகிறது. LQ8 அங்கீகரிக்கப்பட்ட பிறகு, எல்லா இடங்களிலும் அது LQ8 உடன் MFSK ஆக இருக்கும். ஏற்கனவே பதிவேற்றிய பதிவுகள் தொடர்ந்து செல்லுபடியாகும்; எதையும் மீண்டும் அனுப்ப வேண்டியதில்லை.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P2">LQ8 இன்னும் அதிகாரப்பூர்வ ADIF பட்டியலில் இல்லை. ADIF Developers Group-க்கான முன்மொழிவு தயாரிக்கப்பட்டு வருகிறது.</p>
                 </div>
               </div>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">நிலையான ADIF விவரக்குறிப்பு</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ டிஜிட்டல் பயன்முறை குடும்பத்தில் உள்ள அனைத்து நெறிமுறைகளும் <strong>அமெச்சூர் தரவு பரிமாற்ற வடிவமைப்பு (ADIF 3.x)</strong> முறையின் கீழ் <code>DATA</code> நெறிமுறை துணை முறை அடையாளங்காட்டிகளுடன் வழிகாட்டுதல்களைப் பின்பற்றுகின்றன.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--cyan);" data-i18n="ADIF_CARD_1_TITLE">LQ4, LQ2, LQ16</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_1_TEXT">LQ குடும்பத்தின் மற்ற முறைகளும் இதே வழியில் பதிவு செய்யப்படுகின்றன; ஒவ்வொன்றும் அதன் சொந்தப் பெயரைத் துணை முறையாகக் கொண்டிருக்கும்.</p>
               </div>
               <div>
-                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">உடனடி பிளாட்ஃபார்ம் &amp; விருது இணக்கத்தன்மை</h4>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">நிலையான துணை முறை கண்காணிப்புடன் டிஜிட்டல் விருதுகளுக்கான டிஜிட்டல் பயன்முறை வகைகளின் கீழ் தொடர்புகளை ஆன்லைன் பதிவு புத்தகங்கள் ஏற்கின்றன.</p>
+                <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--emerald);" data-i18n="ADIF_CARD_2_TITLE">டிஜிட்டல் விருதுகள்</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;" data-i18n="ADIF_CARD_2_TEXT">பட்டியலில் LQ8 இடம்பெறும் வரை, சில பதிவு புத்தகங்கள் தொடர்பை MFSK அல்லது DATA (டிஜிட்டல் தொடர்பு) எனக் காட்டுகின்றன. டிஜிட்டல் விருதுகளுக்கு அது அதே போலவே கணக்கிடப்படுகிறது.</p>
               </div>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">நிலையான பயன்முறை &amp; துணை முறை குறிச்சொற்கள் குறிப்பு:</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);" data-i18n="ADIF_TABLE_HEADING">LQ8-க்கான MODE மற்றும் SUBMODE:</h4>
 
             <!-- Hidden for now because there is only one mode:
             <div class="adif-tabs" style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
@@ -1917,17 +1929,29 @@
                 </thead>
                 <tbody>
                   <tr id="adifRow">
-                    <td><strong id="adifProto">LQ8</strong></td>
-                    <td><code class="radio-val" id="adifMode">&lt;MODE:4&gt;DATA</code></td>
-                    <td><code class="radio-val badge-lq" id="adifSubmode">&lt;SUBMODE:3&gt;LQ8</code></td>
-                    <td><code class="radio-val" id="adifComment">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                    <td><strong class="adif-proto">LQ8</strong></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">LoTW, QRZ.com</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;DATA</code></td>
+                    <td><code class="radio-val badge-lq adif-submode" dir="ltr">&lt;SUBMODE:3&gt;LQ8</code></td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="adif-proto">LQ8</strong><br><small style="color: var(--text-secondary);" dir="ltr">POTA, eQSL</small></td>
+                    <td><code class="radio-val" dir="ltr">&lt;MODE:4&gt;MFSK</code></td>
+                    <td class="adif-none">&ndash;</td>
+                    <td><code class="radio-val adif-comment" dir="ltr">&lt;COMMENT:34&gt;LQ8 digital mode - https://lq8.org</code></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">எடுத்துக்காட்டு நிலையான ADIF QSO பதிவு (<code>.adi</code>):</h4>
-            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);" data-i18n="ADIF_EXAMPLE_HEADING">ADIF QSO பதிவின் எடுத்துக்காட்டு (<code>.adi</code>):</h4>
+            <pre style="background: rgba(3, 7, 18, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; color: var(--cyan); font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; overflow-x: auto;" dir="ltr"><code id="adifExampleCode">&lt;STATION_CALLSIGN:6&gt;HB9IPH
 &lt;MY_GRIDSQUARE:4&gt;JN47
 &lt;CALL:5&gt;TU2TU
 &lt;GRIDSQUARE:4&gt;KL22
@@ -1935,7 +1959,7 @@
 &lt;TIME_ON:6&gt;002500
 &lt;BAND:3&gt;30M
 &lt;FREQ:9&gt;10.146000
-&lt;MODE:4&gt;DATA
+&lt;MODE:4&gt;MFSK
 &lt;SUBMODE:3&gt;LQ8
 &lt;RST_SENT:3&gt;-03
 &lt;RST_RCVD:3&gt;+05
@@ -2107,9 +2131,9 @@
           </div>
 
           <div class="roadmap-item">
-            <div class="roadmap-status-icon status-active"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P3_TITLE">கட்டம் 3: பரந்த பயன்பாடுகள் மற்றும் ஸ்பாட்டிங் நெட்வொர்க்குகள் மூலம் தத்தெடுப்பு</span> <span class="pill pill-cyan" data-i18n="ROADMAP_P3_STATUS">செயலில் / செயல்பாட்டில் உள்ளது</span></h4>
+              <h4><span data-i18n="ROADMAP_P3_TITLE">கட்டம் 3: பரந்த பயன்பாடுகள் மற்றும் ஸ்பாட்டிங் நெட்வொர்க்குகள் மூலம் தத்தெடுப்பு</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">எதிர்கால பாதை வரைபடம்</span></h4>
               <p data-i18n="ROADMAP_P3_TEXT"><strong>WSJT-X</strong>, <strong>JTDX</strong>, <strong>N1MM+</strong>, <strong>Ham Radio Deluxe</strong> மற்றும் <strong>Log4OM</strong> போன்ற பரந்த பயன்பாடுகளால் ஏற்றுக்கொள்ளப்படுதல், அத்துடன் <strong>PSKReporter சேவை</strong>, <strong>Reverse Beacon Network (RBN)</strong> மற்றும் <strong>HamSpots</strong> மூலம் நேரடி அறிக்கையிடல்.</p>
             </div>
           </div>
@@ -2118,7 +2142,7 @@
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
               <h4><span data-i18n="ROADMAP_P4_TITLE">கட்டம் 4: முறையான ADIF தரநிலைப்படுத்தல் &amp; அர்ப்பணிக்கப்பட்ட பதிவு சுற்றுச்சூழல் அமைப்பு</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">செயல்பாட்டில் உள்ளது</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT"><strong>அமெச்சூர் தரவு பரிமாற்ற வடிவமைப்பு (ADIF)</strong> பணிக்குழுவிற்கு <code>LQ8</code> enum டோக்கனின் முறையான சமர்ப்பிப்பு (தற்போதுள்ள 100% இணக்கமான <code>&lt;MODE:4&gt;DATA</code> + <code>&lt;SUBMODE&gt;</code> ஏற்றுமதியை நிறைவு செய்கிறது). மூன்றாம் தரப்பு பதிவுத் தொகுப்புகள், <strong>QRZ.com Logbook API</strong>, <strong>ARRL Logbook of the World (LoTW / TQSL)</strong>, <strong>eQSL.cc</strong> மற்றும் <strong>Club Log</strong> முழுவதும் அர்ப்பணிக்கப்பட்ட நேட்டிவ் டிராப்-டவுன்கள் மற்றும் 1-கிளிக் கிளவுட் ஒத்திசைவு ஒருங்கிணைப்பு.</p>
+              <p data-i18n="ROADMAP_P4_TEXT">அதிகாரப்பூர்வ <strong>Amateur Data Interchange Format (ADIF)</strong> பட்டியலில் <code>LQ8</code>-ஐ <code>MFSK</code> இன் துணை முறையாகச் சேர்ப்பதற்கு, <strong>ADIF Developers Group</strong>-க்கான முன்மொழிவு தயாரிக்கப்பட்டு வருகிறது. நோக்கம்: பதிவு மென்பொருளில் LQ8-ஐ நேரடியாகத் தேர்ந்தெடுக்க முடிய வேண்டும்; <strong>QRZ.com</strong>, <strong>LoTW / TQSL</strong>, <strong>eQSL.cc</strong> மற்றும் <strong>Club Log</strong> ஆகியவை அதை ஒரே வடிவத்தில் ஏற்க வேண்டும்.</p>
             </div>
           </div>
 
@@ -2634,10 +2658,10 @@
     }
 
     const ADIF_MODES = {
-      LQ8: { proto: "LQ8", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
-      LQ4: { proto: "LQ4", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
-      LQ2: { proto: "LQ2", mode: "<MODE:4>DATA", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
-      LQ16: { proto: "LQ16", mode: "<MODE:4>DATA", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
+      LQ8: { proto: "LQ8", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ8", comment: "<COMMENT:34>LQ8 digital mode - https://lq8.org", freq: "10.146000", band: "30M" },
+      LQ4: { proto: "LQ4", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ4", comment: "<COMMENT:34>LQ4 digital mode - https://lq8.org", freq: "14.088000", band: "20M" },
+      LQ2: { proto: "LQ2", mode: "<MODE:4>MFSK", submode: "<SUBMODE:3>LQ2", comment: "<COMMENT:34>LQ2 digital mode - https://lq8.org", freq: "14.092000", band: "20M" },
+      LQ16: { proto: "LQ16", mode: "<MODE:4>MFSK", submode: "<SUBMODE:4>LQ16", comment: "<COMMENT:35>LQ16 digital mode - https://lq8.org", freq: "14.090000", band: "20M" }
     };
 
     function setAdifMode(mKey) {
@@ -2646,10 +2670,9 @@
       if (btn) btn.classList.add('active');
       const info = ADIF_MODES[mKey];
       if (!info) return;
-      document.getElementById('adifProto').innerText = info.proto;
-      document.getElementById('adifMode').innerText = info.mode;
-      document.getElementById('adifSubmode').innerText = info.submode;
-      document.getElementById('adifComment').innerText = info.comment;
+      document.querySelectorAll('.adif-proto').forEach(e => { e.innerText = info.proto; });
+      document.querySelectorAll('.adif-submode').forEach(e => { e.innerText = info.submode; });
+      document.querySelectorAll('.adif-comment').forEach(e => { e.innerText = info.comment; });
       document.getElementById('adifExampleCode').innerText = `<STATION_CALLSIGN:6>HB9IPH\n<MY_GRIDSQUARE:4>JN47\n<CALL:5>TU2TU\n<GRIDSQUARE:4>KL22\n<QSO_DATE:8>20260815\n<TIME_ON:6>002500\n<BAND:3>${info.band}\n<FREQ:9>${info.freq}\n${info.mode}\n${info.submode}\n<RST_SENT:3>-03\n<RST_RCVD:3>+05\n${info.comment}\n<EOR>`;
     }
 
