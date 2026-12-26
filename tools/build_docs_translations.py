@@ -229,14 +229,7 @@ def build_lang_dropdown_html(current_lang):
     return "\n".join(lines)
 
 
-def build_script_head(current_lang):
-    """Generates the language switcher and auto-redirect JavaScript block."""
-    langs_js = json.dumps(SUPPORTED_LANGUAGES)
-
-    redirect_logic = ""
-    if current_lang == 'en':
-        redirect_logic = """
-        // A browser / saved / ?lang= language tag -> one of our page codes (or null): pt-BR -> pt-br, other pt -> pt-pt,
+RESOLVE_LANG_JS = """        // A browser / saved / ?lang= language tag -> one of our page codes (or null): pt-BR -> pt-br, other pt -> pt-pt,
         // zh-TW/HK/MO/Hant -> zh-hant, sr-Latn -> sr-latn, other sr -> sr-cyrl, nb/nn -> no; else the tag or its base.
         function lqResolveLang(tag) {
           tag = String(tag || '').toLowerCase().replace(/_/g, '-');
@@ -250,7 +243,17 @@ def build_script_head(current_lang):
           return supportedLanguages.includes(base) ? base : null;
         }
 
-        // Auto-redirect block for root English page
+"""
+
+
+def build_script_head(current_lang):
+    """Generates the language switcher and auto-redirect JavaScript block."""
+    langs_js = json.dumps(SUPPORTED_LANGUAGES)
+
+    redirect_logic = ""
+    if current_lang == 'en':
+        redirect_logic = """
+""" + RESOLVE_LANG_JS + """        // Auto-redirect block for root English page
         (function() {
           try {
             const urlParams = new URLSearchParams(window.location.search);
@@ -582,13 +585,107 @@ def build_live_pages():
     print(f"✓ Live map pages: docs/live/ + {len(SUPPORTED_LANGUAGES) - 1} languages")
 
 
+DAY_TEMPLATE = os.path.join(BASE_DIR, "tools", "day_page_template.html")
+POSTER_TEXTS = ['LIVE_DAY_EVERY', 'POSTER_ALSO', 'POSTER_DATE', 'POSTER_MONTHS', 'POSTER_HEAD', 'POSTER_S1', 'POSTER_S1B', 'POSTER_S2', 'POSTER_S2B', 'POSTER_S3', 'POSTER_S3B',
+                'POSTER_GET', 'POSTER_MAP', 'POSTER_MON']   # the words drawn into the picture
+
+
+def write_if_changed(path, text):
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    if old != text:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+
+def poster_text(data, key):
+    import html as htmlmod
+    import unicodedata
+    return unicodedata.normalize('NFC', htmlmod.unescape(data[key]))
+
+
+def poster_chars(data):
+    """Every character of the LQ8 Day poster in one language."""
+    return set("LQ8DAY qft8.com lq8.org UTC 0123456789:+") | set("\u00ba\u2013\u2212\u00b7") | set("".join(poster_text(data, k) for k in POSTER_TEXTS))
+
+
+def build_day_pages():
+    """The LQ8 Day poster: tools/day_page_template.html -> docs/day/index.html (English) and docs/<lang>/day/index.html.
+    docs/day/poster.js draws it; the hours come from live/lqlive.js (DAY_HOURS: the only place they are written)."""
+    import html as htmlmod
+    esc = lambda s: htmlmod.escape(htmlmod.unescape(s), quote=True)
+    with open(DAY_TEMPLATE, "r", encoding="utf-8") as f:
+        template = f.read()
+    with open(os.path.join(DOCS_DIR, "live", "lqlive.js"), "r", encoding="utf-8") as f:
+        live = f.read()
+    hours = json.loads(re.search(r"var DAY_HOURS = (\[\[.*?\]\]);", live).group(1))
+    # the live map's own day logic and calendar file, without the map
+    part = re.search(r"  // <lq8day>\n(.*?)  // </lq8day>\n", live, re.S).group(1)
+    chat = re.search(r"var DAY_CHAT = ('[^']+');", live).group(1)
+    write_if_changed(os.path.join(DOCS_DIR, "day", "lqday.js"),
+                     "// Made by tools/build_docs_translations.py from live/lqlive.js: change it there.\n(function () {\n" + part +
+                     f"  window.LQDay = {{ hours: DAY_HOURS, day: lqDay, ics: lqDayIcs, chat: {chat} }};\n}})();\n")
+    # the LQ8 dial frequencies: the first LQ column of the table on the main page
+    with open(os.path.join(DOCS_DIR, "index.html"), "r", encoding="utf-8") as f:
+        dials = re.findall(r'<td><strong>(\d+m)</strong> \([\d.]+ MHz\)</td>\s*<td class="radio-val badge-lq td-lq">([\d.]+) MHz</td>', f.read())
+    if len(dials) < 5:
+        raise SystemExit("LQ8 Day page: the frequency table of docs/index.html was not found")
+    dial_rows = "".join(f"<li><span>{b}</span> <b>{f}</b></li>" for b, f in dials)
+    with open(os.path.join(DOCS_DIR, "day", "fonts", "index.json"), "r", encoding="utf-8") as f:
+        fonts = json.load(f)
+    utc = ", ".join(f"{a:02d}:00\u2013{b:02d}:00" for a, b in hours) + " UTC"
+    redirect = f"""  <script>
+        const supportedLanguages = {json.dumps(SUPPORTED_LANGUAGES)};
+{RESOLVE_LANG_JS}        // lq8.org/day/ opens in ?lang=, the language chosen before, or the browser's
+        (function () {{
+          try {{
+            const asked = lqResolveLang(new URLSearchParams(location.search).get('lang'));
+            const lang = asked || lqResolveLang(localStorage.getItem('lq_user_lang')) || lqResolveLang(navigator.language);
+            if (lang && lang !== 'en') {{ const q = new URLSearchParams(location.search); q.delete('lang'); location.replace('../' + lang + '/day/' + (String(q) ? '?' + q : '')); }}
+          }} catch (e) {{}}
+        }})();
+  </script>
+"""
+    for lang in SUPPORTED_LANGUAGES:
+        data = load_translations(lang)
+        is_en = lang == 'en'
+        root = "../" if is_en else "../../"
+        assets = "" if is_en else "../../day/"
+        canonical = f"{BASE_URL}/day/" if is_en else f"{BASE_URL}/{lang}/day/"
+        words = {k: poster_text(data, k) for k in POSTER_TEXTS}
+        bare = {c for c in poster_chars(data) if c not in fonts.get(lang, {"chars": ""})["chars"] and c not in "\u200b\u200c\u200d\u200e\u200f"}
+        if bare:
+            raise SystemExit(f"LQ8 Day poster, {lang}: no font for {sorted(bare)}: run tools/build_poster_fonts.py {lang}")
+        hreflang = [f'  <link rel="canonical" href="{canonical}">', f'  <link rel="alternate" hreflang="x-default" href="{BASE_URL}/day/">']
+        for other in SUPPORTED_LANGUAGES:
+            href = f"{BASE_URL}/day/" if other == 'en' else f"{BASE_URL}/{other}/day/"
+            hreflang.append(f'  <link rel="alternate" hreflang="{other}" href="{href}">')
+        options = "\n".join(f'        <option value="{o}"{" selected" if o == lang else ""}>{LANGUAGE_NAMES.get(o, o)}</option>' for o in SUPPORTED_LANGUAGES)
+        blob = {"lang": lang, "rtl": lang in RTL_LANGUAGES, "root": root, "assets": assets, "url": canonical + ("?lang=en" if is_en else ""), "bands": poster_text(data, "LIVE_DAY_BANDS"),
+                "every": words['LIVE_DAY_EVERY'], "head": words['POSTER_HEAD'], "steps": [[words[f'POSTER_S{i}'], words[f'POSTER_S{i}B']] for i in (1, 2, 3)],
+                "get": words['POSTER_GET'], "map": words['POSTER_MAP'], "date": words['POSTER_DATE'], "months": words['POSTER_MONTHS'], "also": words['POSTER_ALSO'], "mon": words['POSTER_MON'], "fonts": fonts[lang]["fonts"]}
+        page = re.sub(r"\{\{T:([A-Z0-9_]+)\}\}", lambda m: data[m.group(1)], template)
+        for k, val in {"LANG": lang, "DIR": ' dir="rtl"' if lang in RTL_LANGUAGES else '', "HREFLANG": "\n".join(hreflang), "LANG_OPTIONS": options,
+                       "REDIRECT": redirect if is_en else "", "ROOT": root, "ASSETS": assets, "CANONICAL": canonical, "SHORT_URL": canonical.split("//")[1], "DIALS": dial_rows, "CHAT": chat.strip("'"),
+                       "HOURS": "<br>".join(f"{a:02d}:00\u2013{b:02d}:00 UTC" for a, b in hours),
+                       "OG_TITLE": esc(f"LQ8 Day: {words['LIVE_DAY_EVERY']}, {utc}"), "DESC": esc(data['POSTER_ABOUT']),
+                       "OG_IMAGE": f"{BASE_URL}/day/og/{lang}.jpg",
+                       "DATA": json.dumps(blob, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}.items():
+            page = page.replace("{{" + k + "}}", val)
+        out_dir = os.path.join(DOCS_DIR, "day") if is_en else os.path.join(DOCS_DIR, lang, "day")
+        os.makedirs(out_dir, exist_ok=True)
+        write_if_changed(os.path.join(out_dir, "index.html"), page)
+        if not os.path.exists(os.path.join(DOCS_DIR, "day", "og", f"{lang}.jpg")):
+            print(f"  ! docs/day/og/{lang}.jpg is missing: run tools/poster_shots.mjs")
+    print(f"✓ LQ8 Day poster pages: docs/day/ + {len(SUPPORTED_LANGUAGES) - 1} languages")
+
+
 def build_alias_redirects():
-    """docs/<alias>/index.html and docs/<alias>/live/index.html for LANGUAGE_ALIASES: pick the variant from the browser's
+    """docs/<alias>/index.html, docs/<alias>/live/ and docs/<alias>/day/ for LANGUAGE_ALIASES: pick the variant from the browser's
     languages (pt-BR / plain pt -> pt-br, any other pt-* -> pt-pt), keep ?query and #hash, noindex + canonical."""
     import html as htmlmod
     for alias, a in LANGUAGE_ALIASES.items():
         variants = a['variants']
-        for sub, depth in (("", "../"), ("live/", "../../")):
+        for sub, depth in (("", "../"), ("live/", "../../"), ("day/", "../../")):
             links = " - ".join(f'<a href="{depth}{v}/{sub}">{htmlmod.escape(LANGUAGE_NAMES[v])}</a>' for v in variants)
             target_rule = ("(tag === alias || tag === alias + '-br') ? 'pt-br' : 'pt-pt'" if alias == 'pt'
                            else repr(a['default']))
@@ -885,6 +982,7 @@ def main():
 
     # 7. The live map pages (docs/live/ + docs/<lang>/live/)
     build_live_pages()
+    build_day_pages()
 
     # 7b. The old language URLs (docs/pt/ ...) that now choose between two variants
     build_alias_redirects()

@@ -1241,6 +1241,7 @@
       document.body.removeChild(d);
       setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
     });
+    h('a', 'lqday-poster', str('POSTER_LINK', 'LQ8 Day poster'), c).href = '../day/';   // docs/day/, docs/<lang>/day/
     if (!on) {   // on the air it is always shown
       var f = h('button', 'lqday-fold', str('LIVE_DAY_FOLD', 'Show as a dot'), c);
       f.type = 'button';

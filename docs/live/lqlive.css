@@ -112,3 +112,4 @@
 .lqday-btn:hover, .lqday-btn:focus-visible, .lqday-fold:focus-visible { outline: 2px solid #F8FAFC; outline-offset: 1px; }
 .lqday-fold { display: block; margin: 9px auto 0; padding: 2px 6px; border: 0; background: transparent; color: #94A3B8; font: 400 12px 'Inter', system-ui, sans-serif;
   text-decoration: underline; cursor: pointer; }
+.lqday-poster { display: block; width: fit-content; margin: 10px auto 0; padding: 2px 6px; color: #38BDF8; font-size: 12.5px; }

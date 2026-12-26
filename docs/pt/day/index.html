@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LQ8 - Português</title>
+  <link rel="canonical" href="https://lq8.org/pt-br/day/">
+  <script>
+    (function () {
+      var alias = "pt", target = "pt-br";
+      var wanted = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < wanted.length; i++) {
+        var tag = String(wanted[i] || "").toLowerCase();
+        if (tag.split("-")[0] === alias) { target = (tag === alias || tag === alias + '-br') ? 'pt-br' : 'pt-pt'; break; }
+      }
+      try { var saved = localStorage.getItem("lq_user_lang"); if (saved === alias) localStorage.setItem("lq_user_lang", target); } catch (e) {}
+      location.replace("../../" + target + "/day/" + location.search + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="../../pt-br/day/">Português (Brasil)</a> - <a href="../../pt-pt/day/">Português (Portugal)</a></p>
+</body>
+</html>
