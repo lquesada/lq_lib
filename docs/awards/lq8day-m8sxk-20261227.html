@@ -726,6 +726,24 @@
         }
       }
     }
+
+    /* This diploma has one callsign and no contact data: everything larger, the date in the footer */
+    .header-block { grid-template-columns: 175px 1fr 175px; }
+    .logo-container { width: 172px; height: 172px; }
+    .top-badge { font-size: 17px; margin-bottom: 10px; }
+    .main-heading { font-size: 76px; }
+    .sub-heading { font-size: 26px; margin-top: 8px; }
+    .proclamation-text { font-size: 27px; line-height: 1.45; max-width: 900px; margin: 0 auto; }
+    .station-card { padding: 24px 20px; border-radius: 18px; }
+    .station-location { font-size: 25px; margin-bottom: 10px; }
+    .callsign-text { font-size: 112px; margin: 2px 0 8px; }
+    .footer-row { position: relative; padding-top: 12px; }
+    .gold-seal-vector { width: 100px; height: 100px; }
+    .seal-text-title { font-size: 18px; }
+    .seal-text-sub { font-size: 15px; }
+    .date-block { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+    .date-label { display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-primary); margin-bottom: 4px; }
+    .date-value { font-family: 'Rajdhani', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: 0.04em; color: #ffffff; }
   </style>
 </head>
 <body>
@@ -815,7 +833,7 @@
         </p>
 
         <!-- The operator -->
-        <section class="stations-showcase" style="grid-template-columns: minmax(0, 560px); justify-content: center;">
+        <section class="stations-showcase" style="grid-template-columns: minmax(0, 800px); justify-content: center;">
 
           <!-- M8SXK -->
           <div class="station-card">
@@ -827,26 +845,6 @@
           </div>
 
         </section>
-
-        <!-- Consolidated Telemetry Row -->
-        <div class="qso-telemetry-banner" style="grid-template-columns: repeat(4, 1fr);">
-          <div class="telemetry-item">
-            <span class="tel-label">Event</span>
-            <span class="tel-value gold">LQ8 Day</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="tel-label">Date</span>
-            <span class="tel-value gold">2026-12-27</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="tel-label">Digital Mode</span>
-            <span class="tel-value">LQ8</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="tel-label">Software</span>
-            <span class="tel-value">qFT8</span>
-          </div>
-        </div>
 
         <!-- Bottom Section: Grouped Footer, Medal & Website URLs -->
         <div class="bottom-section-wrap">
@@ -874,6 +872,12 @@
                 <span class="seal-text-title">Official Recognition</span>
                 <span class="seal-text-sub">For LQ8 Day</span>
               </div>
+            </div>
+
+            <!-- Centre: date of the diploma -->
+            <div class="date-block">
+              <span class="date-label">Date</span>
+              <span class="date-value">2026-12-27</span>
             </div>
 
             <!-- Right: Expedited By & Signature -->
