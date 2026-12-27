@@ -895,6 +895,17 @@
     cl = this.clusterPins(all, sc);
     pins = cl.leaders;
     var groups = this.placeTags(pins, obstacles, sc);
+    // LQ8-MAP-TAGS-NEAR-1227: a small group shows every station instead of "+N" where all their tags fit
+    for (var si = 0, tries = 0; si < cl.list.length && tries < 16; si++) {
+      if (cl.list[si].members.length > SPREAD_OFF.length + 1) continue;
+      tries++;
+      var res = this.spreadCluster(cl.list[si], pins, groups, obstacles, sc);
+      if (!res) continue;
+      pins = res.pins; groups = res.groups;
+      cl.list[si].members.forEach(function (m) { delete cl.hidden[m.key]; });
+      cl.list.splice(si--, 1);
+    }
+    cl.list.forEach(function (c, i) { c.id = i; });
     this.hiddenPins = cl.hidden;
     this.clusters = cl.list;
     this.markBoxes = obstacles.concat(groups.map(function (g0) { return g0.box; }), pins.map(function (p0) { return p0.box; }));
@@ -902,6 +913,39 @@
     for (var gi = 0; gi < groups.length; gi++) this.drawTags(groups[gi], sc);
     for (var ci = 0; ci < cl.list.length; ci++) this.drawBadge(cl.list[ci], sc);
     this.sweep();
+  };
+
+  // LQ8-MAP-TAGS-NEAR-1227 (user 12-27: tags and pins may move "a bit!", never far): 2 to 4 stations on top of each other
+  // stand side by side, each pin at most SPREAD_MAX (in units of a 14 x 21 pin) from its own point, west to east as they
+  // really are, each with its tag. Only when every tag fits and no tag shown before is lost; else null: the "+N" stays.
+  var SPREAD_MAX = 17, SPREAD_OFF = [[[-7.8, 0], [7.8, 0]], [[-15.6, 0], [0, 0], [15.6, 0]], [[-7.8, -11.5], [-7.8, 11.5], [7.8, -11.5], [7.8, 11.5]]];
+  LiveMap.prototype.spreadCluster = function (c, pins, groups, obstacles, sc) {
+    var ms = c.members.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0); });
+    var off = SPREAD_OFF[ms.length - 2], cx = 0, cy = 0, ok = true, prev = this.prevSpot;
+    ms.forEach(function (m) { cx += m.x / ms.length; cy += m.y / ms.length; });
+    var moved = ms.map(function (m, i) {
+      var x = cx + off[i][0] * sc, y = cy + off[i][1] * sc, q = {};
+      for (var f in m) q[f] = m[f];
+      if (Math.hypot(x - m.x, y - m.y) > SPREAD_MAX * sc) ok = false;
+      q.x = x; q.y = y; q.tx = m.x; q.ty = m.y; q.group = null;
+      // its tag goes to its own side first: the left ones left, the right ones right (upper ones a little higher)
+      q.pref = off[i][0] < 0 ? (off[i][1] < 0 ? [10, 1] : [1, 11]) : off[i][0] > 0 ? (off[i][1] < 0 ? [8, 0] : [0, 9]) : [];
+      q.box = box(x - 7 * sc, y - 20 * sc, 14 * sc, 21 * sc); q.head = { x: x, y: y - 13 * sc };
+      return q;
+    });
+    if (!ok) return null;
+    var rest = pins.filter(function (p) { return p !== c.lead; });
+    // a moved pin covers no other pin and no DXpedition
+    if (moved.some(function (q) {
+      return rest.some(function (p) { return overlaps(q.box, p.box); }) || obstacles.some(function (o) { return overlaps(q.box, o); });
+    })) return null;
+    var all = rest.concat(moved).sort(function (a, b) { return a.order - b.order; });
+    var got = this.placeTags(all, obstacles, sc), has = {};
+    got.forEach(function (g) { has[g.members[0].key] = 1; });
+    if (got.length && (!groups.length || got[0].compact === groups[0].compact) && moved.every(function (q) { return has[q.key]; }) && groups.every(function (g) { return has[g.members[0].key]; }))
+      return { pins: all, groups: got };
+    this.prevSpot = prev;
+    return null;
   };
 
   // The order stations are served in: those that had a tag / were a cluster's lead last time first (so nothing is
@@ -971,10 +1015,15 @@
     tagged.forEach(function (pn) { pn.w = tagWidth(pn.rows, compact, withBand) * sc * ts; pn.hh = tagHeight(pn.rows, compact) * sc * ts; });
     function spots(pn) {
       var x = pn.x, y = pn.y, w = pn.w, hh = pn.hh, hy = y - 13 * sc;
-      return [box(x + 8 * sc, hy - hh / 2, w, hh), box(x - 8 * sc - w, hy - hh / 2, w, hh),
-        box(x - w / 2, y - 22 * sc - hh, w, hh), box(x - w / 2, y + 3 * sc, w, hh),
-        box(x + 5 * sc, y - 20 * sc - hh, w, hh), box(x - 5 * sc - w, y - 20 * sc - hh, w, hh),
-        box(x + 5 * sc, y + 2 * sc, w, hh), box(x - 5 * sc - w, y + 2 * sc, w, hh)];
+      // the tag of a pin with a "+N" badge (drawn at its top right) starts right of the badge, not under it
+      var rx = pn.group ? 18 : 8, up = pn.group ? 34 : 22;
+      return [box(x + rx * sc, hy - hh / 2, w, hh), box(x - 8 * sc - w, hy - hh / 2, w, hh),
+        box(x - w / 2, y - up * sc - hh, w, hh), box(x - w / 2, y + 3 * sc, w, hh),
+        box(x + 5 * sc, y - (up - 2) * sc - hh, w, hh), box(x - 5 * sc - w, y - 20 * sc - hh, w, hh),
+        box(x + 5 * sc, y + 2 * sc, w, hh), box(x - 5 * sc - w, y + 2 * sc, w, hh),
+        // the same two sides, a little higher or lower (LQ8-MAP-TAGS-NEAR-1227)
+        box(x + rx * sc, hy - hh * 0.9, w, hh), box(x + rx * sc, hy - hh * 0.1, w, hh),
+        box(x - 8 * sc - w, hy - hh * 0.9, w, hh), box(x - 8 * sc - w, hy - hh * 0.1, w, hh)];
     }
     var order = tagged.slice().sort(function (a, b) {
       return (prev[b.key] ? 1 : 0) - (prev[a.key] ? 1 : 0) || a.order - b.order || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
@@ -982,6 +1031,7 @@
     for (var n = 0; n < order.length && placed.length < cap; n++) {
       var pn = order[n], sp = spots(pn), tryOrder = [], got = -1, k;
       if (prev[pn.key] && prev[pn.key].s >= 0) tryOrder.push(prev[pn.key].s);
+      if (pn.pref) tryOrder = pn.pref.slice();
       for (k = 0; k < sp.length; k++) if (tryOrder.indexOf(k) < 0) tryOrder.push(k);
       for (k = 0; k < tryOrder.length && got < 0; k++) if (clear(sp[tryOrder[k]], pn)) got = tryOrder[k];
       if (got >= 0) { placed.push({ box: sp[got], members: [pn], compact: compact, band: withBand }); next[pn.key] = { s: got }; }
@@ -1018,7 +1068,7 @@
     el('circle', { cx: 0, cy: -13, r: 2.3, fill: this.theme.pinStroke }, pin);
   };
 
-  function pinAt(pn) { return { lon: pn.it.lon, lat: pn.it.lat, k: pn.k, x: pn.x, y: pn.y }; }
+  function pinAt(pn) { return { lon: pn.it.lon, lat: pn.it.lat, k: pn.k, x: pn.tx === undefined ? pn.x : pn.tx, y: pn.ty === undefined ? pn.y : pn.ty }; }
   // One station's tag: the call over "LQ8 20m", or just the call when the map is crowded.
   LiveMap.prototype.drawTags = function (grp, sc) {
     var b = grp.box, mini = this.mini, pn = grp.members[0], it = pn.it, col = bandColor(it.band), co = grp.compact, ts = co ? 0.9 : 1;
