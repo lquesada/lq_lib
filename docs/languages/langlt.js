@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Pirmasis SOTA QSO naudojant LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Pirmasis POTA–POTA QSO naudojant LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Pirmoji DX ekspedicija naudojant LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Už LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Pirmoji QSO pileup stotis naudojant LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Pirmasis QSO pileup dalyvis naudojant LQ8",
     "MODAL_SHARE_TITLE": "Nuoroda nukopijuota į iškarpinę!",

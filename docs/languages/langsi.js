@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "LQ8 භාවිතයෙන් පළමු SOTA QSO",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 භාවිතයෙන් පළමු POTA-සිට-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 භාවිතයෙන් පළමු DX ගවේෂණය",
+    "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day සඳහා",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 භාවිතයෙන් පළමු QSO pileup ස්ථානය",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 භාවිතයෙන් පළමු QSO pileup සහභාගිවන්නා",
     "MODAL_SHARE_TITLE": "සබැඳිය පසුරු පුවරුවට පිටපත් විය!",

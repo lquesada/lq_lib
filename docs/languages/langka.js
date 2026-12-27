@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "პირველი SOTA QSO LQ8-ით",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "პირველი POTA-POTA QSO LQ8-ით",
     "COMMUNITY_FIRST_DXPEDITION_USING": "პირველი DX ექსპედიცია LQ8-ით",
+    "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day-ისთვის",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "პირველი pileup-ის სადგური LQ8-ით",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "პირველი pileup-ის მონაწილე LQ8-ით",
     "MODAL_SHARE_TITLE": "ბმული დაკოპირდა ბუფერში!",

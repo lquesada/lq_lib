@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "LQ8 ашигласан анхны SOTA QSO",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 ашигласан анхны POTA-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 ашигласан анхны DX экспедиц",
+    "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day-ийн төлөө",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 ашигласан анхны pileup QSO станц",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 ашигласан анхны pileup QSO оролцогч",
     "MODAL_SHARE_TITLE": "Холбоосыг санах ойд хуулсан!",

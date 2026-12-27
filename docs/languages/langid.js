@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "QSO SOTA pertama menggunakan LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "QSO POTA-ke-POTA pertama menggunakan LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "DXpedition pertama menggunakan LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Untuk LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Stasiun pileup QSO pertama menggunakan LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Peserta pileup QSO pertama menggunakan LQ8",
     "MODAL_SHARE_TITLE": "Tautan Disalin ke Papan Klip!",

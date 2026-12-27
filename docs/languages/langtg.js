@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Аввалин SOTA QSO бо LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Аввалин QSO-и POTA-POTA бо LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Аввалин DX-экспедитсия бо LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Барои LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Аввалин истгоҳи pileup-и QSO бо LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Аввалин иштирокчии pileup-и QSO бо LQ8",
     "MODAL_SHARE_TITLE": "Пайванд ба буфер нусхабардорӣ шуд!",

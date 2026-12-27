@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "LQ8 арқылы алғашқы SOTA QSO",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 арқылы алғашқы POTA-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 арқылы алғашқы DX-экспедиция",
+    "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day үшін",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 арқылы алғашқы pileup QSO станциясы",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 арқылы алғашқы pileup QSO қатысушысы",
     "MODAL_SHARE_TITLE": "Сілтеме алмасу буферіне көшірілді!",

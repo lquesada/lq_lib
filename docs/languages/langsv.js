@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Första SOTA-QSO med LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Första POTA-to-POTA-QSO med LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Första DXpeditionen med LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "För LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Första QSO-pileup-stationen med LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Första QSO-pileup-deltagaren med LQ8",
     "MODAL_SHARE_TITLE": "Länken har kopierats till urklipp!",

@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Першае SOTA QSO ў LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Першае QSO POTA-POTA у LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Першая DX-экспедыцыя ў LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "За LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Першая станцыя з пайлапам QSO ў LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Першы ўдзельнік пайлапу QSO ў LQ8",
     "MODAL_SHARE_TITLE": "Спасылка скапіравана ў буфер абмену!",

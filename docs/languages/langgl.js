@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Primeiro QSO SOTA usando LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Primeiro QSO POTA a POTA usando LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Primeira DXpedición usando LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Polo LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Primeira estación de pileup QSO usando LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Primeiro participante nun pileup QSO usando LQ8",
     "MODAL_SHARE_TITLE": "Ligazón copiada ao portapapeis!",

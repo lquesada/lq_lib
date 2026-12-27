@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Први SOTA QSO у LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Први POTA-са-POTA QSO у LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Прва DX експедиција у LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "За LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Прва станица са QSO пајлапом у LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Први учесник QSO пајлапа у LQ8",
     "MODAL_SHARE_TITLE": "Линк је копиран у клипборд!",

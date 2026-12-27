@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "QSO SOTA akọkọ nipa lilo LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "QSO POTA-sí-POTA akọkọ nipa lilo LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "DXpedition àkọ́kọ́ tí ó lo LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Fún LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Ibudo pileup QSO akọkọ nipa lilo LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Olùkópa pileup QSO akọkọ nipa lilo LQ8",
     "MODAL_SHARE_TITLE": "A daakọ ọna asopọ si Agekuru!",

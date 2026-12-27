@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "QSO SOTA pisanan nggunakake LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "QSO POTA-menyang-POTA pisanan nggunakake LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "DXpedition pisanan nganggo LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Kanggo LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Stasiun pileup QSO pisanan nggunakake LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Peserta pileup QSO pisanan nggunakake LQ8",
     "MODAL_SHARE_TITLE": "Link Disalin menyang Clipboard!",

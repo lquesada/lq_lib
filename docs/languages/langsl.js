@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Prvi SOTA QSO v LQ8",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Prvi QSO POTA-POTA v LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Prva DX odprava v LQ8",
+    "COMMUNITY_FOR_LQ8_DAY": "Za LQ8 Day",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Prva postaja s pileupom QSO v LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Prvi udeleženec pileupa QSO v LQ8",
     "MODAL_SHARE_TITLE": "Povezava kopirana v odložišče!",

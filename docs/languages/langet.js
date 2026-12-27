@@ -267,6 +267,7 @@ const langData = {
     "COMMUNITY_FIRST_SOTA_QSO_USING": "Esimene SOTA QSO LQ8-ga",
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Esimene POTA–POTA QSO LQ8-ga",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Esimene DX-ekspeditsioon LQ8-ga",
+    "COMMUNITY_FOR_LQ8_DAY": "LQ8 Dayi eest",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Esimene QSO pileup'i jaam LQ8-ga",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Esimene QSO pileup'i osaleja LQ8-ga",
     "MODAL_SHARE_TITLE": "Link kopeeriti lõikelauale!",
