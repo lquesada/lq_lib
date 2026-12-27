@@ -214,6 +214,7 @@
   function tagHeight(rows, compact) { return compact ? COMPACT_H : TAG_H + (rows.length - 1) * ROW_H; }
   // the tag's size: 1 = normal, never under 0.7; the one-line kind of a crowded map starts at 0.9
   function tagScale(compact, shrink) { return Math.max(0.7, (compact ? 0.9 : 1) * (shrink || 1)); }
+  var TAG_SIZES = [1, 0.9, 0.8, 0.7];
   function stationKey(it) { return it.call + '@' + it.lon.toFixed(4) + ',' + it.lat.toFixed(4); }
   function box(l, t, w, hh) { return { l: l, t: t, r: l + w, b: t + hh }; }
   function overlaps(a, b, pad) { pad = pad || 0; return a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad; }
@@ -891,8 +892,8 @@
     // pins left get a tag where one fits, in a fixed order, and a tag that was shown stays where it was
     // two passes: the first only settles which pins lead and which tags were shown (the order the second pass serves
     // them in), so drawing the same stations again gives the same picture
-    // LQ8-MAP-TAGS-SMALLER-1227: tags up to 30 % smaller, only when that shows more stations; zoomed in, where all fit at
-    // full size, they are full size again
+    // LQ8-MAP-TAGS-SMALLER-1227: single tags up to 30 % smaller, only where that shows more stations; zoomed in, where all
+    // fit at full size, they are full size again
     var all = pins, self = this, prev0 = this.prevSpot, lead0s = this.prevLead;
     function layout(shrink) {
       self.tagShrink = shrink; self.prevSpot = prev0; self.prevLead = lead0s;
@@ -917,7 +918,7 @@
       return { cl: cl, pins: pins, groups: groups };
     }
     function fresh() { all.forEach(function (q) { q.group = null; q.box = box(q.x - 7 * sc, q.y - 20 * sc, 14 * sc, 21 * sc); }); }
-    var sizes = [1, 0.9, 0.8, 0.7], best = 0, L = layout(1), most = L.groups.length;
+    var sizes = TAG_SIZES, best = 0, L = layout(1), most = L.groups.length;
     if (!this.mini || most < 6) for (var zi = 1; zi < sizes.length && most < stations.length; zi++) {
       var L2 = layout(sizes[zi]);
       if (L2.groups.length > most) { best = zi; most = L2.groups.length; L = L2; }
@@ -1017,7 +1018,7 @@
   // or tapping the pin shows the call. With many stations the tags are the compact one-line kind (call only).
   LiveMap.prototype.placeTags = function (pins, obstacles, sc) {
     var W = this.W, H = this.H, M = 3, PAD = 1.5 * sc, prev = this.prevSpot || {}, next = {};
-    var placed = [], panels = this.panelBoxes(), cap = this.mini ? 6 : 1e9;
+    var self = this, placed = [], panels = this.panelBoxes(), cap = this.mini ? 6 : 1e9;
     function inView(b) { return b.l >= M && b.t >= M && b.r <= W - M && b.b <= H - M; }
     function clear(b, self) {
       if (!inView(b)) return false;
@@ -1031,7 +1032,21 @@
     // busy and zoomed out: the call only; busy but zoomed in: the call and the band on one line; few: the two-line tag
     var compact = tagged.length > 40, withBand = compact && this.st.zoom >= 2.5, ts = tagScale(compact, this.tagShrink);
     this.compactTags = compact;
-    tagged.forEach(function (pn) { pn.w = tagWidth(pn.rows, compact, withBand) * sc * ts; pn.hh = tagHeight(pn.rows, compact) * sc * ts; });
+    function size(pn, k) { pn.w = tagWidth(pn.rows, compact, withBand) * sc * k; pn.hh = tagHeight(pn.rows, compact) * sc * k; }
+    tagged.forEach(function (pn) { size(pn, ts); });
+    // a little further out, in steps of 7 up to 21 (about 30 px) from the pin, 16 directions; a thin line ties the tag to its pin
+    var roomy = tagged.length <= 60 && !this.mini;
+    var NEAR = 12;   // the first spots of spots(): right beside the pin
+    function far(pn) {
+      var out = [], w = pn.w, hh = pn.hh, cx = pn.x, cy = pn.y - 10 * sc, px = 8 * sc, py = 12 * sc;
+      for (var d = 7; d <= 21; d += 7) for (var a = 0; a < 16; a++) {
+        var ux = Math.sin(a * Math.PI / 8), uy = -Math.cos(a * Math.PI / 8);
+        // centre of the tag: along the direction until it leaves the pin's box, then d further
+        var hw = px + w / 2, hv = py + hh / 2, t = Math.min(Math.abs(ux) < 0.01 ? 1e9 : hw / Math.abs(ux), Math.abs(uy) < 0.01 ? 1e9 : hv / Math.abs(uy));
+        out.push(box(cx + ux * (t + d * sc) - w / 2, cy + uy * (t + d * sc) - hh / 2, w, hh));
+      }
+      return out;
+    }
     function spots(pn) {
       var x = pn.x, y = pn.y, w = pn.w, hh = pn.hh, hy = y - 13 * sc;
       // the tag of a pin with a "+N" badge (drawn at its top right) starts right of the badge, not under it
@@ -1042,7 +1057,7 @@
         box(x + 5 * sc, y + 2 * sc, w, hh), box(x - 5 * sc - w, y + 2 * sc, w, hh),
         // the same two sides, a little higher or lower (LQ8-MAP-TAGS-NEAR-1227)
         box(x + rx * sc, hy - hh * 0.9, w, hh), box(x + rx * sc, hy - hh * 0.1, w, hh),
-        box(x - 8 * sc - w, hy - hh * 0.9, w, hh), box(x - 8 * sc - w, hy - hh * 0.1, w, hh)];
+        box(x - 8 * sc - w, hy - hh * 0.9, w, hh), box(x - 8 * sc - w, hy - hh * 0.1, w, hh)].concat(roomy ? far(pn) : []);
     }
     var order = tagged.slice().sort(function (a, b) {
       return (prev[b.key] ? 1 : 0) - (prev[a.key] ? 1 : 0) || a.order - b.order || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
@@ -1053,8 +1068,24 @@
       if (pn.pref) tryOrder = pn.pref.slice();
       for (k = 0; k < sp.length; k++) if (tryOrder.indexOf(k) < 0) tryOrder.push(k);
       for (k = 0; k < tryOrder.length && got < 0; k++) if (clear(sp[tryOrder[k]], pn)) got = tryOrder[k];
-      if (got >= 0) { placed.push({ box: sp[got], members: [pn], compact: compact, band: withBand }); next[pn.key] = { s: got }; }
+      if (got >= 0) { placed.push({ box: sp[got], members: [pn], compact: compact, band: withBand, ts: ts }); next[pn.key] = { s: got }; }
     }
+    // user 12-27: only the tags in a tight spot stay small; every other one grows back as far as it fits, where it stands
+    // or beside its pin
+    if (this.tagShrink < 1) placed.slice().forEach(function (g) {
+      var pn = g.members[0], cur = placed.indexOf(g), s0 = next[pn.key].s;
+      placed.splice(cur, 1);
+      for (var z = 0; z < TAG_SIZES.length && TAG_SIZES[z] > self.tagShrink; z++) {
+        var k = tagScale(compact, TAG_SIZES[z]), sp, at = -1;
+        if (k <= ts) break;
+        size(pn, k); sp = spots(pn);
+        if (clear(sp[s0], pn)) at = s0;
+        else for (var i = 0; i < NEAR && at < 0; i++) if (clear(sp[i], pn)) at = i;   // never further out just to be bigger
+        if (at >= 0) { g.box = sp[at]; g.ts = k; break; }
+      }
+      size(pn, g.ts);
+      placed.splice(cur, 0, g);
+    });
     this.prevSpot = next;
     return placed;
   };
@@ -1090,9 +1121,19 @@
   function pinAt(pn) { return { lon: pn.it.lon, lat: pn.it.lat, k: pn.k, x: pn.tx === undefined ? pn.x : pn.tx, y: pn.ty === undefined ? pn.y : pn.ty }; }
   // One station's tag: the call over "LQ8 20m", or just the call when the map is crowded.
   LiveMap.prototype.drawTags = function (grp, sc) {
-    var b = grp.box, mini = this.mini, pn = grp.members[0], it = pn.it, col = bandColor(it.band), co = grp.compact, ts = tagScale(co, this.tagShrink);
-    var tw = pn.w / sc / ts, h0 = tagHeight(pn.rows, co);
+    var b = grp.box, mini = this.mini, pn = grp.members[0], it = pn.it, col = bandColor(it.band), co = grp.compact, ts = grp.ts;
+    var tw = (b.r - b.l) / sc / ts, h0 = tagHeight(pn.rows, co);
     var g = this.keyed(this.gTag, 't' + pn.key, { transform: 'translate(' + b.l.toFixed(1) + ',' + b.t.toFixed(1) + ') scale(' + (sc * ts).toFixed(3) + ')' }, pinAt(pn));
+    // a thin line from the pin's edge to a tag that does not stand right beside it
+    var pb = box(pn.x - 7 * sc, pn.y - 20 * sc, 14 * sc, 21 * sc);
+    if (Math.max(pb.l - b.r, b.l - pb.r, pb.t - b.b, b.t - pb.b) > 5 * sc) {
+      var q = sc * ts, hx = (pn.x - b.l) / q, hy = (pn.y - 13 * sc - b.t) / q, tipY = (pn.y - b.t) / q;
+      var ex = Math.max(3, Math.min(tw - 3, hx)), ey = Math.max(2, Math.min(h0 - 2, hy)), sx = hx, sy = tipY;
+      if (ey < tipY) { var dd = Math.hypot(ex - hx, ey - hy) || 1; sx = hx + (ex - hx) / dd * 7.5 / ts; sy = hy + (ey - hy) / dd * 7.5 / ts; }
+      var dl = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ',' + ey.toFixed(1);
+      el('path', { d: dl, stroke: this.theme.tagStroke, 'stroke-width': 3, 'class': 'lqmap-leader' }, g);
+      el('path', { d: dl, stroke: col, 'stroke-width': 1.5, 'class': 'lqmap-leader' }, g);
+    }
     var t = el('g', { 'class': 'lqmap-mark', 'data-kind': 'st', 'data-idx': this.items.indexOf(it), tabindex: mini ? -1 : 0 }, g);
     el('rect', { x: 0, y: 0, width: tw, height: h0, rx: 4, fill: col, stroke: this.theme.tagStroke, 'stroke-width': 1 }, t);
     var tc = el('text', { x: tw / 2, y: co ? 11.5 : 11.5, 'text-anchor': 'middle', fill: textOn(col), 'class': 'lqmap-label', direction: 'ltr' }, t);
