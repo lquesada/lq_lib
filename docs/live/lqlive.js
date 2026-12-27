@@ -212,6 +212,8 @@
     return 10 + w;
   }
   function tagHeight(rows, compact) { return compact ? COMPACT_H : TAG_H + (rows.length - 1) * ROW_H; }
+  // the tag's size: 1 = normal, never under 0.7; the one-line kind of a crowded map starts at 0.9
+  function tagScale(compact, shrink) { return Math.max(0.7, (compact ? 0.9 : 1) * (shrink || 1)); }
   function stationKey(it) { return it.call + '@' + it.lon.toFixed(4) + ',' + it.lat.toFixed(4); }
   function box(l, t, w, hh) { return { l: l, t: t, r: l + w, b: t + hh }; }
   function overlaps(a, b, pad) { pad = pad || 0; return a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad; }
@@ -889,23 +891,40 @@
     // pins left get a tag where one fits, in a fixed order, and a tag that was shown stays where it was
     // two passes: the first only settles which pins lead and which tags were shown (the order the second pass serves
     // them in), so drawing the same stations again gives the same picture
-    var all = pins, cl = this.clusterPins(all, sc);
-    this.placeTags(cl.leaders, obstacles, sc);
-    all.forEach(function (q) { q.group = null; q.box = box(q.x - 7 * sc, q.y - 20 * sc, 14 * sc, 21 * sc); });
-    cl = this.clusterPins(all, sc);
-    pins = cl.leaders;
-    var groups = this.placeTags(pins, obstacles, sc);
-    // LQ8-MAP-TAGS-NEAR-1227: a small group shows every station instead of "+N" where all their tags fit
-    for (var si = 0, tries = 0; si < cl.list.length && tries < 16; si++) {
-      if (cl.list[si].members.length > SPREAD_OFF.length + 1) continue;
-      tries++;
-      var res = this.spreadCluster(cl.list[si], pins, groups, obstacles, sc);
-      if (!res) continue;
-      pins = res.pins; groups = res.groups;
-      cl.list[si].members.forEach(function (m) { delete cl.hidden[m.key]; });
-      cl.list.splice(si--, 1);
+    // LQ8-MAP-TAGS-SMALLER-1227: tags up to 30 % smaller, only when that shows more stations; zoomed in, where all fit at
+    // full size, they are full size again
+    var all = pins, self = this, prev0 = this.prevSpot, lead0s = this.prevLead;
+    function layout(shrink) {
+      self.tagShrink = shrink; self.prevSpot = prev0; self.prevLead = lead0s;
+      fresh();
+      var cl = self.clusterPins(all, sc);
+      self.placeTags(cl.leaders, obstacles, sc);
+      fresh();
+      cl = self.clusterPins(all, sc);
+      var pins = cl.leaders;
+      var groups = self.placeTags(pins, obstacles, sc);
+      // LQ8-MAP-TAGS-NEAR-1227: a small group shows every station instead of "+N" where all their tags fit
+      for (var si = 0, tries = 0; si < cl.list.length && tries < 16; si++) {
+        if (cl.list[si].members.length > SPREAD_OFF.length + 1) continue;
+        tries++;
+        var res = self.spreadCluster(cl.list[si], pins, groups, obstacles, sc);
+        if (!res) continue;
+        pins = res.pins; groups = res.groups;
+        cl.list[si].members.forEach(function (m) { delete cl.hidden[m.key]; });
+        cl.list.splice(si--, 1);
+      }
+      cl.list.forEach(function (c, i) { c.id = i; });
+      return { cl: cl, pins: pins, groups: groups };
     }
-    cl.list.forEach(function (c, i) { c.id = i; });
+    function fresh() { all.forEach(function (q) { q.group = null; q.box = box(q.x - 7 * sc, q.y - 20 * sc, 14 * sc, 21 * sc); }); }
+    var sizes = [1, 0.9, 0.8, 0.7], best = 0, L = layout(1), most = L.groups.length;
+    if (!this.mini || most < 6) for (var zi = 1; zi < sizes.length && most < stations.length; zi++) {
+      var L2 = layout(sizes[zi]);
+      if (L2.groups.length > most) { best = zi; most = L2.groups.length; L = L2; }
+    }
+    if (this.tagShrink !== sizes[best]) L = layout(sizes[best]);
+    var cl = L.cl, groups = L.groups;
+    pins = L.pins;
     this.hiddenPins = cl.hidden;
     this.clusters = cl.list;
     this.markBoxes = obstacles.concat(groups.map(function (g0) { return g0.box; }), pins.map(function (p0) { return p0.box; }));
@@ -1010,7 +1029,7 @@
     }
     var tagged = pins.filter(function (pn) { return pn.x >= 0 && pn.x <= W && pn.y - 10 * sc >= 0 && pn.y <= H; });
     // busy and zoomed out: the call only; busy but zoomed in: the call and the band on one line; few: the two-line tag
-    var compact = tagged.length > 40, withBand = compact && this.st.zoom >= 2.5, ts = compact ? 0.9 : 1;
+    var compact = tagged.length > 40, withBand = compact && this.st.zoom >= 2.5, ts = tagScale(compact, this.tagShrink);
     this.compactTags = compact;
     tagged.forEach(function (pn) { pn.w = tagWidth(pn.rows, compact, withBand) * sc * ts; pn.hh = tagHeight(pn.rows, compact) * sc * ts; });
     function spots(pn) {
@@ -1071,7 +1090,7 @@
   function pinAt(pn) { return { lon: pn.it.lon, lat: pn.it.lat, k: pn.k, x: pn.tx === undefined ? pn.x : pn.tx, y: pn.ty === undefined ? pn.y : pn.ty }; }
   // One station's tag: the call over "LQ8 20m", or just the call when the map is crowded.
   LiveMap.prototype.drawTags = function (grp, sc) {
-    var b = grp.box, mini = this.mini, pn = grp.members[0], it = pn.it, col = bandColor(it.band), co = grp.compact, ts = co ? 0.9 : 1;
+    var b = grp.box, mini = this.mini, pn = grp.members[0], it = pn.it, col = bandColor(it.band), co = grp.compact, ts = tagScale(co, this.tagShrink);
     var tw = pn.w / sc / ts, h0 = tagHeight(pn.rows, co);
     var g = this.keyed(this.gTag, 't' + pn.key, { transform: 'translate(' + b.l.toFixed(1) + ',' + b.t.toFixed(1) + ') scale(' + (sc * ts).toFixed(3) + ')' }, pinAt(pn));
     var t = el('g', { 'class': 'lqmap-mark', 'data-kind': 'st', 'data-idx': this.items.indexOf(it), tabindex: mini ? -1 : 0 }, g);
