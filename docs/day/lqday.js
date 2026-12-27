@@ -24,8 +24,11 @@
     return (d ? d + ' d ' : '') + n2(Math.floor(sec / 3600) % 24) + ':' + n2(Math.floor(sec / 60) % 60) + ':' + n2(sec % 60);
   }
   // A viewer's clock that is wrong by a minute or more is corrected with the time of the site's own answer (its Date header).
-  function lqDaySkew(dateHeader, localMs) {
-    var d = Date.parse(dateHeader || '') - localMs;
+  function lqDaySkew(dateHeader, localMs, feedMs) {
+    var d = Date.parse(dateHeader || '') - localMs, f = feedMs ? feedMs - localMs : NaN;
+    // a reply out of a cache carries an old Date: the stations' feed is written anew every 30 seconds, so where it is
+    // there it must agree, and a clock that agrees with the feed is right whatever the header says
+    if (f === f && (f > -90000 && f < 30000 || Math.abs(f - d) >= 90000)) return 0;
     return Math.abs(d) >= 60000 ? d : 0;   // no header: NaN, no correction
   }
   // ... until that clock is put right while the page is open: it then jumps by just that much between two ticks

@@ -95,6 +95,16 @@ test('a wrong clock is corrected from the site’s Date header, a small error is
   assert.strictEqual(L.lqDaySkewKeep(-H, real, real + 8 * H), -H);   // the tab slept: still wrong
   assert.strictEqual(L.lqDaySkewKeep(0, real, real + 1000), 0);
 });
+test('an old Date header out of a cache does not spoil a right clock (M8SXK, 27 December 2026, 15:56 UTC)', () => {
+  const now = at('2026-12-27T15:56:13Z'), old = new Date(at('2026-12-27T14:19:47Z')).toUTCString();
+  assert.strictEqual(L.lqDayClock(L.lqDay(now + L.lqDaySkew(old, now, now - 20000))), L.lqDayClock(L.lqDay(now)));
+  // a clock one hour fast: header and feed agree, corrected; the header old as well: nothing is made up
+  const hdr = new Date(now).toUTCString();
+  assert(Math.abs(L.lqDaySkew(hdr, now + H, now - 20000) + H) < 2000);
+  assert.strictEqual(L.lqDaySkew(old, now + H, now - 20000), 0);
+  for (const w of [-120000, 120000, 180000]) assert(Math.abs(L.lqDaySkew(hdr, now + w, now - 20000) + w) < 2000);
+  assert(Math.abs(L.lqDaySkew(hdr, now + H, 0) + H) < 2000);   // the feed is away: the header alone
+});
 test('the calendar file', () => {
   const f = L.lqDayIcs(at('2026-12-27T12:30:00Z'), 'Bänder; absprechen, Telegram グループ: https://t.me/lq8mode ' + 'グ'.repeat(60));
   assert(f.endsWith('END:VCALENDAR\r\n') && !/[^\r]\n/.test(f));

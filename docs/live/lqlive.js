@@ -317,8 +317,11 @@
     return (d ? d + ' d ' : '') + n2(Math.floor(sec / 3600) % 24) + ':' + n2(Math.floor(sec / 60) % 60) + ':' + n2(sec % 60);
   }
   // A viewer's clock that is wrong by a minute or more is corrected with the time of the site's own answer (its Date header).
-  function lqDaySkew(dateHeader, localMs) {
-    var d = Date.parse(dateHeader || '') - localMs;
+  function lqDaySkew(dateHeader, localMs, feedMs) {
+    var d = Date.parse(dateHeader || '') - localMs, f = feedMs ? feedMs - localMs : NaN;
+    // a reply out of a cache carries an old Date: the stations' feed is written anew every 30 seconds, so where it is
+    // there it must agree, and a clock that agrees with the feed is right whatever the header says
+    if (f === f && (f > -90000 && f < 30000 || Math.abs(f - d) >= 90000)) return 0;
     return Math.abs(d) >= 60000 ? d : 0;   // no header: NaN, no correction
   }
   // ... until that clock is put right while the page is open: it then jumps by just that much between two ticks
@@ -1572,7 +1575,9 @@
       return r.json();
     })).then(function (j) {
       if (!j) throw new Error('no data');
-      self.raw = j; self.failed = false; self.update();
+      self.raw = j; self.failed = false;
+      if (typeof j.updated_ms === 'number') { self.feedAhead = j.updated_ms - Date.now(); self.setDayOff(); }
+      self.update();
       self.unhold();
     }).catch(function () {
       self.failed = true; self.update();
@@ -1583,11 +1588,16 @@
     if (this.holdTimer) { clearTimeout(this.holdTimer); this.holdTimer = 0; }
     document.documentElement.classList.remove('lqhold');
   };
+  // LQ8 Day's clock on a device whose own clock is wrong: the server's Date header, but only where the feed agrees
+  Page.prototype.setDayOff = function () {
+    var q = this.dayHdr;
+    this.map.dayOff = q ? lqDaySkew(q.date, q.at, this.feedAhead === undefined ? 0 : q.at + this.feedAhead) : 0;
+  };
   Page.prototype.loadDx = function () {
     var self = this, url;
     try { url = new URL('dxpeditions.json', SCRIPT_SRC || location.href).href; } catch (e) { return; }
-    fetch(url, { cache: 'no-cache' }).then(function (r) {
-      if (r.ok) self.map.dayOff = lqDaySkew(r.headers.get('date'), Date.now());
+    fetch(url, { cache: 'no-store' }).then(function (r) {   // no-store: its Date header is the server's time now
+      if (r.ok) { self.dayHdr = { date: r.headers.get('date'), at: Date.now() }; self.setDayOff(); }
       return r.ok ? r.json() : null;
     }).then(function (j) {
       self.dxRaw = j && Array.isArray(j.dxpeditions) ? j.dxpeditions.filter(validDx) : [];
