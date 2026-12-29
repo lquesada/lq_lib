@@ -6,8 +6,7 @@
       "name": "Mariana Islands",
       "lat": 15.5,
       "lon": 145.0,
-      "start": "2026-12-30",
-      "time": "12:00",
+      "start": "2026-12-29",
       "end": "2026-12-30",
       "bands": "20 m"
     }
