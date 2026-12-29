@@ -87,7 +87,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
     h1 {
       font-family: 'Outfit', 'Inter', sans-serif;
-      font-size: 49px;
+      font-size: 43px;
       font-weight: 800;
       line-height: 1.18;
       letter-spacing: -0.03em;
