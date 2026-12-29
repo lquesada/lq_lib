@@ -1822,7 +1822,7 @@
         </div>
 
         <div class="section-header">
-          <h2 data-i18n="SECTION_OPERATION_TITLE">Operation &amp; Ecosystem</h2>
+          <h2 data-i18n="SECTION_OPERATION_TITLE">Operation</h2>
           <p data-i18n="SECTION_OPERATION_SUBTITLE">Get on the air with native mobile software, dedicated band plans, and electronic logging.</p>
         </div>
 
@@ -1926,9 +1926,7 @@
                 </tr>
               </tbody>
             </table>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; padding: 0 14px 14px 14px; line-height: 1.5;" data-i18n="FREQUENCIES_FUTURE_BANDS_NOTE">
-              <em>Note:</em> Additional allocations (including 80m, 160m, 60m, and VHF/UHF bands) will be officially assigned in upcoming phases as coordinated with international band plans.
-            </p>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; padding: 0 14px 14px 14px; line-height: 1.5;" data-i18n="FREQUENCIES_FUTURE_BANDS_NOTE"><em>Note:</em> LQ8 is currently active in limited experimental mode only on 40m, 30m, 20m, 17m, 15m, 12m, and 10m.</p>
           </div>
         </div>
 
@@ -1949,7 +1947,7 @@
                   <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;" data-i18n="ADIF_CALLOUT_TITLE">
                     Logging and Submitting LQ8 QSOs: Practical Guidelines
                   </h4>
-                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">In ADIF files, LQ8 belongs under <code>MODE = MFSK</code> with <code>SUBMODE = LQ8</code>, the same way as FT4, JS8 and Q65. Until LQ8 is in the official list, some services need it differently: <strong>LoTW</strong> and <strong>QRZ.com</strong> take <code>MODE = DATA</code> with <code>SUBMODE = LQ8</code>, while <strong>POTA</strong> and <strong>eQSL</strong> take <code>MODE = MFSK</code> without a submode. qFT8 writes the right form for each of them by itself. Once LQ8 is approved, it will be MFSK with LQ8 everywhere. Records already uploaded remain valid, and nothing has to be sent again.</p>
+                  <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;" data-i18n="ADIF_CALLOUT_P1">In ADIF files, LQ8 belongs under <code>MODE = MFSK</code> with <code>SUBMODE = LQ8</code>, the same way as FT4, JS8 and Q65. Until LQ8 is in the official list, some services need it differently: <strong>LoTW</strong> and <strong>QRZ.com</strong> take <code>MODE = DATA</code> with <code>SUBMODE = LQ8</code>, while <strong>POTA</strong> and <strong>eQSL</strong> take <code>MODE = MFSK</code> without a submode. qFT8 writes the right form for each of them by itself. Records already uploaded remain valid, and nothing has to be sent again.</p>
                   <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;" data-i18n="ADIF_CALLOUT_P2">LQ8 is not in the official ADIF list yet. <a href="https://groups.io/g/adifdev/topic/122945330" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">A proposal</a> has been made to the ADIF Developers Group.</p>
                 </div>
               </div>
@@ -2183,8 +2181,7 @@
     <section id="roadmap" class="section">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="ROADMAP_TITLE">Strategic Roadmap &amp; Ecosystem Milestones</h2>
-          <p data-i18n="ROADMAP_SUBTITLE">Our clear trajectory toward global amateur radio standardization, multi-platform applications, reverse beacon reporting, and electronic logbook integration.</p>
+          <h2 data-i18n="ROADMAP_TITLE">Roadmap</h2>
         </div>
 
         <div class="roadmap-list">
@@ -2207,28 +2204,18 @@
           </div>
 
           <div class="roadmap-item">
-            <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
-            <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P3_TITLE">Phase 3: Adoption by Wide Applications &amp; Spotting Networks</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">Future Roadmap</span></h4>
-              <p data-i18n="ROADMAP_P3_TEXT">
-                Adoption by wide applications such as <strong>WSJT-X</strong>, <strong>JTDX</strong>, <strong>N1MM+</strong>, <strong>Ham Radio Deluxe</strong>, and <strong>Log4OM</strong>, as well as live reporting through the <strong>PSKReporter service</strong>, <strong>Reverse Beacon Network (RBN)</strong>, and <strong>HamSpots</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="roadmap-item">
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P4_TITLE">Phase 4: Formal ADIF Standardization &amp; Dedicated Logging Ecosystem</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">In Progress</span></h4>
-              <p data-i18n="ROADMAP_P4_TEXT"><a href="https://groups.io/g/adifdev/topic/122945330" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">A proposal</a> has been made to the <strong>ADIF Developers Group</strong>, to add <code>LQ8</code> to the official <strong>Amateur Data Interchange Format (ADIF)</strong> list as a submode of <code>MFSK</code>. The aim: LQ8 can be selected directly in logging software and is accepted in the same form by <strong>QRZ.com</strong>, <strong>LoTW / TQSL</strong>, <strong>eQSL.cc</strong>, and <strong>Club Log</strong>.</p>
+              <h4><span data-i18n="ROADMAP_P3_TITLE">Phase 3: Formal ADIF Standardization</span> <span class="pill pill-amber" data-i18n="ROADMAP_P3_STATUS">In Progress</span></h4>
+              <p data-i18n="ROADMAP_P3_TEXT"><a href="https://groups.io/g/adifdev/topic/122945330" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">A proposal</a> has been made to the <strong>ADIF Developers Group</strong>, to add <code>LQ8</code> to the official <strong>Amateur Data Interchange Format (ADIF)</strong> list as a submode of <code>MFSK</code>.</p>
             </div>
           </div>
 
           <div class="roadmap-item">
             <div class="roadmap-status-icon status-upcoming"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5"/><path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5"/></svg></div>
             <div class="roadmap-content">
-              <h4><span data-i18n="ROADMAP_P5_TITLE">Phase 5: Additional Band Allocations</span> <span class="pill pill-amber" data-i18n="ROADMAP_P5_STATUS">Future Roadmap</span></h4>
-              <p data-i18n="ROADMAP_P5_TEXT">Following broad operational adoption of the LQ family (LQ8, LQ4, LQ2, LQ16), coordinated expansion beyond the current limited experimental allocations to additional amateur bands, including 160m, 80m, and 60m as well as VHF/UHF, in line with international band plans.</p>
+              <h4><span data-i18n="ROADMAP_P4_TITLE">Phase 4: Additional Band Allocations</span> <span class="pill pill-amber" data-i18n="ROADMAP_P4_STATUS">Future Roadmap</span></h4>
+              <p data-i18n="ROADMAP_P4_TEXT">Following broad operational adoption of the LQ family (LQ8, LQ4, LQ2, LQ16), coordinated expansion beyond the current limited experimental allocations to additional amateur bands, including 160m, 80m, and 60m as well as VHF/UHF, in line with international band plans.</p>
             </div>
           </div>
         </div>
@@ -2439,7 +2426,6 @@
       <div class="container">
         <div class="section-header">
           <h2 data-i18n="COMMUNITY_TITLE">Community Support, Clubs &amp; DXpeditions</h2>
-          <p data-i18n="COMMUNITY_SUBTITLE">Recognized and supported by amateur radio clubs, DXpeditions, awards programs, and operators worldwide.</p>
         </div>
         <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 36px 32px; margin-bottom: 24px;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 32px;" class="community-cards-grid">
@@ -2459,9 +2445,6 @@
                 </div>
                 <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin: 0;" data-i18n="COMMUNITY_CLUBS_TITLE">Clubs &amp; Organizations</h4>
               </div>
-              <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 16px 0;" data-i18n="COMMUNITY_CLUBS_DESC">
-                Radio clubs, contesting groups, and emergency communications teams experimenting with and adopting LQ digital modes.
-              </p>
               <!-- Clubs Directory List -->
               <div style="margin-top: auto; background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(56, 189, 248, 0.25); border-radius: var(--radius-sm); padding: 14px 16px;">
                 <ul id="community-clubs-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.88rem;">
@@ -2620,7 +2603,7 @@
         </div>
 
         <div class="footer-col">
-          <h5 data-i18n="FOOTER_ECOSYSTEM_TITLE">Ecosystem & Software</h5>
+          <h5 data-i18n="FOOTER_ECOSYSTEM_TITLE">Software</h5>
           <ul>
             <li><a href="https://qft8.com" target="_blank" data-i18n="FOOTER_LINK_QFT8">qFT8</a></li>
             <li><a href="https://t.me/lq8mode" target="_blank" data-i18n="FOOTER_LINK_TELEGRAM">Telegram Group</a></li>

@@ -15,7 +15,7 @@
 * **Native Android Application:** [qFT8](https://qft8.com)
 * **Specification Document:** [`paper/lq_digitalmode.pdf`](paper/lq_digitalmode.pdf)
 * **arXiv Preprint:** [http://arxiv.org/abs/2609.06427](http://arxiv.org/abs/2609.06427)
-* **Strategic Roadmap:** [`TODO.md`](TODO.md)
+* **Roadmap:** [https://lq8.org#roadmap](https://lq8.org#roadmap)
 
 ---
 
@@ -72,7 +72,7 @@ For contest and DXpedition pileups where multiple stations answer simultaneously
 
 All protocols in the LQ Digital Mode family use dedicated **3.0 kHz USB audio channels** (dial frequency to dial + 3.0 kHz) across HF, VHF, and UHF bands, enabling multiple simultaneous QSOs on distinct audio subcarrier offsets without mutual interference.
 
-For live, up-to-date recommended dial frequencies, IARU band-plan coordination notes, and how to log LQ contacts in ADIF for LoTW, QRZ.com, POTA, and eQSL, please refer to the official web portal:
+For live, up-to-date recommended dial frequencies and how to log LQ contacts in ADIF for LoTW, QRZ.com, POTA, and eQSL, please refer to the official web portal:
 
 👉 **[https://lq8.org#frequencies](https://lq8.org#frequencies)** &bull; **[https://lq8.org#adif](https://lq8.org#adif)**
 
@@ -101,7 +101,6 @@ LQ8/
 ├── clean.sh                    # Top-level deep clean script
 ├── LICENSE                     # MIT License
 ├── README.md                   # Primary project overview and documentation
-├── TODO.md                     # Strategic roadmap and adoption checklist
 ├── .gitignore                  # Git ignore rules
 │
 ├── docs/                       # Official Web Portal (https://lq8.org)
