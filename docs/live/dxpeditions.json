@@ -1,4 +1,15 @@
 {
   "_note": "Upcoming LQ DXpeditions shown on lq8.org/live and the main page. Hidden while the list is empty. Entry: {\"call\": \"...\", \"name\": \"entity\", \"place\": \"exact place (optional, shown above the call)\", \"lat\": 0.0, \"lon\": 0.0, \"start\": \"YYYY-MM-DD\", \"end\": \"YYYY-MM-DD\", \"bands\": \"...\", \"time\": \"HH:MM\" (optional, UTC start time on the start day), \"end_time\": \"HH:MM\" (optional, UTC end time on the end day)} (UTC dates; shown until the end date).",
-  "dxpeditions": []
+  "dxpeditions": [
+    {
+      "call": "KH0/AJ6VJ",
+      "name": "Mariana Islands",
+      "lat": 15.5,
+      "lon": 145.0,
+      "start": "2026-12-30",
+      "time": "12:00",
+      "end": "2026-12-30",
+      "bands": "20 m"
+    }
+  ]
 }
