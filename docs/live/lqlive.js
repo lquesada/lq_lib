@@ -73,7 +73,11 @@
     } catch (e) {}
   }
   // Hint panels the viewer closed with their X (full map), kept in a cookie for a year; "Show hints" brings them back.
-  var HINTS_COOKIE = 'lq8live_hidden_hints';
+  // On a phone the panels cover most of the map, so there they are all closed until "Show hints" is pressed; that choice has
+  // a cookie of its own.
+  var HINTS_COOKIE = 'lq8live_hidden_hints', PHONE_HINTS_COOKIE = 'lq8live_phone_hidden_hints';
+  // the same words as in lqlive.css
+  var PHONE = '(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 500px)';
   function readCookieList(name) {
     try {
       var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
@@ -86,13 +90,16 @@
         '; max-age=31536000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     } catch (e) {}
   }
+  function hasCookie(name) { try { return new RegExp('(?:^|; )' + name + '=').test(document.cookie); } catch (e) { return false; } }
   // the DXpeditions panel is a hint too, but it is also hidden while there is no DXpedition to list
-  var hintsClosed = [], dxListed = false, reapplyHints = null;
+  var hintsClosed = [], dxListed = false, reapplyHints = null, hintsCookie = HINTS_COOKIE;
   function hintClosed(id) { return hintsClosed.indexOf(id) >= 0; }
   function setupHints() {
     var panels = document.querySelectorAll('[data-hint]');
     var show = document.querySelector('.lqlive-hints-show');
-    var closed = hintsClosed = readCookieList(HINTS_COOKIE);
+    var all = Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-hint'); }).concat(DAY_ID);
+    try { if (panels.length && window.matchMedia(PHONE).matches) hintsCookie = PHONE_HINTS_COOKIE; } catch (e) {}
+    var closed = hintsClosed = hintsCookie === PHONE_HINTS_COOKIE && !hasCookie(hintsCookie) ? all.slice() : readCookieList(hintsCookie);
     if (!panels.length) return;
     function apply() {
       hintsClosed = closed;
@@ -107,6 +114,7 @@
         show.hidden = false;
         show.textContent = anyShown ? str('LIVE_HIDE_HINTS', 'Hide hints') : str('LIVE_SHOW_HINTS', 'Show hints');
       }
+      document.documentElement.classList.add('lqhints');   // from here on the panels' own "hidden" counts (lqlive.css)
       try { window.dispatchEvent(new Event('resize')); } catch (e) {}   // the station tags keep off the panels shown
       var pre = document.getElementById('lqlive-hints-pre');   // the first-paint rule of the page's head
       if (pre) pre.parentNode.removeChild(pre);
@@ -121,15 +129,15 @@
       x.addEventListener('click', function () {
         var id = p.getAttribute('data-hint');
         if (closed.indexOf(id) < 0) closed.push(id);
-        writeCookieList(HINTS_COOKIE, closed);
+        writeCookieList(hintsCookie, closed);
         apply();
       });
     });
     if (show) show.addEventListener('click', function () {
       var anyShown = false;
       for (var i = 0; i < panels.length; i++) if (!panels[i].hidden) anyShown = true;
-      closed = anyShown ? Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-hint'); }).concat(DAY_ID) : [];
-      writeCookieList(HINTS_COOKIE, closed);
+      closed = anyShown ? all.slice() : [];
+      writeCookieList(hintsCookie, closed);
       apply();
     });
     reapplyHints = apply;
@@ -409,9 +417,29 @@
   LiveMap.prototype.build = function () {
     var self = this;
     this.root.classList.add('lqmap');
-    this.svg = el('svg', { 'class': 'lqmap-svg', role: 'img', 'aria-label': str('LIVE_TITLE', 'LQ8 live map') }, this.root);
-    this.oceanRect = el('rect', { x: 0, y: 0, width: '100%', height: '100%' }, this.svg);
-    var defs = el('defs', {}, this.svg);
+    // Two pictures on top of each other, both drawn a good way beyond the edges of the view: the land, and what stands on it.
+    // A gesture only slides (or scales) them; under them a small, coarse world for what a long gesture uncovers.
+    this.view = h('div', 'lqmap-view', null, this.root);
+    this.view.style.cssText = 'position:absolute;left:0;right:0;top:0;bottom:0';   // here, not only in lqlive.css: the browser may have kept an old copy
+    this.back = h('canvas', 'lqmap-back', null, this.view);
+    this.back.hidden = true;
+    // each in a box of its own, and it is the box that moves: a transform on the <svg> itself makes the browser lay out every
+    // text in it again and paint it all, for every frame
+    this.geoBox = h('div', 'lqmap-layer', null, this.view);
+    this.markBox = h('div', 'lqmap-layer', null, this.view);
+    this.geoBox.style.cssText = this.markBox.style.cssText = 'position:absolute;direction:ltr';
+    this.geoSvg = el('svg', { 'class': 'lqmap-svg', 'aria-hidden': 'true', preserveAspectRatio: 'none' }, this.geoBox);
+    this.svg = el('svg', { 'class': 'lqmap-svg', role: 'img', 'aria-label': str('LIVE_TITLE', 'LQ8 live map'), preserveAspectRatio: 'none' }, this.markBox);
+    // both kept ready to slide where fingers are; with a mouse only while they move (always, it would cost the text on a
+    // computer screen its fine smoothing)
+    this.still = '';   // the transform at rest
+    try { if (!this.mini && window.matchMedia('(any-pointer: coarse)').matches) this.still = 'translate3d(0px,0px,0px)'; } catch (e) {}
+    if (this.still) this.geoBox.style.willChange = this.markBox.style.willChange = 'transform';
+    this.geoBox.style.transform = this.markBox.style.transform = this.still;
+    // focusing a marker beyond the edge must not scroll the view
+    this.view.addEventListener('scroll', function () { self.view.scrollLeft = self.view.scrollTop = 0; });
+    this.oceanRect = el('rect', {}, this.geoSvg);
+    var defs = el('defs', {}, this.geoSvg);
     var tile = el('g', { id: 'lqtile' + Math.random().toString(36).slice(2) }, defs);
     // Maidenhead fields (20 x 10 degrees)
     var gd = '';
@@ -426,7 +454,7 @@
     this.levelG = LEVELS.map(function () { return el('g', { display: 'none' }, tile); });
     this.pGrid = el('path', { d: gd, fill: 'none', 'stroke-width': 0.6, 'vector-effect': 'non-scaling-stroke' }, tile);
     this.applyTheme(this.theme);
-    this.world = el('g', {}, this.svg);
+    this.world = el('g', {}, this.geoSvg);
     this.worldCopies = [];
     for (var k = -2; k <= 2; k++) this.worldCopies.push(el('use', { href: '#' + tile.id, x: k * 360, y: 0 }, this.world));
     this.names = el('g', { 'class': 'lqmap-names' }, this.svg);
@@ -444,8 +472,8 @@
     if (!this.mini) this.bindPanZoom();
     else if (this.href) {
       // the small map on the main page: a click anywhere opens the full live map
-      this.svg.classList.add('lqmap-link');
-      this.svg.addEventListener('click', function () { location.href = self.href; });
+      this.view.classList.add('lqmap-link');
+      this.view.addEventListener('click', function () { location.href = self.href; });
     }
     this.render();
   };
@@ -462,6 +490,7 @@
     });
     this.pGrid.setAttribute('stroke', t.grid);
     this.root.style.setProperty('--lq-day', t.day);
+    this.coarse = null;
     if (this.W) this.render();
   };
   // Finer map levels (map/<level>/<col>_<row>.json, built from the same Natural Earth source): once the full map is zoomed
@@ -473,6 +502,7 @@
     var s = this.scale(), cell = lv.cell, out = [];
     var lonA = (0 - this.W / 2 - this.st.offsetX) / s, lonB = (this.W - this.W / 2 - this.st.offsetX) / s;
     var latA = (this.H / 2 + this.st.offsetY) / s, latB = (this.H / 2 + this.st.offsetY - this.H) / s;
+    if (margin) margin = Math.max(margin, Math.ceil(this.MX / (cell * s)));   // the picture reaches MX beyond the edges
     var c0 = Math.floor((lonA + 180) / cell) - margin, c1 = Math.floor((lonB + 180) / cell) + margin;
     var r0 = Math.max(0, Math.floor((90 - latA) / cell) - margin), r1 = Math.min(180 / cell - 1, Math.floor((90 - latB) / cell) + margin);
     var nc = 360 / cell;
@@ -496,11 +526,16 @@
       var g = this.levelG[k];
       if (k === show) {
         this.cellRange(LEVELS[k], 1).forEach(function (id) { self.drawCell(g, id); });
-        g.removeAttribute('display');
-      } else g.setAttribute('display', 'none');
+        showGeo(g, true);
+      } else showGeo(g, false);
     }
-    if (show >= 0) this.geo.setAttribute('display', 'none'); else this.geo.removeAttribute('display');
+    showGeo(this.geo, show < 0);
   };
+  // written only when it changes: every change in the tile makes the browser build the land anew for each copy of the world
+  function showGeo(g, on) {
+    if ((g.getAttribute('display') !== 'none') === on) return;
+    if (on) g.removeAttribute('display'); else g.setAttribute('display', 'none');
+  }
   function cellExists(id) {
     var md = window.LQ8_MAP, lv = id.split('/');
     if (!md || !md.cells || typeof md.cells[lv[0]] !== 'string') return true;
@@ -517,7 +552,7 @@
     }).catch(function () { cellCache[id] = false; }).then(function () {
       if (!self.geoPending) {   // one redraw for a burst of cells
         self.geoPending = true;
-        requestAnimationFrame(function () { self.geoPending = false; self.updateGeo(); });
+        requestAnimationFrame(function () { self.geoPending = false; if (!self.gesturing) self.updateGeo(); });   // else render() at its end
       }
     });
   };
@@ -550,14 +585,15 @@
     var s = this.scale();
     return { x: this.W / 2 + this.st.offsetX + lon * s, y: this.H / 2 + this.st.offsetY - lat * s };
   };
-  LiveMap.prototype.clamp = function () {
+  // keepWorld: during a gesture the map does not jump back by a whole world
+  LiveMap.prototype.clamp = function (keepWorld) {
     var st = this.st;
     st.zoom = Math.max(st.minZoom, Math.min(st.maxZoom, st.zoom));
     var s = this.scale();
     var maxY = Math.max(0, 90 * s - this.H / 2);
     st.offsetY = Math.max(-maxY, Math.min(maxY, st.offsetY));
     var worldW = 360 * s;
-    if (worldW > 0) st.offsetX = ((st.offsetX % worldW) + worldW * 1.5) % worldW - worldW * 0.5;
+    if (worldW > 0 && !keepWorld) st.offsetX = ((st.offsetX % worldW) + worldW * 1.5) % worldW - worldW * 0.5;
   };
   LiveMap.prototype.zoomAt = function (sx, sy, factor, live) {
     var st = this.st, old = this.scale();
@@ -565,87 +601,160 @@
     var f = this.scale() / old;
     st.offsetX = (sx - this.W / 2) * (1 - f) + st.offsetX * f;
     st.offsetY = (sy - this.H / 2) * (1 - f) + st.offsetY * f;
-    this.clamp();
+    this.clamp(live);
     if (live) this.moveLater(); else this.render();
   };
-  // LQ8-SITE-DRAG-PERF-1: during a drag, a pinch or a burst of wheel steps only the map and the markers MOVE, once per
-  // displayed frame (moveFrame); the tags, the country names and the finer map are laid out again once the gesture
-  // ends (endGesture -> render), as before. A full layout per touch event cost 15-60 ms on a phone.
+  // LQ8-SITE-DRAG-PERF-1: during a drag, a pinch or a burst of wheel steps the pictures already drawn only slide or scale,
+  // once per displayed frame (moveFrame), which the browser does without painting them again. Everything else -- the tags,
+  // the country names, the finer map, new data -- is done once, a moment after the last finger is up (settle -> render):
+  // painting the vector map again for every move put the picture 60-90 ms behind the finger on a fast phone.
+  var SETTLE_MS = 140;
   LiveMap.prototype.moveLater = function () {
     var self = this;
-    this.gesturing = true;
-    if (!this.rafId) this.rafId = requestAnimationFrame(function () { self.rafId = 0; if (self.gesturing) self.moveFrame(); });
+    if (!this.gesturing) { this.gesturing = true; this.vis = this.visibleItems(); this.view.classList.add('lqmap-moving'); }
+    this.movedAt = Date.now();
+    if (!this.rafId) this.rafId = requestAnimationFrame(function (ts) { self.rafId = 0; if (self.gesturing) self.moveFrame(ts); });
   };
-  LiveMap.prototype.endGesture = function () {
+  LiveMap.prototype.settle = function (ms) {
+    var self = this;
+    clearTimeout(this.settleTimer);
+    this.settleTimer = this.gesturing ? setTimeout(function () { self.settleTimer = 0; self.endGesture(); }, ms) : 0;
+  };
+  LiveMap.prototype.endGesture = function () { if (this.gesturing) this.render(); };
+  LiveMap.prototype.stopMoving = function () {
     if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = 0; }
-    if (this.wheelTimer) { clearTimeout(this.wheelTimer); this.wheelTimer = 0; }
+    clearTimeout(this.settleTimer); this.settleTimer = 0;
     if (!this.gesturing) return;
-    this.gesturing = false;
-    this.afterGesture = true;
-    this.render();
-    this.afterGesture = false;
+    this.gesturing = this.scaled = false; this.lastTs = this.late = 0;
+    this.view.classList.remove('lqmap-moving');
+    this.geoBox.style.transform = this.markBox.style.transform = this.still;
+    this.back.hidden = true;
   };
-  // the world map's transform; the copies of the world that are off screen are not drawn (each costs a full layout of
-  // the map's paths whenever the zoom changes)
+  // the size of the two pictures: the view and a margin around it
+  LiveMap.prototype.sizeLayers = function () {
+    var mx = this.mini ? 0 : Math.round(Math.min(240, this.W * 0.5)), my = this.mini ? 0 : Math.round(Math.min(240, this.H * 0.4));
+    var key = [this.W, this.H, mx, my].join();
+    if (this.sizeKey === key) return;
+    this.sizeKey = key; this.MX = mx; this.MY = my;
+    var w = this.W + 2 * mx, hh = this.H + 2 * my;
+    [this.geoSvg, this.svg].forEach(function (g) {
+      g.setAttribute('viewBox', -mx + ' ' + -my + ' ' + w + ' ' + hh);
+      g = g.parentNode;
+      g.style.left = -mx + 'px'; g.style.top = -my + 'px'; g.style.width = w + 'px'; g.style.height = hh + 'px';
+      g.style.transformOrigin = mx + 'px ' + my + 'px';
+    });
+    var o = { x: -mx, y: -my, width: w, height: hh };
+    for (var k in o) this.oceanRect.setAttribute(k, o[k]);
+  };
+  // the world map's transform; the copies of the world that are out of the picture are not drawn (each costs a full layout
+  // of the map's paths whenever the zoom changes)
   LiveMap.prototype.placeWorld = function () {
     var s = this.scale();
     var tx = this.W / 2 + this.st.offsetX - 180 * s, ty = this.H / 2 + this.st.offsetY - 90 * s;
+    this.drawn = this.placed = { s: s, x: this.st.offsetX, y: this.st.offsetY };   // what the pictures show; a gesture moves them from here
     this.world.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(' + s + ')');
     for (var i = 0; i < this.worldCopies.length; i++) {
-      var x0 = tx + (i - 2) * 360 * s, on = x0 < this.W && x0 + 360 * s > 0, u = this.worldCopies[i];
+      var x0 = tx + (i - 2) * 360 * s, on = x0 < this.W + this.MX && x0 + 360 * s > -this.MX, u = this.worldCopies[i];
       if (u._on !== on) { u._on = on; if (on) u.removeAttribute('display'); else u.setAttribute('display', 'none'); }
     }
   };
-  LiveMap.prototype.moveFrame = function () {
+  // where a point stands in the markers' picture (this.placed: the view it was placed for)
+  LiveMap.prototype.inPicture = function (lon, lat, k) {
+    var B = this.placed;
+    return { x: this.W / 2 + B.x + (lon + 360 * k) * B.s, y: this.H / 2 + B.y - lat * B.s, k: k };
+  };
+  // the transform that brings a picture made for the view B to where the map is now
+  LiveMap.prototype.slide = function (B) {
+    var st = this.st, W = this.W, H = this.H, f = this.scale() / B.s;
+    var x = W / 2 + st.offsetX - (W / 2 + B.x) * f, y = H / 2 + st.offsetY - (H / 2 + B.y) * f;
+    if (f === 1) { var px = window.devicePixelRatio || 1; x = Math.round(x * px) / px; y = Math.round(y * px) / px; }   // stays sharp
+    return { x: x, y: y, f: f, css: 'translate3d(' + x + 'px,' + y + 'px,0)' + (f === 1 ? '' : ' scale(' + f + ')') };
+  };
+  LiveMap.prototype.moveFrame = function (ts) {
     this.fadeNew = false;   // pan and zoom never fade
-    this.clamp();
-    this.placeWorld();
-    var now = Date.now();
-    if (!this.geoAt || now - this.geoAt > 300) { this.geoAt = now; this.updateGeo(); }   // cells come in while dragging far
-    var w = 360 * this.scale(), self = this;
-    function shift(e) {
-      var a = e._at, p = self.toScreen(a.lon, a.lat);
-      var dx = p.x + a.k * w - a.x, dy = p.y - a.y;
-      e.setAttribute('transform', 'translate(' + dx.toFixed(1) + ',' + dy.toFixed(1) + ')' + (e._tf ? ' ' + e._tf : ''));
+    this.clamp(true);
+    var p = this.slide(this.drawn), f = p.f, self = this, W = this.W, H = this.H;
+    this.geoBox.style.transform = p.css;
+    this.uncovered = p.x - this.MX * f > 0 || p.x + (W + this.MX) * f < W || p.y - this.MY * f > 0 || p.y + (H + this.MY) * f < H;
+    if (this.uncovered) this.drawBack(); else if (!this.back.hidden) this.back.hidden = true;
+    // The zoom changes: pins, tags and names keep their size, so each one is put in its new place. A device too slow to paint
+    // them all for every frame scales them with the land and does it only when they have grown or shrunk a good deal.
+    if (f !== 1) this.scaled = true;
+    if (this.scaled && !this.lazy) {
+      if (this.lastTs && ts - this.lastTs < 1000) this.late = 0.7 * (this.late || 0) + 0.3 * (ts - this.lastTs);
+      this.lastTs = ts;
+      if (this.late > 24) this.lazy = true;
     }
-    var keys = Object.keys(this.live);
-    for (var i = 0; i < keys.length; i++) { var e = this.live[keys[i]]; if (e._at) shift(e); }
-    var names = this.nameEls || [];
-    for (var n = 0; n < names.length; n++) shift(names[n]);
+    var m = this.slide(this.placed);
+    if (this.scaled && (!this.lazy || m.f > 1.6 || m.f < 0.62)) {
+      this.placed = { s: this.scale(), x: this.st.offsetX, y: this.st.offsetY };
+      this.markBox.style.transform = this.still;
+      var shift = function (e) {
+        var a = e._at, q = self.inPicture(a.lon, a.lat, a.k);
+        e.setAttribute('transform', 'translate(' + (q.x - a.x).toFixed(1) + ',' + (q.y - a.y).toFixed(1) + ')' + (e._tf ? ' ' + e._tf : ''));
+      };
+      for (var key in this.live) if (this.live[key]._at) shift(this.live[key]);
+      (this.nameEls || []).forEach(shift);
+    } else this.markBox.style.transform = m.css;
     // a station or DXpedition copy that comes into view gets its pin / diamond now, its tag when the gesture ends
-    var sc = 1.45, vis = this.visibleItems();
+    var sc = 1.45, vis = this.vis;
     for (var d = 0; d < this.dx.length; d++) {
       var cd = this.copies(this.dx[d].lon, this.dx[d].lat);
-      for (var c = 0; c < cd.length; c++) if (!this.live['d' + this.dx[d].call + '#' + cd[c].k]) this.drawDx(cd[c], this.dx[d], d, sc);
+      for (var c = 0; c < cd.length; c++) if (!this.live['d' + this.dx[d].call + '#' + cd[c].k])
+        this.drawDx(this.inPicture(this.dx[d].lon, this.dx[d].lat, cd[c].k), this.dx[d], d, sc);
     }
     for (var j = 0; j < vis.length; j++) {
       var ps = this.copies(vis[j].lon, vis[j].lat);
       for (var q = 0; q < ps.length; q++) {
-        var key = itemKey(vis[j]) + '#' + ps[q].k;
-        if (!this.live['p' + key] && !(this.hiddenPins && this.hiddenPins[key])) this.drawPinOnly({ it: vis[j], key: key, k: ps[q].k, x: ps[q].x, y: ps[q].y }, sc);
+        var id = itemKey(vis[j]) + '#' + ps[q].k;
+        if (this.live['p' + id] || (this.hiddenPins && this.hiddenPins[id])) continue;
+        var at = this.inPicture(vis[j].lon, vis[j].lat, ps[q].k);
+        this.drawPinOnly({ it: vis[j], key: id, k: at.k, x: at.x, y: at.y }, sc);
       }
     }
     this.moveDay();
     if (this.popKey) this.placePop();
   };
+  // the coarse world under the two pictures, for the edges a long drag or zooming out uncovers before the next full drawing
+  LiveMap.prototype.drawBack = function () {
+    var c = this.back, w = Math.ceil(this.W), hh = Math.ceil(this.H), img = this.coarseWorld(), s = this.scale();
+    if (!img) return;
+    if (c.width !== w || c.height !== hh) { c.width = w; c.height = hh; }
+    var g = c.getContext('2d'), x = this.W / 2 + this.st.offsetX - 180 * s, y = this.H / 2 + this.st.offsetY - 90 * s, ww = 360 * s;
+    x -= Math.ceil(x / ww) * ww;
+    g.fillStyle = this.theme.ocean; g.fillRect(0, 0, w, hh);
+    for (; x < w; x += ww) g.drawImage(img, x, y, ww, 180 * s);
+    c.hidden = false;
+  };
+  LiveMap.prototype.coarseWorld = function () {
+    var md = window.LQ8_MAP, t = this.theme, k = 4;   // 1440 x 720
+    if (this.coarse || !md || !window.Path2D) return this.coarse;
+    var c = document.createElement('canvas'), g = c.getContext('2d'), q = k / (md.q || 1);
+    c.width = 360 * k; c.height = 180 * k;
+    g.fillStyle = t.ocean; g.fillRect(0, 0, c.width, c.height);
+    g.setTransform(q, 0, 0, q, 0, 0); g.lineJoin = 'round'; g.lineWidth = 1 / q; g.fillStyle = t.land;
+    if (md.fill) g.fill(new Path2D(md.fill));
+    if (md.land) { var l = new Path2D(md.land); g.fill(l); g.strokeStyle = t.coast; g.stroke(l); }
+    [[md.coast, t.coast], [md.borders, t.border]].forEach(function (p) { if (p[0]) { g.strokeStyle = p[1]; g.stroke(new Path2D(p[0])); } });
+    return this.coarse = c;
+  };
   LiveMap.prototype.reset = function () {
-    this.endGesture();
     this.st.zoom = 1; this.st.offsetX = 0; this.st.offsetY = 0;
     this.hidePop(); this.closeDay();
     this.render();
   };
 
   LiveMap.prototype.bindPanZoom = function () {
-    var self = this, svg = this.svg, drag = null, pinch = 0;
+    var self = this, svg = this.view, drag = null, pinch = 0, mid = null, rect = null;
     svg.style.touchAction = 'none';
     svg.addEventListener('wheel', function (e) {
       e.preventDefault();
       var r = svg.getBoundingClientRect();
       self.zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.25 : 0.8, true);
-      clearTimeout(self.wheelTimer);   // the layout once the wheel stops
-      self.wheelTimer = setTimeout(function () { self.wheelTimer = 0; self.endGesture(); }, 150);
+      self.settle(150);   // the layout once the wheel stops
     }, { passive: false });
     svg.addEventListener('pointerdown', function (e) {
+      clearTimeout(self.settleTimer);   // the next swipe goes on from here
       self.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(self.pointers);
       if (ids.length === 1) drag = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, target: e.target };
@@ -653,6 +762,8 @@
         drag = null;
         var a = self.pointers[ids[0]], b = self.pointers[ids[1]];
         pinch = Math.hypot(a.x - b.x, a.y - b.y);
+        mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        rect = svg.getBoundingClientRect();
       }
       try { svg.setPointerCapture(e.pointerId); } catch (x) {}
     });
@@ -662,14 +773,16 @@
       var ids = Object.keys(self.pointers);
       if (ids.length === 2 && pinch > 0) {
         var a = self.pointers[ids[0]], b = self.pointers[ids[1]];
-        var d = Math.hypot(a.x - b.x, a.y - b.y), r = svg.getBoundingClientRect();
-        self.zoomAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / pinch, true);
-        pinch = d;
+        var d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        self.st.offsetX += mx - mid.x; self.st.offsetY += my - mid.y;   // the place under the fingers goes with them
+        mid = { x: mx, y: my };
+        self.zoomAt(mx - rect.left, my - rect.top, Math.max(1, d) / pinch, true);
+        pinch = Math.max(1, d);
       } else if (drag) {
         self.st.offsetX += e.clientX - drag.x;
         self.st.offsetY += e.clientY - drag.y;
         drag.x = e.clientX; drag.y = e.clientY;
-        if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) >= 6) { svg.classList.add('dragging'); self.hidePop(); self.closeDay(); }
+        if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) >= 6) { if (e.pointerType === 'mouse') svg.classList.add('dragging'); if (self.popKey) self.hidePop(); self.closeDay(); }
         self.moveLater();
       }
     });
@@ -688,17 +801,23 @@
         else self.hidePop();
       }
       drag = null;
-      self.endGesture();   // nothing moves once a finger is up (the other finger of a pinch does not pan)
+      // nothing moves once a finger is up (the other finger of a pinch does not pan)
+      self.settle(self.uncovered || Math.abs(self.st.offsetX) > 180 * self.scale() ? 0 : SETTLE_MS);
     }
     svg.addEventListener('pointerup', up);
     svg.addEventListener('pointercancel', up);
+    svg.addEventListener('lostpointercapture', up);
+    // hovering is the mouse's: after a tap the browser also sends mouse events, which opened the box of whatever had come
+    // under the finger
+    var byTouch = false;
+    svg.addEventListener('pointerover', function (e) { byTouch = e.pointerType === 'touch'; }, true);
     svg.addEventListener('mouseover', function (e) {
       var m = e.target.closest ? e.target.closest('[data-idx]') : null;
-      if (m && !self.pinned && e.buttons === 0) self.showPop(m.getAttribute('data-kind'), +m.getAttribute('data-idx'), false);
+      if (m && !byTouch && !self.pinned && e.buttons === 0) self.showPop(m.getAttribute('data-kind'), +m.getAttribute('data-idx'), false);
     });
     svg.addEventListener('mouseout', function (e) {
       var m = e.target.closest ? e.target.closest('[data-idx]') : null;
-      if (m && !self.pinned) self.hidePop();
+      if (m && !byTouch && !self.pinned) self.hidePop();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { self.hidePop(); self.closeDay(); } });
     this.gDay.addEventListener('keydown', function (e) {
@@ -740,17 +859,27 @@
     var away = document.hidden || pageWasHidden;
     if (!document.hidden) pageWasHidden = false;
     this.fadeNew = !!fade && !away;
+    var self = this;
+    this.stopMoving();
+    this.uncovered = false;
     var r = this.root.getBoundingClientRect();
     this.W = Math.max(1, r.width); this.H = Math.max(1, r.height);
     this.clamp();
+    this.sizeLayers();
     this.placeWorld();
-    this.geoAt = Date.now();
     this.updateGeo();
     this.drawMarks();
     this.drawDay();
     this.drawMe();
     this.drawNames();   // after the markers: a name keeps off their tags (it is still drawn underneath them)
     if (this.popKey) this.placePop();
+    if (!this.mini && !this.coarse) {   // the coarse world: made in a quiet moment, not in the first gesture that needs it
+      clearTimeout(this.coarseTimer);
+      this.coarseTimer = setTimeout(function () { if (!self.gesturing) self.coarseWorld(); }, 1200);
+    }
+    var next = this.afterMove;
+    this.afterMove = null;
+    if (next) next();   // the data that came in during the gesture
   };
 
   // Every copy of a point that is on screen (the map repeats sideways).
@@ -1179,6 +1308,7 @@
   };
   // every second: the markers' clocks and the open popup's countdown, nothing else redrawn
   LiveMap.prototype.tickDx = function () {
+    if (this.gesturing) return;
     var now = Date.now(), list = this.dxClocks || [];
     for (var i = 0; i < list.length; i++) if (list[i].node.isConnected) list[i].node.textContent = dxClock(list[i].dx, now);
     var pc = this.pop && !this.pop.hidden && this.pop.querySelector('.lqmap-pop-clock');
@@ -1229,7 +1359,8 @@
       if (!n) { n = this.dayEls[k] = this.buildDay(); this.paintDay(n, this.dayNow()); }
       else if (!n.on) n.g.removeAttribute('display');
       n.on = true; n.x = x; n.y = p.y;
-      n.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + p.y.toFixed(1) + ') scale(' + sc + ')');
+      var q = this.inPicture(this.daySpot.lon, this.daySpot.lat, k), tf = 'translate(' + q.x.toFixed(1) + ',' + q.y.toFixed(1) + ') scale(' + sc + ')';
+      if (n.tf !== tf) n.g.setAttribute('transform', n.tf = tf);
     }
     if (this.dayCard) this.placeDay();
   };
@@ -1283,6 +1414,7 @@
   LiveMap.prototype.textDir = function () { return document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'; };
   // every second, and at once when the tab comes back: only the words that changed
   LiveMap.prototype.tickDay = function () {
+    if (this.gesturing) return;
     var now = Date.now(), st, c = this.dayCard;
     this.dayOff = lqDaySkewKeep(this.dayOff, this.dayLast, now); this.dayLast = now;
     st = this.dayNow();
@@ -1309,7 +1441,7 @@
   LiveMap.prototype.foldDay = function (fold) {
     var i = hintsClosed.indexOf(DAY_ID);
     if (fold && i < 0) hintsClosed.push(DAY_ID); else if (!fold && i >= 0) hintsClosed.splice(i, 1);
-    writeCookieList(HINTS_COOKIE, hintsClosed);
+    writeCookieList(hintsCookie, hintsClosed);
     this.tickDay();
   };
   LiveMap.prototype.fillDay = function (st) {
@@ -1380,7 +1512,10 @@
   // a "+N" badge: zoom in on its stations; at the closest zoom, pin the list of their calls instead
   LiveMap.prototype.tapCluster = function (id) {
     var c = this.clusters && this.clusters[id]; if (!c) return;
-    if (this.st.zoom < this.st.maxZoom * 0.97) { this.hidePop(); this.zoomAt(c.lead.x, c.lead.y - 13 * 1.45, 2.6, false); }
+    if (this.st.zoom < this.st.maxZoom * 0.97) {
+      var p = this.toScreen(c.lead.it.lon + 360 * c.lead.k, c.lead.it.lat);
+      this.hidePop(); this.zoomAt(p.x, p.y - 13 * 1.45, 2.6, false);
+    }
     else this.showPop('cl', id, true);
   };
   LiveMap.prototype.showPop = function (kind, idx, pin) {
@@ -1524,7 +1659,7 @@
       try {
         navigator.geolocation.getCurrentPosition(function (pos) {
           var la = pos.coords.latitude, lo = pos.coords.longitude;
-          if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) { self.map.me = { lat: la, lon: lo }; self.map.render(); }
+          if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) { self.map.me = { lat: la, lon: lo }; if (!self.map.gesturing) self.map.render(); }
         }, function () {}, { maximumAge: 600000, timeout: 20000 });
       } catch (e) {}
     }
@@ -1606,6 +1741,8 @@
   };
   Page.prototype.update = function () {
     var now = Date.now(), self = this;
+    // new data waits for the end of a gesture (not for a finger that merely rests on the map)
+    if (this.map.gesturing && now - this.map.movedAt < 2000) { this.map.afterMove = function () { self.update(); }; return; }
     var items = cleanItems(this.raw, now);
     var dx = [];
     for (var i = 0; i < this.dxRaw.length; i++) {
