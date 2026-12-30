@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 kullanılarak yapılan ilk POTA-to-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 ile ilk DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day için",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 kullanılarak yapılan ilk QSO pileup istasyonu",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 kullanılarak yapılan ilk QSO pileup katılımcısı",
     "MODAL_SHARE_TITLE": "Bağlantı Panoya Kopyalandı!",

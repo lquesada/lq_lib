@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 istifadə edərək ilk POTA-to-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 ilə ilk DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day üçün",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 istifadə edərək ilk QSO pileup stansiyası",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 istifadə edərək ilk QSO pileup iştirakçısı",
     "MODAL_SHARE_TITLE": "Keçid Mübadilə Buferinə Kopyalandı!",

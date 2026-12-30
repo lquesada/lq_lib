@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Unua POTA-al-POTA-QSO uzante LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Unua DX-ekspedicio per LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Pro LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8-DX-ekspedicio",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Unua QSO-pileup-stacio uzante LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Unua QSO-pileup-partoprenanto uzante LQ8",
     "MODAL_SHARE_TITLE": "Ligilo kopiita al la tondejo!",

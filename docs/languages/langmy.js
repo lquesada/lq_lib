@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 အသုံးပြု၍ ပထမဆုံး POTA-to-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 ဖြင့် ပထမဆုံး DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day အတွက်",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 အသုံးပြု၍ ပထမဆုံး QSO pileup စခန်း",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 အသုံးပြု၍ ပထမဆုံး QSO pileup ပါဝင်သူ",
     "MODAL_SHARE_TITLE": "လင့်ခ်ကို ကလစ်ဘုတ်သို့ ကူးယူထားသည်။",

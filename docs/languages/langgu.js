@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 નો ઉપયોગ કરીને પ્રથમ POTA-to-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 વડે પ્રથમ DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day માટે",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 નો ઉપયોગ કરીને પ્રથમ QSO પાઇલઅપ સ્ટેશન",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 નો ઉપયોગ કરીને પ્રથમ QSO પાઇલઅપ સહભાગી",
     "MODAL_SHARE_TITLE": "લિંક ક્લિપબોર્ડ પર કૉપિ થઈ ગઈ!",

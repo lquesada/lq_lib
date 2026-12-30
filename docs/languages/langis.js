@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Fyrsta POTA-til-POTA QSO með LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Fyrsti DX-leiðangur með LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Fyrir LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX-leiðangur",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Fyrsta QSO pileup stöð með LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Fyrsti QSO pileup þátttakandi með LQ8",
     "MODAL_SHARE_TITLE": "Tengill afritaður á klemmuspjald!",

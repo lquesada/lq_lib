@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Πρώτο POTA-to-POTA QSO με χρήση LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Πρώτη DXpedition με LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Για το LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "DXpedition LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Πρώτος σταθμός QSO pileup με χρήση LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Πρώτος συμμετέχων σε QSO pileup με χρήση LQ8",
     "MODAL_SHARE_TITLE": "Ο σύνδεσμος αντιγράφηκε!",

@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Primo QSO POTA-to-POTA usando LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Prima DXpedition con LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Per l'LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "DXpedition LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Prima stazione di pileup QSO usando LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Primo partecipante a un pileup QSO usando LQ8",
     "MODAL_SHARE_TITLE": "Link copiato negli appunti!",

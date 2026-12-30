@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "LQ8 ಬಳಸಿಕೊಂಡು ಮೊದಲ POTA-to-POTA QSO",
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 ಬಳಸಿ ಮೊದಲ DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day ಗಾಗಿ",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 ಬಳಸಿಕೊಂಡು ಮೊದಲ QSO ಪೈಲಪ್ ಸ್ಟೇಷನ್",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 ಬಳಸಿಕೊಂಡು ಮೊದಲ QSO ಪೈಲಪ್ ಭಾಗವಹಿಸುವವರು",
     "MODAL_SHARE_TITLE": "ಲಿಂಕ್ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ!",

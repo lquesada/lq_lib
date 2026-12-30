@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Første POTA-to-POTA-QSO med LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Første DXpedition med LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "For LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8-DXpedisjon",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Første QSO-pileup-stasjon med LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Første QSO-pileup-deltaker med LQ8",
     "MODAL_SHARE_TITLE": "Lenken er kopiert til utklippstavlen!",

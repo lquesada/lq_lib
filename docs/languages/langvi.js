@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "POTA-to-POTA QSO đầu tiên sử dụng LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "DXpedition đầu tiên dùng LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Vì LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "DXpedition LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Trạm pileup QSO đầu tiên sử dụng LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Người tham gia pileup QSO đầu tiên sử dụng LQ8",
     "MODAL_SHARE_TITLE": "Đã sao chép liên kết vào bộ nhớ tạm!",

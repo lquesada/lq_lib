@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Ensimmäinen POTA-to-POTA-QSO LQ8:lla",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Ensimmäinen DXpeditio LQ8:lla",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day -tapahtumasta",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8-DXpeditio",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Ensimmäinen QSO-pileup-asema LQ8:lla",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Ensimmäinen QSO-pileupin osallistuja LQ8:lla",
     "MODAL_SHARE_TITLE": "Linkki kopioitu leikepöydälle!",

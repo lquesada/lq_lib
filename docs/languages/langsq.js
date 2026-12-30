@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "QSO-ja e parë POTA-POTA me LQ8",
     "COMMUNITY_FIRST_DXPEDITION_USING": "DX-ekspedita e parë me LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Për LQ8 Day",
+    "COMMUNITY_LQ8_DXPEDITION": "DX-ekspeditë LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Stacioni i parë me pileup QSO me LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Pjesëmarrësi i parë në pileup QSO me LQ8",
     "MODAL_SHARE_TITLE": "Lidhja u kopjua në kujtesën e fragmenteve!",

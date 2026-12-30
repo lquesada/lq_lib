@@ -262,6 +262,7 @@ const langData = {
     "COMMUNITY_FIRST_POTA2POTA_QSO_USING": "Első POTA-to-POTA QSO LQ8 használatával",
     "COMMUNITY_FIRST_DXPEDITION_USING": "Az első DXpedíció LQ8-cal",
     "COMMUNITY_FOR_LQ8_DAY": "Az LQ8 Day eseményért",
+    "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedíció",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Első QSO pileup állomás LQ8 használatával",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Első QSO pileup résztvevő LQ8 használatával",
     "MODAL_SHARE_TITLE": "A hivatkozás a vágólapra másolva!",
