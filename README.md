@@ -105,7 +105,8 @@ LQ8/
 │
 ├── docs/                       # Official Web Portal (https://lq8.org)
 │   ├── index.html              # Modern dark-theme interactive portal
-│   ├── qft8.jpg                # qFT8 application screenshot
+│   ├── lq8_logo.svg            # LQ8 logo (also awards/lq8_logo.svg)
+│   ├── qft8_logo.svg           # qFT8 logo
 │   └── tones_waterfall_lq8.png # LQ8 physical channel waterfall spectrogram
 │
 ├── include/lq/                 # Public C++ and C API Header Files

@@ -960,13 +960,13 @@ def main():
         page_html = update_head_tags(page_html, lang)
 
         # Update relative assets to parent directory
-        page_html = page_html.replace('href="favicon.svg"', 'href="../favicon.svg"')
-        page_html = page_html.replace('href="favicon-32.png"', 'href="../favicon-32.png"')
+        page_html = page_html.replace('href="lq8_logo.svg"', 'href="../lq8_logo.svg"')
+        page_html = page_html.replace('href="lq8_icon_32.png"', 'href="../lq8_icon_32.png"')
         page_html = page_html.replace('href="favicon.ico"', 'href="../favicon.ico"')
-        page_html = page_html.replace('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"')
+        page_html = page_html.replace('href="lq8_icon_180.png"', 'href="../lq8_icon_180.png"')
         page_html = page_html.replace('href="site.webmanifest"', 'href="../site.webmanifest"')
         page_html = page_html.replace('href="lq_digitalmode.pdf"', 'href="../lq_digitalmode.pdf"')
-        page_html = page_html.replace('src="qft8.jpg"', 'src="../qft8.jpg"')
+        page_html = page_html.replace('src="qft8_logo.svg"', 'src="../qft8_logo.svg"')
         page_html = page_html.replace('src="tones_waterfall_lq8.png"', 'src="../tones_waterfall_lq8.png"')
         page_html = page_html.replace('href="awards/', 'href="../awards/')
         page_html = page_html.replace('href="live/lqlive.css"', 'href="../live/lqlive.css"')

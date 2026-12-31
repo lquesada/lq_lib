@@ -227,15 +227,8 @@
     put(c, 'lq8.org', bx, 1292, 62, '#fff', { weight: 800, fam: TITLE, latin: true, space: -0.02 });
     c.save(); c.beginPath(); var lx = RTL ? W - 164 : 60; c.arc(lx + 52, 1258, 51, 0, 2 * Math.PI); c.clip(); c.drawImage(logo, lx, 1206, 104, 104); c.restore();
     lx = RTL ? W - (bx - 122) - 104 : bx - 122;
-    c.save(); c.translate(lx, 1206); c.scale(104 / 32, 104 / 32); c.lineCap = c.lineJoin = 'round';   // the site's own mark (favicon.svg)
-    c.beginPath(); rr(c, 0.5, 0.5, 31, 31, 7.5); c.fillStyle = '#0b0f19'; c.fill(); c.strokeStyle = '#1e293b'; c.lineWidth = 1; c.stroke();
-    function pt(d, w, col) { c.strokeStyle = col; c.lineWidth = w; c.stroke(new Path2D(d)); }
-    pt('M6.5 10.5V21.5H11', 2.4, '#f8fafc'); pt('M18.8 18.8L21.2 21.2', 2.2, '#f8fafc');
-    pt('M10.9 15.5a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0', 2.2, '#f8fafc');
-    pt('M22.9 13a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0M22.3 18a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0', 1.8, '#38bdf8');
-    c.restore();
+    c.drawImage(mark, lx, 1206, 104, 104);
   }
-  function rr(c, x, y, w, h, r) { c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
   // the poster on a canvas `width` pixels wide; card: its upper part in the 1200 x 630 shape the chats show with a link
   function draw(cv, width, local, card, dated) {
@@ -250,7 +243,7 @@
   }
 
   // ---- the page ----
-  var logo = new Image(), view = document.getElementById('poster'), box = document.getElementById('p-local'), says = document.getElementById('p-said');
+  var logo = new Image(), mark = new Image(), view = document.getElementById('poster'), box = document.getElementById('p-local'), says = document.getElementById('p-said');
   var kind = document.getElementById('p-kind'), L = localTimes(), ready, blob = null, turn = 0;
   function $(id) { return document.getElementById(id); }
   function picked() { return L && box.checked ? L : null; }
@@ -308,7 +301,9 @@
   ready = Promise.all(D.fonts.map(function (f) {
     var face = new FontFace(f[0], 'url(' + D.assets + 'fonts/' + f[1] + ')', { weight: f[2], stretch: f[3] || 'normal' });
     return face.load().then(function (x) { document.fonts.add(x); });
-  }).concat(new Promise(function (ok, no) { logo.onload = ok; logo.onerror = no; logo.src = D.assets + 'qft8.webp'; })))
+  }).concat([[logo, 'qft8_logo.svg'], [mark, 'lq8_logo.svg']].map(function (p) {
+    return new Promise(function (ok, no) { p[0].onload = ok; p[0].onerror = no; p[0].src = D.root + p[1]; });
+  })))
     .catch(function () {}).then(show);   // a file that did not arrive: the device's own font, never an empty page
   window.LQPoster = { ready: ready, draw: draw, localTimes: localTimes, date: dateNow };   // for tools/poster_shots.mjs
 })();
