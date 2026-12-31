@@ -74,7 +74,7 @@
   }
   // Hint panels the viewer closed with their X (full map), kept in a cookie for a year; "Show hints" brings them back.
   // On a phone the panels cover most of the map, so there they are all closed until "Show hints" is pressed; that choice has
-  // a cookie of its own.
+  // a cookie of its own. The LQ8 Day buoy is not a panel: it starts open everywhere, and is a dot only where the viewer made it one.
   var HINTS_COOKIE = 'lq8live_hidden_hints', PHONE_HINTS_COOKIE = 'lq8live_phone_hidden_hints';
   // the same words as in lqlive.css
   var PHONE = '(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 500px)';
@@ -97,9 +97,9 @@
   function setupHints() {
     var panels = document.querySelectorAll('[data-hint]');
     var show = document.querySelector('.lqlive-hints-show');
-    var all = Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-hint'); }).concat(DAY_ID);
+    var ids = Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-hint'); }), all = ids.concat(DAY_ID);
     try { if (panels.length && window.matchMedia(PHONE).matches) hintsCookie = PHONE_HINTS_COOKIE; } catch (e) {}
-    var closed = hintsClosed = hintsCookie === PHONE_HINTS_COOKIE && !hasCookie(hintsCookie) ? all.slice() : readCookieList(hintsCookie);
+    var closed = hintsClosed = hintsCookie === PHONE_HINTS_COOKIE && !hasCookie(hintsCookie) ? ids : readCookieList(hintsCookie);
     if (!panels.length) return;
     function apply() {
       hintsClosed = closed;

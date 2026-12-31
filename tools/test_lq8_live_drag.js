@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Tests docs/live/lqlive.js on a phone, in a small stand-in for the browser: node tools/test_lq8_live_drag.js
 // 1. a drag or a pinch only moves the pictures already drawn: the land is not painted again and no tag or name is laid out
-//    again until the fingers are up; 2. new data waits for that moment; 3. a phone starts without hints, a computer with them.
+//    again until the fingers are up; 2. new data waits for that moment; 3. a phone starts without hints, a computer with them;
+// 4. LQ8 Day starts open on both.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const file = process.argv[2] || path.join(__dirname, '..', 'docs', 'live', 'lqlive.js');
@@ -108,6 +109,21 @@ async function test(name, f) { await f(); n++; console.log('ok   ' + name); }
     assert.strictEqual(shown(b), 'info,how,qft8');
     b = browser(false); await b.run(300);
     assert.strictEqual(shown(b), 'info,how,qft8');
+  });
+  await test('LQ8 Day: open with its name and clock at the first visit, phone or computer; a dot only where the viewer made it one', async () => {
+    const face = (b) => { const m = b.map(), e = Object.values(m.dayEls).filter((x) => x.on); assert(e.length, 'the buoy is drawn');
+      return e.map((x) => x.full.at.display + '/' + x.dot.at.display + '/' + x.name.textContent + '/' + (x.l2.textContent ? 'clock' : '')).join(); };
+    const OPEN = 'inline/none/LQ8 Day/clock', DOT = /^none\/inline\//;
+    for (const phone of [true, false]) for (const cookie of ['', 'lq8live_hidden_hints=qft8']) {
+      const b = browser(phone, cookie); await b.run(300);
+      assert.strictEqual(face(b), OPEN, (phone ? 'phone' : 'computer') + ', cookie "' + cookie + '"');
+      b.map().foldDay(true); assert(DOT.test(face(b)), '"Show as a dot"');
+      const again = browser(phone, b.doc.cookie.split(';')[0]); await again.run(300);
+      assert(DOT.test(face(again)), 'the dot stays at the next visit');
+      again.map().foldDay(false); assert.strictEqual(face(again), OPEN);
+      const third = browser(phone, again.doc.cookie.split(';')[0]); await third.run(300);
+      assert.strictEqual(face(third), OPEN, 'opened again, it stays open');
+    }
   });
   console.log(n + ' tests passed');
 })().catch((e) => { console.error('FAILED: ' + e.message); process.exit(1); });
