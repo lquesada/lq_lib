@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Unang DXpedition gamit ang LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Para sa LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Unang buong POTA activation gamit ang LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Unang QSO pileup station gamit ang LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Unang kalahok sa QSO pileup gamit ang LQ8",
     "MODAL_SHARE_TITLE": "Nakopya ang Link sa Clipboard!",

@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Pirmā DX ekspedīcija, izmantojot LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Par LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX ekspedīcija",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Pirmā pilnā POTA aktivācija, izmantojot LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Pirmā QSO pileup stacija, izmantojot LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Pirmais QSO pileup dalībnieks, izmantojot LQ8",
     "MODAL_SHARE_TITLE": "Saite nokopēta starpliktuvē!",

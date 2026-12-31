@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Առաջին DX արշավը LQ8-ով",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day-ի համար",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX արշավ",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Առաջին ամբողջական POTA ակտիվացումը LQ8-ով",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Առաջին pileup կայանը LQ8-ով",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Առաջին pileup մասնակիցը LQ8-ով",
     "MODAL_SHARE_TITLE": "Հղումը պատճենվեց սեղմատախտակին",

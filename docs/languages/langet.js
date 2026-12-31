@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Esimene DX-ekspeditsioon LQ8-ga",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Dayi eest",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX-ekspeditsioon",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Esimene täielik POTA aktiveerimine LQ8-ga",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Esimene QSO pileup'i jaam LQ8-ga",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Esimene QSO pileup'i osaleja LQ8-ga",
     "MODAL_SHARE_TITLE": "Link kopeeriti lõikelauale!",

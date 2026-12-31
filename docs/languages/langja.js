@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8による初のDXペディション",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Dayの功績",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXペディション",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "LQ8による初の完全なPOTAアクティベーション",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8を使用した初のQSOパイルアップ局",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8を使用した初のQSOパイルアップ参加局",
     "MODAL_SHARE_TITLE": "リンクをクリップボードにコピーしました！",

@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8ን በመጠቀም የመጀመሪያው DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "ለLQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 ዲኤክስፔዲሽን",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "በLQ8 የመጀመሪያው ሙሉ የPOTA አክቲቬሽን",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "በLQ8 የመጀመሪያው የQSO ፓይልአፕ ጣቢያ",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "በLQ8 የመጀመሪያው የQSO ፓይልአፕ ተሳታፊ",
     "MODAL_SHARE_TITLE": "አገናኝ ወደ ቅንጥብ ሰሌዳ ተቀድቷል!",

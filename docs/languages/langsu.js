@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "DXpedition munggaran maké LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Pikeun LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpedition LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Aktivasi POTA lengkep munggaran maké LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Stasion pileup QSO munggaran ngagunakeun LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Pamilon pileup QSO munggaran ngagunakeun LQ8",
     "MODAL_SHARE_TITLE": "Link Disalin ka Clipboard!",

@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Prvá DXpedícia s LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Za LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpedícia LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Prvá úplná aktivácia POTA s LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Prvá stanica QSO pileupu pomocou LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Prvý účastník QSO pileupu pomocou LQ8",
     "MODAL_SHARE_TITLE": "Odkaz bol skopírovaný do schránky!",

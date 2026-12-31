@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "DXpedition ya kwanza kwa kutumia LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Kwa LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpedition ya LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Uamilishaji kamili wa kwanza wa POTA kwa kutumia LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Kituo cha kwanza cha pileup ya QSO kwa kutumia LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Mshiriki wa kwanza wa pileup ya QSO kwa kutumia LQ8",
     "MODAL_SHARE_TITLE": "Kiungo kimenakiliwa kwenye ubao wa kunakili!",

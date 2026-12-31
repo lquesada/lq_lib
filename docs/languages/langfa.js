@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "نخستین DXpedition با LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "برای LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpedition LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "نخستین فعال‌سازی کامل POTA با LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "اولین ایستگاه پایل‌آپ QSO با استفاده از LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "اولین شرکت‌کننده در پایل‌آپ QSO با استفاده از LQ8",
     "MODAL_SHARE_TITLE": "لینک در کلیپ‌بورد کپی شد!",

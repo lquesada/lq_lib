@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Primera DXpedició amb LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Per l'LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpedició LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Primera activació POTA completa amb LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Primera estació de pileup QSO usant LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Primer participant en un pileup QSO usant LQ8",
     "MODAL_SHARE_TITLE": "Enllaç copiat al porta-retalls!",

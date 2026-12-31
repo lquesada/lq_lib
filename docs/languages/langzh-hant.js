@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "首次使用 LQ8 的 DX 遠征",
     "COMMUNITY_FOR_LQ8_DAY": "表彰 LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX 遠征",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "首次使用 LQ8 的完整 POTA 啟用",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "首次使用 LQ8 的 QSO pileup 主台",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "首次使用 LQ8 的 QSO pileup 參與者",
     "MODAL_SHARE_TITLE": "連結已複製到剪貼簿！",

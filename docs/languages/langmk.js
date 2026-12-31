@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Прва DX експедиција со LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "За LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX експедиција",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Прва целосна POTA активација со LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Прва станица со QSO пајлап со LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Прв учесник во QSO пајлап со LQ8",
     "MODAL_SHARE_TITLE": "Врската е копирана во клипбордот!",

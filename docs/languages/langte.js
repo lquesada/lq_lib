@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 ఉపయోగించి మొదటి DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day కోసం",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "LQ8 ఉపయోగించి మొదటి పూర్తి POTA యాక్టివేషన్",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 ని ఉపయోగించి మొదటి QSO పైలప్ స్టేషన్",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 ని ఉపయోగించి మొదటి QSO పైలప్ పాల్గొనేవారు",
     "MODAL_SHARE_TITLE": "లింక్ క్లిప్‌బోర్డ్‌కి కాపీ చేయబడింది!",

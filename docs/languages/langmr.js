@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 वापरून पहिले DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day साठी",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "LQ8 वापरून पहिले पूर्ण POTA ॲक्टिव्हेशन",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 चा वापर करून पहिले QSO पाइलअप स्टेशन",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 चा वापर करून पहिला QSO पाइलअप सहभागी",
     "MODAL_SHARE_TITLE": "लिंक क्लिपबोर्डवर कॉपी केली!",

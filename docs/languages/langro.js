@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Prima DXpediție cu LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Pentru LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpediție LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Prima activare POTA completă cu LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Prima stație de pileup QSO utilizând LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Primul participant la un pileup QSO utilizând LQ8",
     "MODAL_SHARE_TITLE": "Link copiat în clipboard!",

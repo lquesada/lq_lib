@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>First Full POTA Activation - SP5UKR - LQ8 Digital Mode Award</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #143252;
+      --gold-primary: #d4af37;
+      --gold-light: #fef08a;
+      --cyan-primary: #38bdf8;
+      --cyan-light: #bae6fd;
+      --cyan-glow: rgba(56, 189, 248, 0.45);
+      --text-white: #ffffff;
+      --text-silver: #e2e8f0;
+      --text-muted: #94a3b8;
+      --diploma-w: 297mm;
+      --diploma-h: 210mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #06111d;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen Toolbar */
+    .screen-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      max-width: var(--diploma-w);
+      margin-bottom: 20px;
+      background: rgba(14, 34, 56, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 10px 24px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      box-sizing: border-box;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .award-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan-primary);
+      box-shadow: 0 0 10px var(--cyan-primary);
+    }
+
+    .screen-toolbar .title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--cyan-primary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #041424;
+      border: none;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-print:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.65);
+      filter: brightness(1.08);
+    }
+
+    /* Responsive toolbar layout for tablets & phones */
+    @media screen and (max-width: 900px) {
+      .screen-toolbar {
+        border-radius: 18px;
+        padding: 12px 18px;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toolbar-brand {
+        justify-content: center;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .btn-print {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      body {
+        padding: 12px 8px 30px;
+      }
+
+      .screen-toolbar {
+        padding: 12px 14px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .btn-print {
+        padding: 10px 18px;
+        font-size: 13.5px;
+      }
+    }
+
+    /* Ultra-compact bar for phones held in landscape */
+    @media screen and (max-height: 500px) and (orientation: landscape) {
+      body {
+        padding: 8px 12px 20px;
+      }
+
+      .screen-toolbar {
+        flex-direction: row !important;
+        align-items: center !important;
+        padding: 6px 16px !important;
+        margin-bottom: 8px !important;
+        border-radius: 9999px !important;
+        gap: 14px !important;
+      }
+
+      .toolbar-actions {
+        width: auto !important;
+      }
+
+      .btn-print {
+        padding: 6px 14px !important;
+        font-size: 12px !important;
+      }
+    }
+
+    /* Diploma Responsive Viewport Scaler */
+    .diploma-scaler-container {
+      width: 100%;
+      max-width: var(--diploma-w);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 4px;
+      touch-action: pan-x pan-y pinch-zoom;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Diploma Canvas */
+    .diploma-wrapper {
+      position: relative;
+      width: var(--diploma-w);
+      height: var(--diploma-h);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(212, 175, 55, 0.45);
+      border-radius: 3px;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+      flex-shrink: 0;
+      transform-origin: top center;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .diploma-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .diploma-sheet {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 8mm 12mm 11mm 12mm;
+      background: radial-gradient(110% 85% at 50% 25%, #1b4370 0%, var(--bg-primary) 55%, #0c2138 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Background RF Watermark */
+    .watermark-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.045;
+    }
+
+    /* The park: meadow, trees, a wire loop on a pole and the radio on its table */
+    .park-scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Multi-layered Borders */
+    .border-primary-gold {
+      position: absolute;
+      top: 5mm;
+      left: 5mm;
+      right: 5mm;
+      bottom: 5mm;
+      border: 2.5px solid var(--gold-primary);
+      pointer-events: none;
+    }
+
+    .border-secondary-cyan {
+      position: absolute;
+      top: 7.5mm;
+      left: 7.5mm;
+      right: 7.5mm;
+      bottom: 7.5mm;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      pointer-events: none;
+    }
+
+    /* Classical Corner Ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      fill: none;
+      stroke: var(--gold-primary);
+      stroke-width: 2;
+    }
+    .corner-tl { top: 6mm; left: 6mm; }
+    .corner-tr { top: 6mm; right: 6mm; transform: scaleX(-1); }
+    .corner-bl { bottom: 6mm; left: 6mm; transform: scaleY(-1); }
+    .corner-br { bottom: 6mm; right: 6mm; transform: scale(-1, -1); }
+
+    /* Content Area */
+    .diploma-content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0mm 3mm 0mm 3mm;
+    }
+
+    /* Header with Enlarged Prominent Logos */
+    .header-block {
+      display: grid;
+      grid-template-columns: 140px 1fr 140px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-container {
+      width: 135px;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+    }
+
+    /* LQ8 Logo */
+    .logo-lq8-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 16px var(--cyan-glow));
+    }
+
+    /* qFT8 Circular Logo enlarged */
+    .logo-qft8-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      clip-path: circle(49.5% at 50% 50%);
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 16px var(--cyan-glow));
+    }
+
+    .header-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-badge {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .top-badge::before,
+    .top-badge::after {
+      content: '';
+      width: 48px;
+      height: 1.5px;
+      background: var(--gold-primary);
+    }
+
+    .main-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 0%, #e2f4ff 50%, #9ad3f5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .sub-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Preamble Statement */
+    .proclamation-text {
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-silver);
+      max-width: 920px;
+      margin: 2px auto 6px;
+    }
+
+    .proclamation-text strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .proclamation-text .mode-tag {
+      color: var(--cyan-light);
+      font-weight: 800;
+    }
+
+    /* Two Stations Showcase (Callsigns) */
+    .stations-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      margin: 4px 0 6px;
+    }
+
+    .station-card {
+      background: linear-gradient(145deg, rgba(27, 65, 105, 0.85) 0%, rgba(13, 34, 58, 0.95) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .station-location {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--cyan-primary);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .callsign-text {
+      font-family: 'Orbitron', 'Montserrat', sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      line-height: 1;
+      margin: 2px 0 10px;
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.55), 0 3px 8px rgba(0,0,0,0.8);
+    }
+
+    .station-specs-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(8, 23, 40, 0.85);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--gold-light);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      white-space: nowrap;
+      max-width: calc(100% - 8px);
+    }
+
+    .station-specs-pill .separator {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Center RF Wave Link */
+    .center-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .rf-wave-svg {
+      width: 100%;
+      height: 44px;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
+    }
+
+    /* Consolidated Telemetry Data Row */
+    .qso-telemetry-banner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      background: rgba(10, 27, 47, 0.88);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 4px 0 6px;
+      box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .telemetry-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0 4px;
+    }
+
+    .telemetry-item:last-child {
+      border-right: none;
+    }
+
+    .tel-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan-primary);
+      margin-bottom: 3px;
+    }
+
+    .tel-value {
+      font-family: 'Rajdhani', 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .tel-value.gold {
+      color: var(--gold-light);
+    }
+
+    /* Bottom Section: Grouped Footer and Website URLs */
+    .bottom-section-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      margin-top: 2px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid rgba(212, 175, 55, 0.35);
+      padding-top: 8px;
+      margin-bottom: 3px;
+    }
+
+    .footer-seal-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gold-seal-vector {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .gold-seal-vector svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .seal-text-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .seal-text-title {
+      font-family: 'Cinzel', serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.06em;
+    }
+
+    .seal-text-sub {
+      font-size: 12.5px;
+      color: var(--cyan-primary);
+      font-weight: 700;
+    }
+
+    /* Bottom Centered Website URL */
+    .bottom-web-links {
+      text-align: center;
+      font-size: 11px;
+      color: #768da6;
+      letter-spacing: 0.16em;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      margin-top: 2px;
+      margin-bottom: 0;
+    }
+
+    .signature-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      justify-self: flex-end;
+    }
+
+    .sign-prompt {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 2px;
+    }
+
+    .handwritten-signature {
+      font-family: 'Alex Brush', cursive;
+      font-size: 42px;
+      color: #ffffff;
+      line-height: 0.95;
+      margin-right: 14px;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+      user-select: none;
+    }
+
+    .sign-underline {
+      width: 240px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary));
+      margin: 3px 0 5px;
+    }
+
+    .signatory-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .signatory-name .call {
+      color: var(--cyan-primary);
+      font-weight: 700;
+    }
+
+    .signatory-role {
+      font-size: 12.5px;
+      color: var(--text-silver);
+      margin-top: 1px;
+    }
+
+    /* Print Rules */
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        background: #06111d !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+      }
+
+      .screen-toolbar,
+      .mobile-hint,
+      .no-print {
+        display: none !important;
+      }
+
+      .diploma-scaler-container {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        transform: none !important;
+      }
+
+      .diploma-wrapper {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: auto !important;
+        padding: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        page-break-before: avoid !important;
+        break-inside: avoid !important;
+        transform: none !important;
+        cursor: default !important;
+      }
+
+      .diploma-sheet {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      @media (orientation: portrait) {
+        .diploma-wrapper {
+          width: 100vw !important;
+          height: calc(100vw * 210 / 297) !important;
+          max-width: 100vw !important;
+          max-height: 100vh !important;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Toolbar -->
+  <div class="screen-toolbar no-print">
+    <div class="toolbar-brand">
+      <span class="award-dot"></span>
+      <span class="title">Amateur Radio Award</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn-print" onclick="triggerPrint()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save as PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Diploma Responsive Scaler Container -->
+  <div class="diploma-scaler-container" id="scalerContainer">
+    <!-- Diploma Canvas (297mm x 210mm) -->
+    <div class="diploma-wrapper" id="diplomaWrapper">
+      <div class="diploma-sheet">
+
+      <!-- Background Watermark Vectors -->
+      <svg class="watermark-layer" viewBox="0 0 297 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="148.5" cy="105" r="45" stroke="#38bdf8" stroke-width="0.3" stroke-dasharray="1.5 1.5" />
+        <circle cx="148.5" cy="105" r="75" stroke="#38bdf8" stroke-width="0.3" stroke-dasharray="2 2" />
+        <circle cx="148.5" cy="105" r="105" stroke="#d4af37" stroke-width="0.4" stroke-dasharray="1 1" />
+        <circle cx="148.5" cy="105" r="135" stroke="#38bdf8" stroke-width="0.3" />
+        <path d="M 10 105 Q 45 75 80 105 T 148.5 105 T 217 105 T 287 105" stroke="#38bdf8" stroke-width="0.5" />
+        <path d="M 10 105 Q 45 135 80 105 T 148.5 105 T 217 105 T 287 105" stroke="#d4af37" stroke-width="0.3" opacity="0.6" />
+      </svg>
+
+      <!-- The Park Activation Scene -->
+      <svg class="park-scene" viewBox="0 0 1122 794" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="parkDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity="0"/><stop offset="0.72" stop-color="#38bdf8" stop-opacity="0.13"/><stop offset="1" stop-color="#fef08a" stop-opacity="0.24"/></linearGradient>
+          <linearGradient id="parkMeadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c5a55"/><stop offset="0.45" stop-color="#143f4c"/><stop offset="1" stop-color="#0c2138" stop-opacity="0"/></linearGradient>
+          <linearGradient id="parkFir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a78"/><stop offset="1" stop-color="#154a4f"/></linearGradient>
+          <clipPath id="parkFrame"><rect x="29" y="29" width="1064" height="736"/></clipPath>
+        </defs>
+        <g clip-path="url(#parkFrame)">
+        <rect x="0" y="250" width="1122" height="250" fill="url(#parkDawn)"/>
+        <path d="M0 505 L0 452 L8.3 438.1 L16.6 460.9 L23.5 428.1 L30.4 458.3 L37.2 428.8 L44 455.3 L52.9 440.2 L61.8 455.8 L70.6 420.5 L79.4 456.1 L87.2 425.7 L94.9 463.5 L104.6 431.7 L114.2 463.8 L121 419.7 L127.8 457.6 L135 438.9 L142.3 457.8 L153.3 437.3 L164.3 460.2 L174.3 432.3 L184.3 459.9 L191.2 440.5 L198 456.9 L208.3 430.9 L218.5 457.8 L228.2 430.2 L238 457.7 L248.8 423.8 L259.7 457.2 L269.4 428.3 L279 462.9 L289.5 434.5 L300 463.8 L307.2 431.1 L314.3 461.8 L321.7 429.3 L329 455.4 L339.2 422.1 L349.4 460.2 L360.7 433.8 L372 461.3 L381.8 426.9 L391.5 459.1 L402.7 417.4 L413.8 459.3 L423.9 440.4 L434.1 461.3 L444.1 416.2 L454.2 462.4 L462.3 432 L470.3 461 L476.9 430 L483.6 456.5 L490.7 440.5 L497.9 461.9 L505.1 435.6 L512.3 458.5 L523.6 439.9 L534.9 459 L544.4 419 L553.9 462.4 L565.2 434.8 L576.4 458.7 L584.9 419 L593.4 463.6 L600.7 437.4 L608 457.1 L615.8 429.4 L623.6 460.3 L631.5 441.9 L639.5 458.8 L648 427.3 L656.5 463.6 L666.8 428.6 L677.1 460.6 L687.4 440.6 L697.6 463.1 L708.4 419.3 L719.2 462.2 L727.8 431.6 L736.5 455.9 L746.5 440.4 L756.4 455.6 L764.1 437.8 L771.7 458.1 L778.5 442 L785.3 456.4 L792.4 432.5 L799.4 455.2 L810.7 426 L822.1 456.3 L829.9 433 L837.8 458.3 L845 419.9 L852.2 463.9 L861.2 429.4 L870.3 455.8 L877.4 433.1 L884.4 457.4 L895.5 437.8 L906.6 455.2 L918.3 428.3 L930 456.3 L939.5 441.3 L949 459.8 L960.9 419.6 L972.8 461.3 L980.7 432.5 L988.6 456.5 L999.4 428.2 L1010.1 462 L1018.4 436.2 L1026.7 462.3 L1038.7 419.8 L1050.6 462.3 L1061.6 422.8 L1072.6 457 L1081.9 432.8 L1091.3 455.3 L1097.9 434.7 L1104.6 457.3 L1114.9 417.1 L1125.2 459 L1122 505Z" fill="#1d5276"/>
+        <path d="M0 505 L0 470 L14.6 446.2 L29.1 481.6 L39.7 461.6 L50.2 475.8 L59.6 461.9 L69 479 L83.3 449.2 L97.6 477.8 L110.2 450 L122.7 474.7 L135.3 447.8 L148 480.3 L161.2 456.4 L174.5 475.4 L188 459.3 L201.5 480.4 L216.3 458.1 L231.1 477.2 L245.8 451.5 L260.4 475.4 L269.3 463 L278.2 481.2 L291.8 463.1 L305.4 480.6 L320.3 452.9 L335.2 476.8 L347 463.4 L358.9 474.1 L373.7 453 L388.4 478.2 L403 457.3 L417.5 481 L431.3 461.8 L445.1 476 L455.1 461.2 L465.2 478.7 L475 457.6 L484.8 475 L499.2 458.9 L513.6 477.7 L525.6 447.9 L537.7 477.4 L552.1 456 L566.6 478.3 L578.2 465.6 L589.9 477.5 L599.2 465.9 L608.5 480.4 L617.7 456.5 L626.9 479.8 L638.8 459.5 L650.7 478.1 L662.6 450.3 L674.4 474.8 L686.4 461 L698.3 476.2 L711.7 455.8 L725.1 478.5 L738.4 447.8 L751.7 477.5 L764 455.9 L776.3 478.1 L789.2 457 L802 478.3 L813.4 447.2 L824.7 479.6 L838.8 447.2 L853 476.1 L864.9 447.1 L876.8 480.7 L885.8 463.6 L894.7 477.5 L903.2 461.2 L911.7 474.6 L924.4 450.3 L937.1 481.2 L946.2 451.7 L955.3 479.3 L964.3 448.3 L973.3 481.7 L982.8 446.9 L992.4 477.2 L1003.8 446.2 L1015.2 480.7 L1024.3 457.4 L1033.4 478.1 L1043.8 462.1 L1054.2 476.5 L1067.2 465.6 L1080.3 478.4 L1091.4 465.6 L1102.5 476.7 L1114.8 455.8 L1127.2 474.5 L1122 505Z" fill="#174660"/>
+        <path d="M0 488 Q180 474 400 484 T800 482 T1122 486 L1122 700 L0 700Z" fill="url(#parkMeadow)"/>
+        <path d="M78 350 L89.5 374.8 L84 369.2 L93.8 397.8 L86.2 392.2 L98.1 420.8 L88.5 415.2 L102.4 443.8 L90.7 438.2 L106.7 466.8 L92.9 461.2 L111 489.8 L81 488 L81 500 L75 500 L75 488 L45 489.8 L63.1 461.2 L49.3 466.8 L65.3 438.2 L53.6 443.8 L67.5 415.2 L57.9 420.8 L69.8 392.2 L62.2 397.8 L72 369.2 L66.5 374.8Z M128 307 L142.3 339.4 L135.5 332.2 L147.7 369.5 L138.2 362.2 L153 399.5 L141 392.3 L158.3 429.6 L143.8 422.3 L163.7 459.6 L146.5 452.4 L169 489.7 L131.7 487.3 L131.7 503 L124.3 503 L124.3 487.3 L87 489.7 L109.5 452.4 L92.3 459.6 L112.2 422.3 L97.7 429.6 L115 392.3 L103 399.5 L117.8 362.2 L108.3 369.5 L120.5 332.2 L113.7 339.4Z M262 380 L272.2 403.1 L267.3 398.8 L276.4 424.8 L269.5 420.5 L280.6 446.6 L271.7 442.2 L284.8 468.3 L273.8 463.9 L289 490 L264.4 488.6 L264.4 498 L259.6 498 L259.6 488.6 L235 490 L250.2 463.9 L239.2 468.3 L252.3 442.2 L243.4 446.6 L254.5 420.5 L247.6 424.8 L256.7 398.8 L251.8 403.1Z M1057 374 L1067.2 399.1 L1062.3 394.4 L1071.4 422.6 L1064.5 417.9 L1075.6 446.2 L1066.7 441.5 L1079.8 469.7 L1068.8 465 L1084 493.3 L1059.4 491.8 L1059.4 502 L1054.6 502 L1054.6 491.8 L1030 493.3 L1045.2 465 L1034.2 469.7 L1047.3 441.5 L1038.4 446.2 L1049.5 417.9 L1042.6 422.6 L1051.7 394.4 L1046.8 399.1Z M858 413 L865.5 429.5 L861.9 426.4 L868.6 444.9 L863.5 441.8 L871.8 460.4 L865.2 457.3 L874.9 475.8 L866.8 472.7 L878 491.3 L859.8 490.3 L859.8 497 L856.2 497 L856.2 490.3 L838 491.3 L849.2 472.7 L841.1 475.8 L850.8 457.3 L844.2 460.4 L852.5 441.8 L847.4 444.9 L854.1 426.4 L850.5 429.5Z" fill="url(#parkFir)"/>
+        <path d="M202 501L203.4 455" stroke="#8fb9c9" stroke-opacity="0.95" stroke-width="5" stroke-linecap="round"/>
+        <path d="M203.4 455L193.1 421.1M203.4 455L204.4 423.1M203.4 455L215.1 427.4" stroke="#8fb9c9" stroke-opacity="0.95" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M193.1 421.1L179.2 401.4M193.1 421.1L186.3 398.4M193.1 421.1L199.7 396.7M204.4 423.1L194.5 402.5M204.4 423.1L205.1 402.5M204.4 423.1L217.2 403.1M215.1 427.4L215 406.1M215.1 427.4L222.2 409.2M215.1 427.4L231.7 414.2" stroke="#8fb9c9" stroke-opacity="0.95" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M179.2 401.4L164.8 393.9M179.2 401.4L169.6 387.5M179.2 401.4L174.9 383.7M186.3 398.4L175.5 386.2M186.3 398.4L182.2 381.8M186.3 398.4L189.5 382.7M199.7 396.7L196.4 378.5M199.7 396.7L205.9 382M199.7 396.7L210.3 383.6M194.5 402.5L181.9 389.7M194.5 402.5L188.4 388.9M194.5 402.5L193.9 384.8M205.1 402.5L198.4 389M205.1 402.5L204.9 388.8M205.1 402.5L212.7 390M217.2 403.1L221.9 384.9M217.2 403.1L227.3 391.3M217.2 403.1L233.2 394.1M215 406.1L209.6 390.3M215 406.1L216.8 391.3M215 406.1L223 391.8M222.2 409.2L222.1 395.1M222.2 409.2L228.3 398.3M222.2 409.2L231.8 399.5M231.7 414.2L238 401.5M231.7 414.2L243.6 404.1M231.7 414.2L245.1 410.7" stroke="#8fb9c9" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M164.8 393.9L153.6 392.5M164.8 393.9L155.6 387.3M164.8 393.9L158.8 383.7M169.6 387.5L160.1 380.5M169.6 387.5L163.1 378.2M169.6 387.5L166.9 376.3M174.9 383.7L166.6 373.3M174.9 383.7L173.3 370.8M174.9 383.7L178.2 371.8M175.5 386.2L165.1 381.6M175.5 386.2L168.9 378.4M175.5 386.2L172.3 376M182.2 381.8L174.6 371.2M182.2 381.8L180.5 371M182.2 381.8L185 369.9M189.5 382.7L186.2 372.3M189.5 382.7L192.7 372.1M189.5 382.7L196 372.7M196.4 378.5L188.8 366.6M196.4 378.5L194.2 365.8M196.4 378.5L199.4 365.7M205.9 382L205.5 369.6M205.9 382L210.5 372.7M205.9 382L214.4 375.2M210.3 383.6L213 372M210.3 383.6L219 374.7M210.3 383.6L220.7 378.7M181.9 389.7L169.8 384.1M181.9 389.7L173.2 380.1M181.9 389.7L177.7 378.2M188.4 388.9L180.3 382.6M188.4 388.9L184.3 380.1M188.4 388.9L189.7 377.9M193.9 384.8L187.4 373.6M193.9 384.8L194 371.6M193.9 384.8L199.2 373.1M198.4 389L189.5 381M198.4 389L195 379.6M198.4 389L198.9 379M204.9 388.8L200.2 379M204.9 388.8L205.6 379.7M204.9 388.8L209.6 380.8M212.7 390L213.4 378.3M212.7 390L219.1 382.1M212.7 390L220.9 384.4M221.9 384.9L219.2 372.3M221.9 384.9L225.1 373.2M221.9 384.9L229.8 374.6M227.3 391.3L230.4 379.5M227.3 391.3L234.4 382.2M227.3 391.3L237.1 387.3M233.2 394.1L239.7 383.2M233.2 394.1L245.4 388M233.2 394.1L245.7 393M209.6 390.3L202.5 381.1M209.6 390.3L206.1 379M209.6 390.3L210.7 378.4M216.8 391.3L213.3 381.1M216.8 391.3L217.7 381M216.8 391.3L222.5 381.2M223 391.8L223.1 379.6M223 391.8L229.4 382M223 391.8L232.7 384.2M222.1 395.1L217.6 386.3M222.1 395.1L223.4 385.7M222.1 395.1L226.9 386.6M228.3 398.3L229.2 389.3M228.3 398.3L233.1 390.4M228.3 398.3L235.6 392.1M231.8 399.5L236.2 389.8M231.8 399.5L238.7 392.4M231.8 399.5L240.9 395.5M238 401.5L238.7 391.1M238 401.5L241.8 393.2M238 401.5L245.8 394.4M243.6 404.1L249.9 393.9M243.6 404.1L252.2 396.6M243.6 404.1L255 400.8M245.1 410.7L252.1 404.3M245.1 410.7L254.7 408.8M245.1 410.7L254.7 413.7" stroke="#8fb9c9" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M153.6 392.5L145.9 395.5M153.6 392.5L145.5 390.4M153.6 392.5L147 388.6M155.6 387.3L148.1 385.5M155.6 387.3L148.8 382.8M155.6 387.3L152 380.7M158.8 383.7L152.5 378.7M158.8 383.7L155.7 376.8M158.8 383.7L158.7 375.4M160.1 380.5L151.5 379.2M160.1 380.5L153.9 376M160.1 380.5L156.1 373.8M163.1 378.2L155.5 374.1M163.1 378.2L158.7 371.8M163.1 378.2L161.5 370.6M166.9 376.3L160.9 370M166.9 376.3L165.6 369M166.9 376.3L168.8 367.7M166.6 373.3L158.4 368.3M166.6 373.3L161.1 365.6M166.6 373.3L165.5 364.2M173.3 370.8L168.7 362.6M173.3 370.8L172.5 362.5M173.3 370.8L175.5 362.5M178.2 371.8L176.4 363.6M178.2 371.8L181.7 363.3M178.2 371.8L184.1 365.7M165.1 381.6L156.1 380.8M165.1 381.6L158.4 378.2M165.1 381.6L160.7 375.2M168.9 378.4L162.1 375.3M168.9 378.4L164.9 373.1M168.9 378.4L167.3 372M172.3 376L167.3 370.8M172.3 376L169.8 369.3M172.3 376L173 368.3M174.6 371.2L166.8 365.9M174.6 371.2L168.9 363.2M174.6 371.2L172.3 361.8M180.5 371L176.3 363.6M180.5 371L179.8 363.2M180.5 371L183.1 364.2M185 369.9L183.8 360.5M185 369.9L187.8 361.8M185 369.9L191.2 363.4M186.2 372.3L181.1 366.9M186.2 372.3L184.7 364.8M186.2 372.3L187.6 364.4M192.7 372.1L190.7 363.8M192.7 372.1L195.6 365M192.7 372.1L198.3 366.2M196 372.7L196.9 364.7M196 372.7L200.7 365.5M196 372.7L203.4 367.8M188.8 366.6L180.1 360.5M188.8 366.6L183.6 359M188.8 366.6L187.2 356.2M194.2 365.8L188.6 359.1M194.2 365.8L192.6 356.7M194.2 365.8L197.2 356.8M199.4 365.7L197.6 356.3M199.4 365.7L201.5 356.2M199.4 365.7L205.5 357.5M205.5 369.6L202.4 361.2M205.5 369.6L205.3 361.5M205.5 369.6L209.7 362.3M210.5 372.7L210.9 364.5M210.5 372.7L213.8 365.9M210.5 372.7L216.8 368M214.4 375.2L218.6 368.5M214.4 375.2L219.5 370.8M214.4 375.2L221.8 373.6M213 372L212.1 364.1M213 372L215.9 363.7M213 372L218.3 364.6M219 374.7L221.8 366.2M219 374.7L225.9 368.1M219 374.7L227.3 372M220.7 378.7L225.2 372.3M220.7 378.7L227.9 376.2M220.7 378.7L228.5 379.5M169.8 384.1L159.2 383M169.8 384.1L161.2 379.5M169.8 384.1L162.8 376.9M173.2 380.1L164.9 376.2M173.2 380.1L166.4 373.2M173.2 380.1L170 371.5M177.7 378.2L171.3 370.8M177.7 378.2L174.8 369.9M177.7 378.2L178.4 369.3M180.3 382.6L173.1 380.1M180.3 382.6L174.2 377.9M180.3 382.6L177.8 375.7M184.3 380.1L178.7 376M184.3 380.1L181.3 374.4M184.3 380.1L184.1 373.1M189.7 377.9L187.2 370.3M189.7 377.9L191 370.5M189.7 377.9L193.5 371.7M187.4 373.6L179.3 367.5M187.4 373.6L183 366.2M187.4 373.6L186.3 364.6M194 371.6L190.5 361.8M194 371.6L193.7 363.2M194 371.6L198.9 362.7M199.2 373.1L198.3 364M199.2 373.1L204.1 365.2M199.2 373.1L207.2 367.4M189.5 381L181.1 377.8M189.5 381L184 374.9M189.5 381L186.7 373.7M195 379.6L190.3 373.8M195 379.6L192.9 373.5M195 379.6L195.5 372.3M198.9 379L195.6 372.4M198.9 379L199.6 372.2M198.9 379L202 372.4M200.2 379L193.9 373.2M200.2 379L197.4 372.3M200.2 379L200 370.5M205.6 379.7L202.7 373.6M205.6 379.7L206.6 373.5M205.6 379.7L208.8 373.7M209.6 380.8L209.7 374.2M209.6 380.8L213.2 375.2M209.6 380.8L215.2 376.6M213.4 378.3L209.9 370M213.4 378.3L213.8 370.7M213.4 378.3L217.7 371.6M219.1 382.1L220.5 375.1M219.1 382.1L223.8 376.6M219.1 382.1L225.4 379.8M220.9 384.4L225 379.1M220.9 384.4L226 380.7M220.9 384.4L228.4 383.3M219.2 372.3L214.2 363.8M219.2 372.3L217 363.3M219.2 372.3L221.3 363.5M225.1 373.2L222.9 364.8M225.1 373.2L227.7 364.4M225.1 373.2L230.8 365.6M229.8 374.6L232.7 364.9M229.8 374.6L235 368.2M229.8 374.6L237.9 370.5M230.4 379.5L228.1 371M230.4 379.5L233.6 371.2M230.4 379.5L235 373M234.4 382.2L236.2 373.5M234.4 382.2L240 376.7M234.4 382.2L242.3 378M237.1 387.3L242.5 382.1M237.1 387.3L243.3 384.8M237.1 387.3L245.2 388.3M239.7 383.2L240.9 373.2M239.7 383.2L245.2 376.5M239.7 383.2L247 378M245.4 388L251.5 379.4M245.4 388L254.7 384.4M245.4 388L255.3 388.5M245.7 393L254.1 388.1M245.7 393L253.9 392M245.7 393L253.5 396.5M202.5 381.1L195.2 377.9M202.5 381.1L197.7 374.1M202.5 381.1L200.9 373.3M206.1 379L200.4 372M206.1 379L204.6 370.7M206.1 379L206.9 370.1M210.7 378.4L207.4 369.7M210.7 378.4L211.3 370.4M210.7 378.4L214.5 371.3M213.3 381.1L208.5 374.9M213.3 381.1L210.7 373.7M213.3 381.1L214.6 372.9M217.7 381L215.6 373.2M217.7 381L219.2 374.6M217.7 381L221.1 375M222.5 381.2L223.6 372.1M222.5 381.2L227 373.9M222.5 381.2L229 376.7M223.1 379.6L219.9 371.7M223.1 379.6L223.4 371.7M223.1 379.6L226.5 371.9M229.4 382L230.2 374.3M229.4 382L234.1 375.1M229.4 382L236.1 377.5M232.7 384.2L236.7 376.9M232.7 384.2L239.2 378.9M232.7 384.2L241.6 382.5M217.6 386.3L212.5 381.4M217.6 386.3L214.9 380.1M217.6 386.3L217.3 378.7M223.4 385.7L221 378.9M223.4 385.7L224.2 379.8M223.4 385.7L227.6 380.5M226.9 386.6L228.2 379.5M226.9 386.6L229.9 381.1M226.9 386.6L232.9 382.6M229.2 389.3L227.3 383.5M229.2 389.3L229.9 383.2M229.2 389.3L232.8 384.6M233.1 390.4L234.5 384.3M233.1 390.4L236.5 384.5M233.1 390.4L238.9 387.5M235.6 392.1L238.8 385.2M235.6 392.1L241.4 388M235.6 392.1L242.5 389.9M236.2 389.8L235.7 382.4M236.2 389.8L239.4 383.1M236.2 389.8L241.5 385.2M238.7 392.4L241.5 386.4M238.7 392.4L244 387.6M238.7 392.4L245.5 389.3M240.9 395.5L246 390M240.9 395.5L247.1 392.8M240.9 395.5L247.9 395.9M238.7 391.1L235.5 383.8M238.7 391.1L239.9 384.1M238.7 391.1L242 384.5M241.8 393.2L241.8 386.9M241.8 393.2L244.7 387.5M241.8 393.2L246.7 388.5M245.8 394.4L249.4 387.6M245.8 394.4L251.1 389.3M245.8 394.4L253.6 392.1M249.9 393.9L251.5 385.8M249.9 393.9L255.2 387.6M249.9 393.9L258.1 389.8M252.2 396.6L256.1 389.9M252.2 396.6L258.6 391.3M252.2 396.6L260.5 393.8M255 400.8L261.1 394.8M255 400.8L262.6 399.6M255 400.8L263.3 401.9M252.1 404.3L255.6 398M252.1 404.3L257.2 400.8M252.1 404.3L258.3 403M254.7 408.8L260.8 404.2M254.7 408.8L261.5 407.9M254.7 408.8L260.8 411M254.7 413.7L262.4 412.7M254.7 413.7L261.9 416.1M254.7 413.7L259.7 418.7" stroke="#8fb9c9" stroke-opacity="0.75" stroke-width="0.6" stroke-linecap="round"/>
+        <g stroke-linecap="round" stroke-linejoin="round">
+        <path d="M962 302 L886 452 L1044 452 Z" stroke="#fef08a" stroke-width="1.7"/>
+        <path d="M886 452 L872 499 M1044 452 L1054 499" stroke="#bae6fd" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+        <path d="M964 502 L962.8 410" stroke="#e2e8f0" stroke-width="4"/><path d="M962.8 410 L962.3 345" stroke="#e2e8f0" stroke-width="2.8"/><path d="M962.3 345 L962 299" stroke="#e2e8f0" stroke-width="1.7"/>
+        <circle cx="962" cy="300" r="2.6" fill="#d4af37"/><circle cx="886" cy="452" r="2.4" fill="#d4af37"/><circle cx="1044" cy="452" r="2.4" fill="#d4af37"/>
+        <path d="M886 452 Q893 478 912 477" stroke="#bae6fd" stroke-width="1.3"/>
+        <path d="M970.5 291.5 A12 12 0 0 1 970.5 308.5 M953.5 291.5 A12 12 0 0 0 953.5 308.5" stroke="#38bdf8" stroke-opacity="0.95" stroke-width="2"/>
+        <path d="M976.8 285.2 A21 21 0 0 1 976.8 314.8 M947.2 285.2 A21 21 0 0 0 947.2 314.8" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2"/>
+        <path d="M983.2 278.8 A30 30 0 0 1 983.2 321.2 M940.8 278.8 A30 30 0 0 0 940.8 321.2" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+        <path d="M908 487 L950 487 M914 487 L924 503 M944 487 L934 503" stroke="#bae6fd" stroke-width="2"/>
+        <rect x="912" y="470" width="31" height="16" rx="2.5" fill="#0a1b2f" stroke="#bae6fd" stroke-width="1.3"/><rect x="915.5" y="473.5" width="14" height="9" rx="1" fill="#38bdf8"/><circle cx="936.5" cy="478" r="3.2" stroke="#fef08a" stroke-width="1.3"/>
+        </g>
+        <path d="M74.9 505Q74.9 490.6 70.4 481M74.3 505Q74.3 494.9 78.8 488.1M61.6 505Q61.6 488.5 68.4 477.5M70.2 505Q70.2 488.2 67.6 477.1M55 505Q55 495 50.1 488.4M71 505Q71 490.7 71.2 481.2M78.3 505Q78.3 494 74.5 486.6M236 505Q236 495.2 229 488.6M228.2 505Q228.2 494.3 226.2 487.1M224.8 505Q224.8 489.1 226.1 478.5M224.3 505Q224.3 488.7 224 477.8M222.5 505Q222.5 485.3 218.9 472.1M222.9 505Q222.9 494.4 224.8 487.3M241.7 505Q241.7 487 240.3 474.9M993.9 505Q993.9 495.3 995.9 488.8M1001.6 505Q1001.6 491.6 1003.7 482.7M998.5 505Q998.5 485.3 1001.8 472.1M993.5 505Q993.5 485.6 987.1 472.7M1000.8 505Q1000.8 491 997.1 481.7M988.5 505Q988.5 487 981.7 475M1001.3 505Q1001.3 485.2 996.3 472.1M1056.2 505Q1056.2 488.8 1056.3 478.1M1067.7 505Q1067.7 486.6 1063.1 474.4M1059 505Q1059 492.2 1052.7 483.6M1074.1 505Q1074.1 486.9 1077.1 474.9M1051.2 505Q1051.2 486.3 1054.6 473.8M1063.1 505Q1063.1 487.4 1062.4 475.6M1056.9 505Q1056.9 494.3 1053.1 487.1" stroke="#d4af37" stroke-opacity="0.75" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        </svg>
+
+      <!-- Frame Borders -->
+      <div class="border-primary-gold"></div>
+      <div class="border-secondary-cyan"></div>
+
+      <!-- Classical Corner Ornaments -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 44 44">
+        <path d="M2 42 L2 2 L42 2 M6 38 L6 6 L38 6 M12 12 L12 26 M12 12 L26 12 M16 16 L22 16 M16 16 L16 22" />
+        <circle cx="12" cy="12" r="2.2" fill="#d4af37" />
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 44 44">
+        <path d="M2 42 L2 2 L42 2 M6 38 L6 6 L38 6 M12 12 L12 26 M12 12 L26 12 M16 16 L22 16 M16 16 L16 22" />
+        <circle cx="12" cy="12" r="2.2" fill="#d4af37" />
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 44 44">
+        <path d="M2 42 L2 2 L42 2 M6 38 L6 6 L38 6 M12 12 L12 26 M12 12 L26 12 M16 16 L22 16 M16 16 L16 22" />
+        <circle cx="12" cy="12" r="2.2" fill="#d4af37" />
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 44 44">
+        <path d="M2 42 L2 2 L42 2 M6 38 L6 6 L38 6 M12 12 L12 26 M12 12 L26 12 M16 16 L22 16 M16 16 L16 22" />
+        <circle cx="12" cy="12" r="2.2" fill="#d4af37" />
+      </svg>
+
+      <!-- Main Diploma Body Content -->
+      <div class="diploma-content">
+
+        <!-- Top Header with Enlarged Prominent Logos -->
+        <header class="header-block">
+          <!-- LQ8 Logo -->
+          <div class="logo-container" title="LQ8 Digital Protocol">
+            <img src="lq8.png" alt="LQ8 Protocol Emblem" class="logo-lq8-img">
+          </div>
+
+          <!-- Central Title Cluster -->
+          <div class="header-center">
+            <div class="top-badge">Amateur Radio Award</div>
+            <h1 class="main-heading" style="font-size: 35px;">First Full POTA Activation</h1>
+            <h2 class="sub-heading">LQ8 Digital Mode</h2>
+          </div>
+
+          <!-- qFT8 Logo -->
+          <div class="logo-container" title="qFT8 Software Suite">
+            <img src="qft8.png" alt="qFT8 Software Emblem" class="logo-qft8-img">
+          </div>
+        </header>
+
+        <!-- Preamble Proclamation -->
+        <p class="proclamation-text">
+          Awarded to Andriy <strong>SP5UKR</strong> for the first full Parks on the Air (POTA) activation in <span class="mode-tag">LQ8</span>: 10 contacts from the park on 31 December 2026, every one of them in LQ8. The tenth was also the farthest: the Mariana Islands, 10,779 km away.
+        </p>
+
+        <!-- The Station (Callsign as Hero) -->
+        <section class="stations-showcase" style="grid-template-columns: minmax(0, 520px); justify-content: center;">
+
+          <!-- Park activator: SP5UKR (Poland) -->
+          <div class="station-card">
+            <div class="station-location">
+              <span>Poland</span>
+              <span>🇵🇱</span>
+            </div>
+            <div class="callsign-text">SP5UKR</div>
+            <div class="station-specs-pill">
+              <span>POTA Activator</span>
+              <span class="separator">·</span>
+              <span>PL-0670 &amp; PL-0576 (2-Fer)</span>
+              <span class="separator">·</span>
+              <span>KO02</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Consolidated Telemetry Row -->
+        <div class="qso-telemetry-banner">
+          <div class="telemetry-item">
+            <span class="tel-label">Date</span>
+            <span class="tel-value gold">2026-12-31</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="tel-label">Time</span>
+            <span class="tel-value gold">10:08–11:04 UTC</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="tel-label">Band</span>
+            <span class="tel-value">20 Meters</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="tel-label">Frequency</span>
+            <span class="tel-value">14,084 kHz</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="tel-label">Contacts</span>
+            <span class="tel-value gold">10, all in LQ8</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="tel-label">Farthest</span>
+            <span class="tel-value gold">10,779 km</span>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Grouped Footer, Medal & Website URLs -->
+        <div class="bottom-section-wrap">
+          <footer class="footer-row">
+
+            <!-- Left: Commemorative Gold Seal -->
+            <div class="footer-seal-group">
+              <div class="gold-seal-vector">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="46" stroke="url(#goldGrad)" stroke-width="2.2" stroke-dasharray="3.5 2" />
+                  <circle cx="50" cy="50" r="41" fill="#0d243c" stroke="url(#goldGrad)" stroke-width="2"/>
+                  <path d="M50 16 L53.9 22.8 L52.1 21.7 L55.8 29.2 L53 28.2 L57.6 35.7 L54 34.6 L59.5 42.1 L50.9 41.8 L50.9 44 L49.1 44 L49.1 41.8 L40.5 42.1 L46 34.6 L42.4 35.7 L47 28.2 L44.2 29.2 L47.9 21.7 L46.1 22.8Z" fill="url(#goldGrad)" />
+                  <text x="50" y="52" text-anchor="middle" font-family="'Cinzel', serif" font-size="5.2" font-weight="900" fill="#fef08a" letter-spacing="0.4">FIRST FULL</text>
+                  <text x="50" y="62" text-anchor="middle" font-family="'Cinzel', serif" font-size="8.5" font-weight="900" fill="#ffffff" letter-spacing="0.6">ACTIVATION</text>
+                  <text x="50" y="70.5" text-anchor="middle" font-family="'Cinzel', serif" font-size="5.2" font-weight="900" fill="#fef08a" letter-spacing="0.4">LQ8</text>
+                  <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="50%" stop-color="#d4af37" />
+                      <stop offset="100%" stop-color="#8a6108" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="seal-text-desc">
+                <span class="seal-text-title">Official Historic Record</span>
+                <span class="seal-text-sub">Authenticated First Full LQ8 POTA Activation</span>
+              </div>
+            </div>
+
+            <!-- Right: Expedited By & Signature -->
+            <div class="signature-group">
+              <span class="sign-prompt">Expedited & Certified by</span>
+              <div class="handwritten-signature">Luis Quesada</div>
+              <div class="sign-underline"></div>
+              <div class="signatory-name">
+                Luis Quesada <span class="call">(HB9IPH)</span>
+              </div>
+              <span class="signatory-role">Creator of qFT8 & the LQ8 Protocol</span>
+            </div>
+
+          </footer>
+
+          <!-- Bottom Website URLs Centered in Small Grey Letters -->
+          <div class="bottom-web-links">
+            lq8.org / qFT8.com
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let fitScale = 1;
+    let currentScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isInteracting = false;
+
+    const baseWidth = 1122.52; // 297mm in px (96dpi)
+    const baseHeight = 793.70; // 210mm in px (96dpi)
+
+    function fitDiploma() {
+      const container = document.getElementById('scalerContainer');
+      const wrapper = document.getElementById('diplomaWrapper');
+      if (!container || !wrapper) return;
+
+      const availableWidth = container.clientWidth || (window.innerWidth - 32);
+      fitScale = Math.min(1, availableWidth / baseWidth);
+
+      if (currentScale <= fitScale * 1.05 || !isInteracting) {
+        currentScale = fitScale;
+        panX = 0;
+        panY = 0;
+        wrapper.style.transition = 'transform 0.15s ease-out';
+        wrapper.style.transform = `translate(0px, 0px) scale(${fitScale})`;
+        wrapper.style.transformOrigin = 'top center';
+        container.style.height = `${baseHeight * fitScale}px`;
+      }
+    }
+
+    function applyTransform(withTransition) {
+      const container = document.getElementById('scalerContainer');
+      const wrapper = document.getElementById('diplomaWrapper');
+      if (!container || !wrapper) return;
+
+      wrapper.style.transition = withTransition ? 'transform 0.2s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
+      wrapper.style.transform = `translate(${panX}px, ${panY}px) scale(${currentScale})`;
+      container.style.height = `${baseHeight * currentScale}px`;
+    }
+
+    // Touch Pinch-to-Zoom & Drag-to-Pan
+    (function initTouchAndDrag() {
+      const container = document.getElementById('scalerContainer');
+      const wrapper = document.getElementById('diplomaWrapper');
+      if (!container || !wrapper) return;
+
+      let touchStartDist = 0;
+      let touchStartScale = 1;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let initialPanX = 0;
+      let initialPanY = 0;
+      let lastTapTime = 0;
+      let isDraggingMouse = false;
+
+      wrapper.addEventListener('touchstart', (e) => {
+        isInteracting = true;
+        if (e.touches.length === 2) {
+          touchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          touchStartScale = currentScale;
+          if (e.cancelable) e.preventDefault();
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - lastTapTime < 300) {
+            lastTapTime = 0;
+            if (currentScale > fitScale * 1.1) {
+              currentScale = fitScale;
+              panX = 0;
+              panY = 0;
+              isInteracting = false;
+            } else {
+              currentScale = Math.min(2.0, Math.max(1.0, fitScale * 2.2));
+              panX = 0;
+              panY = 0;
+            }
+            applyTransform(true);
+            if (e.cancelable) e.preventDefault();
+            return;
+          }
+          lastTapTime = now;
+
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          initialPanX = panX;
+          initialPanY = panY;
+        }
+      }, { passive: false });
+
+      wrapper.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && touchStartDist > 0) {
+          const currentDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const factor = currentDist / touchStartDist;
+          const maxScale = Math.max(2.5, fitScale * 4);
+          currentScale = Math.max(fitScale * 0.9, Math.min(maxScale, touchStartScale * factor));
+          applyTransform(false);
+          if (e.cancelable) e.preventDefault();
+        } else if (e.touches.length === 1 && currentScale > fitScale * 1.05) {
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          panX = initialPanX + dx;
+          panY = initialPanY + dy;
+
+          const maxPanX = Math.max(0, (baseWidth * currentScale - container.clientWidth) / 2 + 60);
+          const maxPanY = Math.max(0, (baseHeight * currentScale - container.clientHeight) / 2 + 60);
+          panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+          panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+
+          applyTransform(false);
+          if (e.cancelable) e.preventDefault();
+        }
+      }, { passive: false });
+
+      function handleTouchEnd() {
+        if (currentScale <= fitScale * 1.05) {
+          currentScale = fitScale;
+          panX = 0;
+          panY = 0;
+          isInteracting = false;
+          applyTransform(true);
+        } else {
+          const maxPanX = Math.max(0, (baseWidth * currentScale - container.clientWidth) / 2);
+          const maxPanY = Math.max(0, (baseHeight * currentScale - container.clientHeight) / 2);
+          panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+          panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+          applyTransform(true);
+        }
+      }
+
+      wrapper.addEventListener('touchend', handleTouchEnd);
+      wrapper.addEventListener('touchcancel', handleTouchEnd);
+
+      // Desktop mouse drag when zoomed
+      wrapper.addEventListener('mousedown', (e) => {
+        if (currentScale > fitScale * 1.05) {
+          isDraggingMouse = true;
+          touchStartX = e.clientX;
+          touchStartY = e.clientY;
+          initialPanX = panX;
+          initialPanY = panY;
+          e.preventDefault();
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (isDraggingMouse && currentScale > fitScale * 1.05) {
+          const dx = e.clientX - touchStartX;
+          const dy = e.clientY - touchStartY;
+          panX = initialPanX + dx;
+          panY = initialPanY + dy;
+
+          const maxPanX = Math.max(0, (baseWidth * currentScale - container.clientWidth) / 2);
+          const maxPanY = Math.max(0, (baseHeight * currentScale - container.clientHeight) / 2);
+          panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+          panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+          applyTransform(false);
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDraggingMouse) {
+          isDraggingMouse = false;
+          applyTransform(true);
+        }
+      });
+    })();
+
+    function triggerPrint() {
+      const wrapper = document.getElementById('diplomaWrapper');
+      if (wrapper) wrapper.style.transform = '';
+      window.print();
+    }
+
+    window.addEventListener('resize', fitDiploma);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(fitDiploma, 150);
+    });
+    window.addEventListener('beforeprint', () => {
+      const wrapper = document.getElementById('diplomaWrapper');
+      if (wrapper) wrapper.style.transform = '';
+    });
+    window.addEventListener('afterprint', () => {
+      fitDiploma();
+    });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => fitDiploma()).observe(document.body);
+    }
+
+    document.addEventListener('DOMContentLoaded', fitDiploma);
+    window.addEventListener('load', fitDiploma);
+  </script>
+</body>
+</html>

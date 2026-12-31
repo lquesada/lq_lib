@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 erabilita lehen DXpedizioa",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Daygatik",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedizioa",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "LQ8 erabilita lehen POTA aktibazio osoa",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Lehen QSO pileup estazioa LQ8 erabiliz",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Lehen QSO pileup parte-hartzailea LQ8 erabiliz",
     "MODAL_SHARE_TITLE": "Esteka arbelera kopiatu da!",

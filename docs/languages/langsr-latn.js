@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Prva DX ekspedicija u LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Za LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX ekspedicija",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Prva potpuna POTA aktivacija u LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Prva stanica sa QSO pajlapom u LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Prvi učesnik QSO pajlapa u LQ8",
     "MODAL_SHARE_TITLE": "Link je kopiran u klipbord!",

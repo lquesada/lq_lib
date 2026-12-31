@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Першая DX-экспедыцыя ў LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "За LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DX-экспедыцыя ў LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Першая поўная актывацыя POTA ў LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Першая станцыя з пайлапам QSO ў LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Першы ўдзельнік пайлапу QSO ў LQ8",
     "MODAL_SHARE_TITLE": "Спасылка скапіравана ў буфер абмену!",

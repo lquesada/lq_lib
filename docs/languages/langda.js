@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Første DXpedition med LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "For LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8-DXpedition",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Første fulde POTA-aktivering med LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Første QSO-pileup-station med LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Første QSO-pileup-deltager med LQ8",
     "MODAL_SHARE_TITLE": "Link kopieret til udklipsholder!",

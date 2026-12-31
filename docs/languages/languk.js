@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Перша DX-експедиція з LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "За LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DX-експедиція LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Перша повна активація POTA з LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Перша станція QSO-пайлапу з використанням LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Перший учасник QSO-пайлапу з використанням LQ8",
     "MODAL_SHARE_TITLE": "Посилання скопійовано в буфер обміну!",

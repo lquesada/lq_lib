@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "An chéad DXpedition le LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "As LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "DXpedition LQ8",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "An chéad ghníomhachtú iomlán POTA le LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "An chéad stáisiún pileup QSO le LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "An chéad rannpháirtí i bpileup QSO le LQ8",
     "MODAL_SHARE_TITLE": "Nasc cóipeáilte chuig an ngearrthaisce!",

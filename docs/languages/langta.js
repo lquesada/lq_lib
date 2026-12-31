@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8 பயன்படுத்திய முதல் DXpedition",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day-க்காக",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DXpedition",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "LQ8 பயன்படுத்திய முதல் முழுமையான POTA ஆக்டிவேஷன்",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8 ஐப் பயன்படுத்தி முதல் QSO பைலப் நிலையம்",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8 ஐப் பயன்படுத்தி முதல் QSO பைலப் பங்கேற்பாளர்",
     "MODAL_SHARE_TITLE": "இணைப்பு கிளிப்போர்டில் நகலெடுக்கப்பட்டது!",

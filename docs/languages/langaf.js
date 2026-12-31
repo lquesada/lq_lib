@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "Eerste DXpedisie met LQ8",
     "COMMUNITY_FOR_LQ8_DAY": "Vir LQ8 Day",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8-DXpedisie",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "Eerste volledige POTA-aktivering met LQ8",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "Eerste QSO-pileupstasie met LQ8",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "Eerste QSO-pileupdeelnemer met LQ8",
     "MODAL_SHARE_TITLE": "Skakel na knipbord gekopieer!",

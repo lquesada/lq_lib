@@ -263,6 +263,7 @@ const langData = {
     "COMMUNITY_FIRST_DXPEDITION_USING": "LQ8을 사용한 최초의 DX 페디션",
     "COMMUNITY_FOR_LQ8_DAY": "LQ8 Day 공로",
     "COMMUNITY_LQ8_DXPEDITION": "LQ8 DX페디션",
+    "COMMUNITY_FIRST_FULL_POTA_USING": "LQ8을 사용한 최초의 완전한 POTA 액티베이션",
     "COMMUNITY_FIRST_PILEUP_STATION_USING": "LQ8을 사용한 첫 QSO 파일업 스테이션",
     "COMMUNITY_FIRST_PILEUP_PARTICIPANT_USING": "LQ8을 사용한 첫 QSO 파일업 참가자",
     "MODAL_SHARE_TITLE": "링크가 클립보드에 복사되었습니다!",
