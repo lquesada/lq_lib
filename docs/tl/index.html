@@ -258,6 +258,8 @@
       line-height: 1;
     }
     .brand-logo:hover { text-decoration: none; }
+    .brand-logo { display: inline-flex; align-items: center; gap: 9px; }
+    .brand-logo img { height: 1.75em; width: auto; margin: -0.3em 0; }
     .nav-links {
       display: flex;
       align-items: center;
@@ -383,6 +385,7 @@
     .nav-container.nav-tight .nav-links { gap: 10px; }
     .nav-container.nav-tight .nav-links a { font-size: 0.78rem; }
     .nav-container.nav-hide .nav-links { display: none; }
+    @media (max-width: 359px) { .brand-logo span { display: none; } }
 
     .btn {
       display: inline-flex;
@@ -1444,7 +1447,7 @@
   <!-- Header -->
   <header class="site-header">
     <div class="nav-container">
-      <a href="#" class="brand-logo"><span class="gradient-text">LQ8</span></a>
+      <a href="#" class="brand-logo"><img src="/lq8_logo.svg" alt="" width="42" height="42"><span class="gradient-text">LQ8</span></a>
 
       <ul class="nav-links">
         <li><a href="#overview" data-i18n="NAV_OVERVIEW">Pangkalahatang-ideya</a></li>

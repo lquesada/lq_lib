@@ -738,7 +738,7 @@ def main():
 
     # 1. Streamline Brand Logo: Replace long title with punchy LQ8 logo (no wrapping)
     logo_target = r'<a href="#" class="brand-logo"[^>]*>.*?</a>'
-    logo_replacement = '<a href="#" class="brand-logo"><span class="gradient-text">LQ8</span></a>'
+    logo_replacement = '<a href="#" class="brand-logo"><img src="/lq8_logo.svg" alt="" width="42" height="42"><span class="gradient-text">LQ8</span></a>'
     fixed_html = re.sub(logo_target, logo_replacement, fixed_html)
     print("✓ Streamlined brand logo to punchy 'LQ8' mark.")
 
@@ -794,6 +794,8 @@ def main():
       line-height: 1;
     }
     .brand-logo:hover { text-decoration: none; }
+    .brand-logo { display: inline-flex; align-items: center; gap: 9px; }
+    .brand-logo img { height: 1.75em; width: auto; margin: -0.3em 0; }
     .nav-links {
       display: flex;
       align-items: center;
@@ -918,7 +920,8 @@ def main():
     /* Languages with long nav labels: first tighter, then the links hide as on a phone (fitNav() at the end of the page) */
     .nav-container.nav-tight .nav-links { gap: 10px; }
     .nav-container.nav-tight .nav-links a { font-size: 0.78rem; }
-    .nav-container.nav-hide .nav-links { display: none; }"""
+    .nav-container.nav-hide .nav-links { display: none; }
+    @media (max-width: 359px) { .brand-logo span { display: none; } }"""
 
     header_css_pattern = r'\n\s*/\* Header \*/[\s\S]*?(?=\n[ \t]*\.btn\s*\{)'
     if re.search(header_css_pattern, fixed_html):
