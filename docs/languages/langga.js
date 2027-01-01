@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "Próifíl LinkedIn",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Foirm teagmhála &amp; liostú pobail",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Eisithe faoin gCeadúnas foinse oscailte MIT.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Eisithe faoin gCeadúnas foinse oscailte MIT.",
     "FOOTER_PORTAL": "Tairseach oifigiúil: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Tacaíocht phobail, clubanna &amp; DXpeditions",
     "COMMUNITY_CLUBS_TITLE": "Clubanna &amp; eagraíochtaí",

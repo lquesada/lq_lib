@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn profils",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Saziņas veidlapa un kopienas saraksts",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Publicēts saskaņā ar atvērtā koda MIT licenci.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Publicēts saskaņā ar atvērtā koda MIT licenci.",
     "FOOTER_PORTAL": "Oficiālais portāls: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Kopienas atbalsts, klubi un DX ekspedīcijas",
     "COMMUNITY_CLUBS_TITLE": "Klubi un organizācijas",

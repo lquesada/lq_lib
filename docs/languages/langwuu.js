@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn 个人主页",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "联系表单搭社区名单",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; 基于 MIT 开源许可证发布。",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; 基于 MIT 开源许可证发布。",
     "FOOTER_PORTAL": "官方网站：<a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "社区支持、俱乐部搭 DX 远征",
     "COMMUNITY_CLUBS_TITLE": "俱乐部搭组织",

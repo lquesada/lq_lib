@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "Προφίλ LinkedIn",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Φόρμα Επικοινωνίας &amp; Κατάλογος Κοινότητας",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Κυκλοφόρησε υπό την άδεια MIT ανοιχτού κώδικα.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Κυκλοφόρησε υπό την άδεια MIT ανοιχτού κώδικα.",
     "FOOTER_PORTAL": "Επίσημη πύλη: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Υποστήριξη Κοινότητας, Σύλλογοι &amp; DXpeditions",
     "COMMUNITY_CLUBS_TITLE": "Σύλλογοι &amp; Οργανισμοί",

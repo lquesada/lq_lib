@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn პროფილი",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "საკონტაქტო ფორმა &amp; საზოგადოების სია",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; გამოშვებულია ღია კოდის MIT License-ით.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; გამოშვებულია ღია კოდის MIT License-ით.",
     "FOOTER_PORTAL": "ოფიციალური პორტალი: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "საზოგადოების მხარდაჭერა, კლუბები &amp; DX ექსპედიციები",
     "COMMUNITY_CLUBS_TITLE": "კლუბები &amp; ორგანიზაციები",

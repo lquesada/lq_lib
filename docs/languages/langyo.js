@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn Profaili",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Fọọmu Olubasọrọ &amp; Akojọ Agbegbe",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Tu silẹ labẹ iwe-aṣẹ MIT-ìmọ.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Tu silẹ labẹ iwe-aṣẹ MIT-ìmọ.",
     "FOOTER_PORTAL": "Portal osise: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Atilẹyin Agbegbe, Awọn ẹgbẹ &amp; Awọn irin-ajo DX",
     "COMMUNITY_CLUBS_TITLE": "Awọn ẹgbẹ &amp; Awọn ajo",

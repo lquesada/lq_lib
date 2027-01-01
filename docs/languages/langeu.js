@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn profila",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Harremanetarako Formularioa eta Komunitatea",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Kode irekiko MIT Lizentziapean argitaratua.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Kode irekiko MIT Lizentziapean argitaratua.",
     "FOOTER_PORTAL": "Atari ofiziala: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Komunitatearen Babesa, Klubak eta DXpedizioak",
     "COMMUNITY_CLUBS_TITLE": "Klubak eta Erakundeak",

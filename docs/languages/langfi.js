@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn profiili",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Yhteydenottolomake ja Yhteisölista",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Julkaistu avoimen lähdekoodin MIT-lisenssillä.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Julkaistu avoimen lähdekoodin MIT-lisenssillä.",
     "FOOTER_PORTAL": "Virallinen portaali: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Yhteisön Tuki, Kerhot ja DX-peditiot",
     "COMMUNITY_CLUBS_TITLE": "Kerhot ja Järjestöt",

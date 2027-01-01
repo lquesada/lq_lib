@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn профайл",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Холбоо барих маягт ба нийгэмлэгийн жагсаалт",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Нээлттэй эхийн MIT лицензээр түгээгдэнэ.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Нээлттэй эхийн MIT лицензээр түгээгдэнэ.",
     "FOOTER_PORTAL": "Албан ёсны портал: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Нийгэмлэгийн дэмжлэг, клуб ба DX экспедиц",
     "COMMUNITY_CLUBS_TITLE": "Клуб ба байгууллага",

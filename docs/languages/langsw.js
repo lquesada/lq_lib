@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "Wasifu wa LinkedIn",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Fomu ya Mawasiliano na Orodha ya Jumuiya",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Imetolewa chini ya Leseni ya MIT ya chanzo huria.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Imetolewa chini ya Leseni ya MIT ya chanzo huria.",
     "FOOTER_PORTAL": "Tovuti Rasmi: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Msaada wa Jumuiya, Vilabu na Misafara ya DX",
     "COMMUNITY_CLUBS_TITLE": "Vilabu na Mashirika",

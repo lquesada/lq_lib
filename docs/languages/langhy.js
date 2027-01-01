@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn պրոֆիլ",
     "FOOTER_LINK_QRZ": "QRZ՝ HB9IPH",
     "FOOTER_LINK_CONTACT": "Կապի ձև &amp; համայնքի ցուցակ",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Թողարկված է բաց կոդով MIT License-ով։",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Թողարկված է բաց կոդով MIT License-ով։",
     "FOOTER_PORTAL": "Պաշտոնական պորտալ՝ <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Համայնքի աջակցություն, ակումբներ &amp; DX արշավներ",
     "COMMUNITY_CLUBS_TITLE": "Ակումբներ &amp; կազմակերպություններ",

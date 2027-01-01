@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn profilis",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Kontaktų forma ir bendruomenės sąrašas",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Išleista pagal atvirojo kodo MIT licenciją.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Išleista pagal atvirojo kodo MIT licenciją.",
     "FOOTER_PORTAL": "Oficialus portalas: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Bendruomenės parama, klubai ir DX ekspedicijos",
     "COMMUNITY_CLUBS_TITLE": "Klubai ir organizacijos",

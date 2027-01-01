@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn Profili",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Əlaqə Forması və İcma Siyahısı",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Açıq mənbəli MIT Lisenziyası əsasında buraxılmışdır.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Açıq mənbəli MIT Lisenziyası əsasında buraxılmışdır.",
     "FOOTER_PORTAL": "Rəsmi Portal: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "İcma Dəstəyi, Klublar və DX Ekspedisiyaları",
     "COMMUNITY_CLUBS_TITLE": "Klublar və Təşkilatlar",

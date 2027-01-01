@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "Bayanan martaba na LinkedIn",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Fom ɗin Tuntuba &amp; Jerin Al'umma",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · An sake shi ƙarƙashin buɗaɗɗen tushen lasisin MIT.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · An sake shi ƙarƙashin buɗaɗɗen tushen lasisin MIT.",
     "FOOTER_PORTAL": "Tashar Hukuma: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Tallafin Al'umma, Ƙungiyoyi &amp; Balaguron DX",
     "COMMUNITY_CLUBS_TITLE": "Ƙungiyoyi &amp; Hukumomi",

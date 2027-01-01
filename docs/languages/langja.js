@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn プロフィール",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "お問い合わせフォーム＆コミュニティ一覧",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; オープンソース MIT ライセンスの下で公開。",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; オープンソース MIT ライセンスの下で公開。",
     "FOOTER_PORTAL": "公式ポータル: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "コミュニティ支援・クラブ・DXペディション",
     "COMMUNITY_CLUBS_TITLE": "クラブ・各種団体",

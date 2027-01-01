@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "लिंक्डइन प्रोफाइल",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "संपर्क फ़ॉर्म आ समुदाय सूची",
-    "FOOTER_COPYRIGHT": "© 2026 लुइस क्वेसाडा (HB9IPH) · ओपन-सोर्स एमआईटी लाइसेंस के तहत जारी कइल गइल।",
+    "FOOTER_COPYRIGHT": "© 2026-2027 लुइस क्वेसाडा (HB9IPH) · ओपन-सोर्स एमआईटी लाइसेंस के तहत जारी कइल गइल।",
     "FOOTER_PORTAL": "आधिकारिक पोर्टल: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "सामुदायिक समर्थन, क्लब आ DX अभियान",
     "COMMUNITY_CLUBS_TITLE": "क्लब आ संगठन",

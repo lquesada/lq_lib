@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "פרופיל לינקדאין",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "טופס יצירת קשר ורשימת הקהילה",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · שוחרר תחת רישיון MIT בקוד פתוח.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · שוחרר תחת רישיון MIT בקוד פתוח.",
     "FOOTER_PORTAL": "פורטל רשמי: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "תמיכת הקהילה, מועדונים ומשלחות DX",
     "COMMUNITY_CLUBS_TITLE": "מועדונים וארגונים",

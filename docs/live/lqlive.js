@@ -1198,6 +1198,7 @@
       var pn = order[n], sp = spots(pn), tryOrder = [], got = -1, k;
       if (prev[pn.key] && prev[pn.key].s >= 0) tryOrder.push(prev[pn.key].s);
       if (pn.pref) tryOrder = pn.pref.slice();
+      tryOrder = tryOrder.filter(function (i) { return i < sp.length; });   // a far spot of a moment ago does not exist on a full map
       for (k = 0; k < sp.length; k++) if (tryOrder.indexOf(k) < 0) tryOrder.push(k);
       for (k = 0; k < tryOrder.length && got < 0; k++) if (clear(sp[tryOrder[k]], pn)) got = tryOrder[k];
       if (got >= 0) { placed.push({ box: sp[got], members: [pn], compact: compact, band: withBand, ts: ts }); next[pn.key] = { s: got }; }

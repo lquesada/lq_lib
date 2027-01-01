@@ -2656,7 +2656,7 @@
 
       <div class="footer-bottom">
         <div data-i18n="FOOTER_COPYRIGHT">
-          &copy; 2026 Luis Quesada (HB9IPH) · Released under the open-source MIT License.
+          &copy; 2026-2027 Luis Quesada (HB9IPH) · Released under the open-source MIT License.
         </div>
         <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
           <button onclick="shareLQModes()" class="footer-share-btn" aria-label="Share lq8.org">
@@ -3003,6 +3003,14 @@
       fitNav();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
     })();
+    // The copyright years: "2026-<this year>", never below the year written in the page nor more than 20 years above it (a wrong clock).
+    document.querySelectorAll('[data-i18n="FOOTER_COPYRIGHT"]').forEach(function (e) {
+      var html = e.innerHTML.replace(/(©\s*)2026-(\d{4})/, function (all, sign, made) {
+        var year = new Date().getFullYear();
+        return sign + '2026-' + (year > +made && year <= +made + 20 ? year : made);
+      });
+      if (html !== e.innerHTML) e.innerHTML = html;
+    });
   </script>
 </body>
 </html>

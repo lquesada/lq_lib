@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "الملف الشخصي على لينكدإن",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "استمارة التواصل وقائمة المجتمع",
-    "FOOTER_COPYRIGHT": "© 2026 لويس كيسادا (HB9IPH) · تم إصداره بموجب ترخيص MIT مفتوح المصدر.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 لويس كيسادا (HB9IPH) · تم إصداره بموجب ترخيص MIT مفتوح المصدر.",
     "FOOTER_PORTAL": "البوابة الرسمية: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "دعم المجتمع، النوادي ورحلات DX",
     "COMMUNITY_CLUBS_TITLE": "النوادي والمنظمات",

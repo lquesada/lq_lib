@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "Профили LinkedIn",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Формаи тамос ва рӯйхати ҷомеа",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Таҳти иҷозатномаи кушодаманбаи MIT нашр шудааст.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Таҳти иҷозатномаи кушодаманбаи MIT нашр шудааст.",
     "FOOTER_PORTAL": "Портали расмӣ: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Дастгирии ҷомеа, клубҳо ва DX-экспедитсияҳо",
     "COMMUNITY_CLUBS_TITLE": "Клубҳо ва ташкилотҳо",

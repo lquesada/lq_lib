@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn prófíll",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Samskiptaeyðublað og skráning í samfélagið",
-    "FOOTER_COPYRIGHT": "&copy; 2026 Luis Quesada (HB9IPH) &middot; Gefið út undir opna MIT leyfinu.",
+    "FOOTER_COPYRIGHT": "&copy; 2026-2027 Luis Quesada (HB9IPH) &middot; Gefið út undir opna MIT leyfinu.",
     "FOOTER_PORTAL": "Opinber vefgátt: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Stuðningur samfélagsins, klúbbar og DX-leiðangrar",
     "COMMUNITY_CLUBS_TITLE": "Klúbbar og samtök",

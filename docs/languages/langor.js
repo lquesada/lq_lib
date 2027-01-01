@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "ଲିଙ୍କଡଇନ୍ ପ୍ରୋଫାଇଲ୍",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "ଯୋଗାଯୋଗ ଫର୍ମ ଏବଂ ସମ୍ପ୍ରଦାୟ ତାଲିକା",
-    "FOOTER_COPYRIGHT": "© 2026 ଲୁଇସ୍ କୁଏସଡା (HB9IPH) · ମୁକ୍ତ ଉତ୍ସ MIT ଲାଇସେନ୍ସ ଅଧୀନରେ ପ୍ରକାଶିତ।",
+    "FOOTER_COPYRIGHT": "© 2026-2027 ଲୁଇସ୍ କୁଏସଡା (HB9IPH) · ମୁକ୍ତ ଉତ୍ସ MIT ଲାଇସେନ୍ସ ଅଧୀନରେ ପ୍ରକାଶିତ।",
     "FOOTER_PORTAL": "ଅଫିସିଆଲ୍ ପୋର୍ଟାଲ୍: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "ସମ୍ପ୍ରଦାୟ ସମର୍ଥନ, କ୍ଲବ ଏବଂ DX ଅଭିଯାନ",
     "COMMUNITY_CLUBS_TITLE": "କ୍ଲବ ଏବଂ ସଂଗଠନ",

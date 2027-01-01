@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "LinkedIn profil",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Kapcsolati Űrlap és Közösségi Lista",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Nyílt forráskódú MIT licenc alatt jelent meg.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Nyílt forráskódú MIT licenc alatt jelent meg.",
     "FOOTER_PORTAL": "Hivatalos portál: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Közösségi Támogatás, Klubok és DX-expedíciók",
     "COMMUNITY_CLUBS_TITLE": "Klubok és Szervezetek",

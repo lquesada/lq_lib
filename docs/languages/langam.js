@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "የLinkedIn መገለጫ",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "የመገኛ ቅጽ እና የማህበረሰብ ዝርዝር",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · በክፍት ምንጭ MIT ፍቃድ የተለቀቀ።",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · በክፍት ምንጭ MIT ፍቃድ የተለቀቀ።",
     "FOOTER_PORTAL": "ይፋዊ ፖርታል፡ <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "የማህበረሰብ ድጋፍ፣ ክለቦች እና የDX ጉዞዎች",
     "COMMUNITY_CLUBS_TITLE": "ክለቦች እና ድርጅቶች",

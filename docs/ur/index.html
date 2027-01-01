@@ -2564,7 +2564,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div data-i18n="FOOTER_COPYRIGHT">© 2026 Luis Quesada (HB9IPH) · اوپن سورس MIT لائسنس کے تحت جاری کیا گیا۔</div>
+        <div data-i18n="FOOTER_COPYRIGHT">© 2026-2027 Luis Quesada (HB9IPH) · اوپن سورس MIT لائسنس کے تحت جاری کیا گیا۔</div>
         <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
           <button onclick="shareLQModes()" class="footer-share-btn" aria-label="Share lq8.org">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2906,6 +2906,14 @@
       fitNav();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
     })();
+    // The copyright years: "2026-<this year>", never below the year written in the page nor more than 20 years above it (a wrong clock).
+    document.querySelectorAll('[data-i18n="FOOTER_COPYRIGHT"]').forEach(function (e) {
+      var html = e.innerHTML.replace(/(©\s*)2026-(\d{4})/, function (all, sign, made) {
+        var year = new Date().getFullYear();
+        return sign + '2026-' + (year > +made && year <= +made + 20 ? year : made);
+      });
+      if (html !== e.innerHTML) e.innerHTML = html;
+    });
   </script>
 </body>
 </html>

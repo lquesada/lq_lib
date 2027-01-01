@@ -242,7 +242,7 @@ const langData = {
     "FOOTER_LINK_LINKEDIN": "Profil LinkedIn",
     "FOOTER_LINK_QRZ": "QRZ: HB9IPH",
     "FOOTER_LINK_CONTACT": "Formulir Kontak &amp; Daftar Komunitas",
-    "FOOTER_COPYRIGHT": "© 2026 Luis Quesada (HB9IPH) · Dirilis di bawah Lisensi MIT sumber terbuka.",
+    "FOOTER_COPYRIGHT": "© 2026-2027 Luis Quesada (HB9IPH) · Dirilis di bawah Lisensi MIT sumber terbuka.",
     "FOOTER_PORTAL": "Portal Resmi: <a href=\"https://lq8.org\">lq8.org</a>",
     "COMMUNITY_TITLE": "Dukungan Komunitas, Klub &amp; Ekspedisi DX",
     "COMMUNITY_CLUBS_TITLE": "Klub &amp; Organisasi",
